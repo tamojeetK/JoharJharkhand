@@ -4,6 +4,7 @@ import { place, thread } from './geo.js';
 const { gsap, ScrollTrigger, Lenis } = window;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const address = (how, u) => { try { history[how](null, '', u); } catch { /* some embedded frames refuse */ } };
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 gsap.registerPlugin(ScrollTrigger);
@@ -25,7 +26,7 @@ async function setLang(next, save) {
   $$('[data-talt]').forEach(e => { e.alt = keep(e, 'talt', e.alt); });
   $$('[data-lang]').forEach(b => { b.innerHTML = hi() ? '<span lang="en">English</span>' : '<span lang="hi" class="ds">हिन्दी</span>'; });
   drawPlaces(); drawTickets(); drawYear(); drawFar(); drawFinder(); land?.labels(); showLand();
-  if (save) { store.set('lang', next); const u = new URL(location); next === 'hi' ? u.searchParams.set('lang', 'hi') : u.searchParams.delete('lang'); history.replaceState(null, '', u); }
+  if (save) { store.set('lang', next); const u = new URL(location); next === 'hi' ? u.searchParams.set('lang', 'hi') : u.searchParams.delete('lang'); address('replaceState', u); }
   ScrollTrigger.refresh();
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sheet.open && sheet.close(); setLang(hi() ? 'en' : 'hi', true); }));
@@ -190,7 +191,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || a.dataset.pin) return;
   const to = $(a.getAttribute('href')); if (!to) return;
   e.preventDefault(); if (sheet.open) { sheet.close(); wakeScroll(); }
-  history.pushState(null, '', a.getAttribute('href'));
+  address('pushState', a.getAttribute('href'));
   if (to.id === 'find') { goTo(0, () => see.focus({ preventScroll: true })); return; }
   goTo(to.id === 'main' ? 0 : to);
   const h = $('h2,h1', to); (to.id === 'main' ? to : h)?.setAttribute('tabindex', '-1'); (to.id === 'main' ? to : h)?.focus({ preventScroll: true });
