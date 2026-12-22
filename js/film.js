@@ -9,7 +9,7 @@ export function createFilm({ box, stops, orb, play, still, words }) {
   const file = (i, ext) => `film/${FILM[i].id}${wide.matches ? '' : '-tall'}.${ext}`;
   const type = document.createElement('video').canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
   const decks = [0, 1].map(() => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', disablePictureInPicture: true }); v.setAttribute('muted', ''); v.tabIndex = -1; return v; });
-  let now = 0, deck = 0, on = false, seen = true, moving = false, loaded = [-1, -1], raf = 0, want = !still;
+  let now = 0, deck = 0, on = false, seen = true, moving = false, loaded = [-1, -1], raf = 0, want = !still, turn = 0;
 
   /* where the path is at a given share of the width: the same curve as the SVG line */
   const y = x => 1 - 4 * x * (1 - x) * 0.88;
@@ -44,19 +44,21 @@ export function createFilm({ box, stops, orb, play, still, words }) {
     im.decode().catch(() => {}).then(() => { box.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('on'))); setTimeout(() => { box.querySelectorAll('.next').forEach(o => { if (o !== im && o.compareDocumentPosition(im) & 4) o.remove(); }); }, 1000); });
   }
   async function show(i) {
-    moving = true;
+    const me = ++turn; moving = true;   // a later tap wins over one that is still loading
     if (!want) { now = i; decks.forEach(v => { v.pause(); v.classList.remove('on'); }); on = false; loaded = [-1, -1]; picture(i); mark(); moving = false; return; }
     const d = on ? 1 - deck : deck, v = decks[d], old = decks[1 - d], first = !on;
     load(d, i);
     try {
       if (v.readyState < 3) await new Promise((ok, no) => { v.addEventListener('canplay', ok, { once: true }); v.addEventListener('error', no, { once: true }); });
       if (v.currentTime > 0.05) v.currentTime = 0;
+      if (me !== turn) return;
       await v.play();
-    } catch (e) { moving = false; if (e?.name !== 'AbortError') { want = false; now = i; picture(i); mark(); } return; }
+    } catch (e) { if (me !== turn) return; moving = false; if (e?.name !== 'AbortError') { want = false; now = i; picture(i); mark(); } return; }
+    if (me !== turn) return;
     if (!want) { v.pause(); moving = false; return; }
     box.append(v); void v.offsetWidth; v.classList.add('on');   // the new shot goes on top and fades in
     deck = d; now = i; on = true; mark(); wake();
-    setTimeout(() => { if (!first) { old.pause(); old.classList.remove('on'); } box.querySelectorAll('.next').forEach(o => o.remove()); moving = false; }, FADE * 1000);
+    setTimeout(() => { if (me !== turn) return; if (!first) { old.pause(); old.classList.remove('on'); } box.querySelectorAll('.next').forEach(o => o.remove()); moving = false; }, FADE * 1000);
   }
   stops.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !(on && +b.dataset.i === now)) show(+b.dataset.i); });
   play.addEventListener('click', () => {

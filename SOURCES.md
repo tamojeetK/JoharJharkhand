@@ -28,8 +28,8 @@ Every factual line on the page has a source here. Lines without a good source we
 | GI tag, 2020, first from Jharkhand | registry entry and news report | [IP India](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/658), [Daily Pioneer](https://www.dailypioneer.com/2020/state-editions/iconic-sohrai-khovar-paintings-get-gi-tag.html) |
 | Steps for painting a wall | text on the Sohrai infographic in the mood board | needs a check by a Sohrai painter |
 | Kukhna wording | text on the Jharcraft poster in the mood board | poster |
-| Seraikela masks: paper and river clay | "finished off with a thin layer of the unusually smooth clay from the nearby Kharkai river" | [IGNCA](https://ignca.gov.in/man-and-mask/masks/masks_detail/group/Seraikella%20Chhau%20Masks.html) |
-| Dokra: wax model, then brass or bronze, Malhar makers | "replaced with molten metal, either brass or bronze" | [Google Arts & Culture](https://artsandculture.google.com/story/kAUBNhtpqUgiIg) |
+| Seraikela masks: clay face on a wooden frame, six layers of paper, dried, cut free, painted (one maker, Tentoposi village) | "six layers of paper" pasted with flour-based glue; dried, then "removed with a blade" (search extracts, page not opened) | [Rural India Online](https://ruralindiaonline.org/article/saraikela-chhaus-soul-lies-in-its-masks) |
+| Dokra: clay core, threads of wax or tar, mud mould, then brass or bronze, Malhar makers | "The tar which acts like a wax in thread form, is twisted in the desired shape and design"; "replaced with molten metal, either brass or bronze" (search extracts) | [Google Arts & Culture](https://artsandculture.google.com/story/kAUBNhtpqUgiIg) |
 | Festival months | Sarhul Mar to Apr, Karma Aug to Sep, Sohrai Oct to Nov | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals), [Jharkhand Tourism](https://tourism.jharkhand.gov.in/festivals) |
 | Chhau at Chaitra Parva, Mar to Apr | inscribed by UNESCO in 2010 | [UNESCO](https://ich.unesco.org/en/RL/chhau-dance-00337), [Outlook](https://www.outlookindia.com/traveller/jharkhand-chaitra-parva-chhau) |
 | Shravani Mela, Jul to Aug | "31st July- 28th August 2026" | [II](https://www.incredibleindia.gov.in/en/festivals-and-events/jharkhand/shravani-mela-deogarh) |
@@ -45,6 +45,8 @@ Every factual line on the page has a source here. Lines without a good source we
 
 - The spelling ᱡᱚᱦᱟᱨ, by a Santali reader.
 - The Hindi wording in `js/hi.js` and `js/data.js`, by a Hindi editor.
+- The two rendered drawings of the mask and Dokra steps, by a Seraikela mask maker and a Malhar metalworker. They show the order of work, not a real mask or a real piece.
+- Two openly licensed photos could stand in for them. Wikimedia refused this project's automated downloads, so a person has to save them: [Radha Krishna in Seraikella Chhau](https://commons.wikimedia.org/wiki/File:Radha_Khrisna_in_Seraikella_Chhau_Dance.jpg) (Ramesh Lalwani, CC BY 2.0) and [Making of Dokra metal craft](https://commons.wikimedia.org/wiki/File:Making_of_Dokra_Metal_Craft.jpg) (Contact Base, CC BY-SA 4.0; the page does not say where it was taken).
 - The wall-painting steps. They come from the mood board, not from a published source or a Sohrai painter.
 - The distance to Patratu. [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/190/3) says "approx. 40 KMS from Ranchi"; the [Ramgarh district site](https://ramgarh.nic.in/tourist-place/patratu-dam/) says 28 km. The page uses 40.
 - Pin positions. Dassam, Hundru, Isko, Patratu and Parasnath match the coordinates stored with the photos. Ranchi, Deoghar, Jamshedpur, Seraikela and Dumka match GeoNames. Netarhat, Betla, Lodh, Hazaribagh, Dalma and Maluti are approximate.

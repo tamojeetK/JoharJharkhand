@@ -4,7 +4,7 @@
 :root{--bw:201px;--bh:64px}
 :root{
   color-scheme:light;
-  --dawn:#E9E5E1;    /* mist at first light: the ground under the film */
+  --dawn:#E8E2E4;    /* mist at first light: the ground under the film */
   --mist:#E4E8E3;    /* mist by day */
   --paper:#F6F6F2;   /* tickets, forms, captions */
   --ink:#24322D;     /* forest in deep shade: text */
@@ -12,7 +12,7 @@
   --sal:#38594B;     /* sal leaf: buttons and links */
   --leaf:#7C9584;    /* sal leaf in haze */
   --sun:#E2A67E;     /* first light */
-  --madder:#8E5E57;  /* kukhna thread, faded */
+  --madder:#87564F;  /* kukhna thread, faded */
   --gut:clamp(18px,3.6vw,56px);
   --sect:clamp(76px,10vw,156px);
   --out:cubic-bezier(.16,1,.3,1);
@@ -49,7 +49,7 @@ html[lang=hi] h3{line-height:1.4}
 .nojs{padding:24px var(--gut)}
 
 /* credits: always beside the picture, always small, never faint */
-.cr{font-size:13px;line-height:1.4;margin-top:10px;color:var(--soft);text-wrap:pretty}
+.cr{font-size:13px;line-height:1.4;margin-top:10px;max-width:72ch;color:var(--soft);text-wrap:pretty}
 
 /* a bank of mist softens the edge where one part of the page meets the next.
    The picture is only a mask, so the mist takes whatever colour the ground has there. */
@@ -59,7 +59,7 @@ html[lang=hi] h3{line-height:1.4}
 
 /* header: open over the film, then a sheet of mist that returns when you scroll up */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(18px,2.3vw,36px);padding:16px var(--gut);transition:transform .5s var(--out)}
-.top::before{content:"";position:absolute;inset:0 0 -90px;z-index:-1;pointer-events:none;background:linear-gradient(#e9e5e1d9,#e9e5e1b3 30%,#e9e5e173 55%,#e9e5e12e 78%,#e9e5e100);transition:opacity .3s}
+.top::before{content:"";position:absolute;inset:0 0 -90px;z-index:-1;pointer-events:none;background:linear-gradient(#e8e2e4d9,#e8e2e4b3 30%,#e8e2e473 55%,#e8e2e42e 78%,#e8e2e400);transition:opacity .3s}
 .top::after{content:"";position:absolute;inset:0;z-index:-1;background:#ebedeaf5;opacity:0;transition:opacity .3s}
 .top.stuck{padding-block:8px}.top.stuck::before{opacity:0}.top.stuck::after{opacity:1}
 .top.away:not(:focus-within){transform:translateY(calc(-100% - 36px))}
@@ -84,6 +84,7 @@ html[lang=hi] .sheet nav a{font-size:clamp(28px,8vw,48px);line-height:1.35}
 .hero{position:relative;--g:var(--dawn);background:var(--g);min-height:max(100svh,620px);display:flex;flex-direction:column;justify-content:flex-end;overflow:clip}
 .film{position:absolute;inset:0 0 auto;height:80%;overflow:hidden;background:#C9BBB2}
 .film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.film::after{content:"";position:absolute;inset:0;z-index:1;background:url(../img/grain.webp) 0 0/192px;pointer-events:none}   /* a still grain, so the sky never shows bands */
 .film video{opacity:0;transition:opacity 1.3s linear}.film video.on{opacity:1}
 .film .next{opacity:0;transition:opacity .9s linear}.film .next.on{opacity:1}
 .base{position:relative;padding-bottom:max(clamp(14px,2.2vh,24px),calc(var(--bh) - 24px))}
@@ -178,10 +179,10 @@ html[lang=hi] .info h3{line-height:1.4;font-size:clamp(30px,2.9vw,46px);letter-s
 #thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #thread path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}#thread .sh{stroke:#24322d59;stroke-width:9}#thread .ba{stroke:var(--paper);stroke-width:5}#thread .st{stroke:var(--madder);stroke-width:5;stroke-dasharray:8 7;stroke-linecap:butt}
 #pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.pin{position:absolute;left:0;top:0;width:0;height:0;font-weight:500;font-size:clamp(16px,1.3vw,20px);line-height:1;white-space:nowrap;color:var(--ink);text-shadow:0 0 2px #f3f4ef,0 0 4px #f3f4ef,0 0 8px #f3f4efe6,0 0 16px #f3f4efb3}
+.pin{position:absolute;left:0;top:0;width:0;height:0;font-weight:500;font-size:clamp(16px,1.3vw,20px);line-height:1;white-space:nowrap;color:var(--ink)}
 .pin::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--madder);transition:transform .35s var(--out)}
-.pin b{position:absolute;font-weight:inherit;transition:opacity .25s}
-.pin.t b{bottom:12px;left:0;transform:translateX(-50%)}.pin.b b{top:12px;left:0;transform:translateX(-50%)}
+.pin b{position:absolute;font-weight:inherit;padding:.24em .5em .2em;border-radius:3px;background:#f3f4efdb;transition:opacity .25s}
+.pin.t b{bottom:13px;left:0;transform:translateX(-50%)}.pin.b b{top:13px;left:0;transform:translateX(-50%)}
 .pin.r b{left:14px;top:0;transform:translateY(-44%)}.pin.l b{right:14px;top:0;transform:translateY(-44%)}
 .pin.off{font-weight:400}.pin.off::before{width:7px;height:7px;left:-3.5px;top:-3.5px;border:0;background:var(--ink)}
 .pin.wait::before{transform:scale(.45)}
@@ -305,8 +306,8 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 .foot .cols{display:grid;grid-template-columns:minmax(0,6fr) repeat(2,minmax(0,2fr));gap:32px;margin-top:clamp(28px,3vw,48px)}
 .foot .cols li a{display:flex;align-items:center;min-height:44px;text-decoration:none}.foot .cols li a:hover{text-decoration:underline}
 .foot .btn{margin-top:20px;background:#EFC7AC;color:#20283A}.foot .btn:hover{background:#F7DCC9}
-.foot .note{margin-top:34px;padding-top:18px;border-top:1px solid #ede8ea40;font-size:16px}
-.foot .cr{max-width:92ch;color:#C9CBD6}
+.foot .note{max-width:76ch;margin-top:34px;padding-top:18px;border-top:1px solid #ede8ea40;font-size:16px}
+.foot .cr{max-width:57ch;color:#C9CBD6}
 .foot :focus-visible{outline-color:#EFC7AC}
 
 @media(max-width:1180px){.top nav{gap:20px}}
@@ -393,7 +394,7 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
   .land.scrolly .turn{display:grid;gap:0;width:calc(100vw - var(--bw) - var(--gut))}.land.scrolly .turn span{line-height:1.2}.land.scrolly .turn input{width:100%;margin-top:-10px}
   .steps{gap:22px 18px}
   .walls.scrolly .steps{padding-top:56px}.walls.scrolly .steps p{font-size:16px}
-  .made{grid-template-columns:minmax(0,1fr);gap:36px}.made .pic{aspect-ratio:5/4}
+  .made{grid-template-columns:minmax(0,1fr);gap:36px}.made .pic{aspect-ratio:5/4}.made .pic:has([src*=-steps]){aspect-ratio:4/5}
   .cal{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:4px}.cal .m{font-size:15px}.cal .n{grid-column:1/-1;padding:14px 0 2px}.cal .bar{height:30px}.cal .rule{display:none}
   .rows li{grid-template-columns:minmax(0,1fr);gap:9px;padding-block:13px}
   .rows .way{width:calc(var(--w)*.72)}

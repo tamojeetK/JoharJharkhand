@@ -60,11 +60,11 @@ No openly licensed footage of these places was found. **To put in real footage**
 Then change the note under the film: `filmNote` in `index.html` and `js/hi.js`. The order, names and times of day are in
 `FILM` at the top of `js/data.js`. Clips have no sound.
 
-## Add the two missing photos
+## Swap the two drawings for photos
 
-Two frames in the craft section are marked "Photo needed", because no suitable freely licensed photo was
-found: a Seraikela Chhau mask and Dokra metalwork. Find them in `index.html` by `data-image-slot`.
-Replace the whole `<div class="ph" …>` with an image, and fill in the credit line under it:
+Two pictures in the craft section, the Seraikela mask and the Dokra pot, are rendered drawings of how each
+is made. The page says so under each one. `SOURCES.md` names two openly licensed photos that could replace them.
+Replace the `<img>`, its `alt` text and the credit line under it:
 
 ```html
 <img src="img/seraikela-mask.webp" width="1200" height="1500" alt="Describe the mask" loading="lazy">

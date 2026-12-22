@@ -234,7 +234,7 @@ export async function createLand({ canvas, pinsEl, small, name, panel }) {
     if (!sort) return;
     const free = panel(), stop = k => r.s.includes(k), used = free.block ? [free.block] : [];
     const list = [...names].sort((a, b) => (stop(b) - stop(a)) || ((b === state.hot) - (a === state.hot)));
-    for (const k of list) if (stop(k)) used.push([pins[k].sx - 8, pins[k].sy - 8, pins[k].sx + 8, pins[k].sy + 8]);
+    for (const k of list) { const p = pins[k], d = stop(k) ? 8 : 4; used.push([p.sx - d, p.sy - d, p.sx + d, p.sy + d]); }   // never cover a dot
     const hit = b => b[0] < 10 || b[2] > vw - 10 || b[1] < 6 || b[3] > vh - 6 || used.some(u => b[0] < u[2] + 3 && b[2] > u[0] - 3 && b[1] < u[3] + 2 && b[3] > u[1] - 2);
     for (const k of list) {
       const p = pins[k], on = stop(k), under = free.block && p.sx < free.block[2] && p.sx > free.block[0] && p.sy > free.block[1] && p.sy < free.block[3];
