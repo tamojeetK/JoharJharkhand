@@ -11,11 +11,12 @@
    wide screens, and the same three ending in -tall for phones. To use real footage, replace those files and change the
    note in the bar in index.html (filmNote) and js/hi.js. Any length from about 4 seconds works.
    s is the numbered label the scene belongs to. */
-export const SCENES = [['Highlands', 'पहाड़'], ['Waterfalls', 'झरने'], ['Valleys', 'घाटियाँ'], ['Forests', 'जंगल'], ['Lakes', 'झीलें']];
+export const SCENES = [['Highlands', 'पहाड़'], ['Waterfalls', 'झरने'], ['Valleys', 'घाटियाँ'], ['Saranda', 'सारंडा'], ['Forests', 'जंगल'], ['Lakes', 'झीलें']];
 export const FILM = [
   { id: 'patratu', s: 2, n: 'Patratu Valley, Ramgarh', hi: 'पतरातू घाटी, रामगढ़' },
-  { id: 'betla', s: 3, n: 'Betla National Park, Latehar', hi: 'बेतला राष्ट्रीय उद्यान, लातेहार' },
-  { id: 'dimna', s: 4, n: 'Dimna Lake, Jamshedpur', hi: 'डिमना झील, जमशेदपुर' },
+  { id: 'saranda', s: 3, n: 'Saranda forest, West Singhbhum', hi: 'सारंडा वन, पश्चिमी सिंहभूम', y: 'Land of seven hundred hills', yhi: 'सात सौ पहाड़ियों की धरती' },
+  { id: 'betla', s: 4, n: 'Betla National Park, Latehar', hi: 'बेतला राष्ट्रीय उद्यान, लातेहार' },
+  { id: 'dimna', s: 5, n: 'Dimna Lake, Jamshedpur', hi: 'डिमना झील, जमशेदपुर' },
   { id: 'parasnath', s: 0, n: 'Parasnath hill, Giridih', hi: 'पारसनाथ पहाड़ी, गिरिडीह' },
   { id: 'hundru', s: 1, n: 'Hundru Falls, Ranchi', hi: 'हुंडरू जलप्रपात, राँची' },
   { id: 'dassam', s: 1, n: 'Dassam Falls, Ranchi', hi: 'दशम जलप्रपात, राँची' },

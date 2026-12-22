@@ -22,7 +22,10 @@ Every factual line on the page has a source here. Lines without a good source we
 | 32 tribal cultures | 32 Scheduled Tribes in the state (search extracts) | [Tribal Research Institute, Jharkhand](https://www.trijharkhand.in/en/tribes-of-jharkhand), [Wikipedia](https://en.wikipedia.org/wiki/Tribes_of_Jharkhand) |
 | Stamp: "Est. 2000", "Land of forests" | statehood on 15 November 2000; meaning of the name | [jharkhand.gov.in](https://jharkhand.gov.in/home/AboutState), [Wikipedia](https://en.wikipedia.org/wiki/Jharkhand) |
 | Stamp: Ranchi 834001 | PIN of Ranchi GPO | [villageinfo.in](https://villageinfo.in/post-office/ranchi-gpo-834001/) |
-| Film captions: districts of the six places | listed on the district sites | [Latehar](https://latehar.nic.in/tourist-place/betla-national-park/), [Ranchi](https://ranchi.nic.in/tourist-place/hundru-waterfall/), [Jamshedpur](https://jamshedpur.nic.in/tourist-place/dimna-lake), [Ramgarh](https://ramgarh.nic.in/tourist-place/patratu-dam/) |
+| Film captions: districts of the seven places | listed on the district sites; for Saranda "located in the West Singhbhum District" (search extract) | [Latehar](https://latehar.nic.in/tourist-place/betla-national-park/), [Ranchi](https://ranchi.nic.in/tourist-place/hundru-waterfall/), [Jamshedpur](https://jamshedpur.nic.in/tourist-place/dimna-lake), [Ramgarh](https://ramgarh.nic.in/tourist-place/patratu-dam/), [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/76) |
+| Saranda: "the land of seven hundred hills" in the Ho language | "In the local Ho language it means "The land of seven hundred hills"" (search extract) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/76) |
+| Saranda: Asia's largest sal forest, given as the board's own claim | "Asia's largest Sal Forest and Jharkhand's Pride" (search extract) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/76) |
+| Kiriburu: sunrise over Saranda | "sunrise and sun set of Kiriburu in the hills of Saranda is a spectacular sight" (search extract) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/106) |
 | Jamshedpur: planned, Jubilee Park | a planned city; park given by Tata Steel | [Wikipedia](https://en.wikipedia.org/wiki/Jubilee_Park,_Jamshedpur), [travelindia.io](https://travelindia.io/travel-to-jamshedpur/) |
 | Magnolia Point: sunset | also called Sunset Point, near Netarhat | [Latehar district](https://latehar.nic.in/tourist-place/magnolia-sunset-point/) |
 | Netarhat: pine forest | page text | [Wikipedia](https://en.wikipedia.org/wiki/Netarhat) |
@@ -60,6 +63,8 @@ Every factual line on the page has a source here. Lines without a good source we
 - The two rendered drawings of the mask and Dokra steps, by a Seraikela mask maker and a Malhar metalworker. They show the order of work, not a real mask or a real piece.
 - Two openly licensed photos could stand in for them. Wikimedia refused this project's automated downloads, so a person has to save them: [Radha Krishna in Seraikella Chhau](https://commons.wikimedia.org/wiki/File:Radha_Khrisna_in_Seraikella_Chhau_Dance.jpg) (Ramesh Lalwani, CC BY 2.0) and [Making of Dokra metal craft](https://commons.wikimedia.org/wiki/File:Making_of_Dokra_Metal_Craft.jpg) (Contact Base, CC BY-SA 4.0; the page does not say where it was taken).
 - The wall-painting steps. They come from the mood board, not from a published source or a Sohrai painter.
+- The meaning of the name Saranda. Jharkhand Tourism's own pages differ: one says "the land of seven hundred hills", another says the name comes from elephants. The page uses the first and names its source. A Ho speaker should confirm it.
+- The area of Saranda. Sources say 820 or about 900 sq km, so the page gives none.
 - The distance to Patratu. [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/190/3) says "approx. 40 KMS from Ranchi"; the [Ramgarh district site](https://ramgarh.nic.in/tourist-place/patratu-dam/) says 28 km. The page uses 40.
 
 ## Photos
@@ -92,14 +97,17 @@ Rendered in Blender 5.3 for this page. It is not footage, and the page says so.
 
 | What | Where it comes from |
 | --- | --- |
-| Shape of the land | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), accessed 21 December 2026 |
+| Shape of the land | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), accessed 21 December 2026 (Saranda: 22 December 2026) |
 | Patratu road, rivers, lakes, position of the two falls | Overture Maps Foundation, release 2026-12-16.0, transportation and base themes. Credit line from [Overture](https://docs.overturemaps.org/attribution): "© OpenStreetMap contributors, Overture Maps Foundation". Licence: ODbL. |
 | Where forest stands, and ground colour | Copernicus Sentinel-2 L2A from [AWS open data](https://registry.opendata.aws/sentinel-2-l2a-cogs/). Notice from the [Sentinel licence](https://ads.atmosphere.copernicus.eu/licences/ec-sentinel): "Contains modified Copernicus Sentinel data [Year]" |
 | Trees, light, mist, colour | invented |
 | Rock and water of Hundru and Dassam | modelled by hand, because the elevation data is too coarse for a cliff. They sit at the mapped position of each fall, but the rock and the channels are not a survey. |
 
 Sentinel-2 scenes: `S2A_45QUG_20231014_0_L2A` (Patratu), `S2B_45QVG_20251107_0_L2A` (Parasnath), `S2A_45QUF_20251114_0_L2A`
-(Hundru, Dassam), `S2A_44QRM_20231126_0_L2A` (Betla), `S2A_45QVF_20231014_0_L2A` (Dimna).
+(Hundru, Dassam), `S2A_44QRM_20231126_0_L2A` (Betla), `S2A_45QVF_20231014_0_L2A` (Dimna), `S2B_45QUE_20251127_0_L2A` (Saranda).
+
+Saranda is shown twice, in the film and in the climb below it. Both cameras look north from the hills near Kiriburu. The satellite
+picture also shows open mining pits around Kiriburu. Both cameras look away from them.
 
 `img/hundru*.webp` and `img/dimna*.webp` are frames from the same renders.
 

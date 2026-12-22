@@ -41,7 +41,7 @@
 
 <main id="main" tabindex="-1">
 <section class="hero" id="hero">
-  <div class="film" id="film" data-now="patratu" role="img" data-ta="filmAlt" aria-label="A rendered film of six places in Jharkhand: the hairpin road and lake at Patratu, a river bend in the forest at Betla, Dimna lake at dusk, Parasnath hill under cloud, Hundru Falls and Dassam Falls.">
+  <div class="film" id="film" data-now="patratu" role="img" data-ta="filmAlt" aria-label="A rendered film of seven places in Jharkhand: the hairpin road and lake at Patratu, misty hills at sunrise in the Saranda forest, a river bend in the forest at Betla, Dimna lake at dusk, Parasnath hill under cloud, Hundru Falls and Dassam Falls.">
     <picture><source media="not all and (min-aspect-ratio: 1/1)" srcset="film/patratu-tall.webp"><img src="film/patratu.webp" width="1440" height="810" alt="" fetchpriority="high"></picture>
   </div>
   <div class="title"><h1 data-t="state">JHARKHAND</h1><p class="secret" data-t="secret">India’s Best kept secret</p></div>
@@ -67,6 +67,17 @@
     <p class="lede" data-t="johar">Johar is how people here say hello. Say it back.</p>
     <a class="btn" href="#find" data-t="plan">Plan my trip</a>
   </div>
+</section>
+
+<section class="climb" id="saranda" data-g="#F3DCD8" aria-labelledby="h-saranda">
+  <div class="track"><div class="peak">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="film/climb/t40.webp"><img src="film/climb/w40.webp" width="1440" height="900" loading="lazy" alt="Forested hills one behind another, with sunrise mist between them, in a rendered view of Saranda" data-talt="sarAlt"></picture>
+    <canvas id="sarFar" aria-hidden="true"></canvas>
+    <div class="wrap say"><h2 id="h-saranda" data-t="hSar">Seven hundred hills</h2>
+      <p class="lede" data-t="sarD">In the Ho language, Saranda means “the land of seven hundred hills”. Stand at Kiriburu at sunrise and start counting.</p></div>
+    <canvas id="sarNear" aria-hidden="true"></canvas>
+  </div><div class="haze up" aria-hidden="true"></div></div>
+  <p class="wrap cr"><span data-t="sarCr">The view north from the hills near Kiriburu. Rendered from measured terrain, not a photo. The meaning of the name comes from</span> <a href="https://tourism.jharkhand.gov.in/destinationDetails/76" data-t="jt">Jharkhand Tourism</a><span data-t="sarCr2">, which also calls Saranda Asia’s largest sal forest.</span></p>
 </section>
 
 <section class="wrap cities" id="cities" data-g="#FFF4CC" aria-labelledby="h-cities">
@@ -162,8 +173,8 @@
     <ul><li><a href="#walls" data-t="n3">Painted walls</a></li><li><a href="#cloth" data-t="n6">Living crafts</a></li><li><a href="#far" data-t="n5">Distances</a></li></ul>
   </div>
   <p class="note" id="credits" data-t="note">This is a design concept. It is not an official site of the Government of Jharkhand or JTDC.</p>
-  <p class="cr"><span data-t="footFilm">The film was made in Blender for this page, and so were the views of Hundru Falls and Dimna Lake. They are not photographs. The hills, the Patratu road and the lakes follow measured terrain and map data, and trees stand where satellite images show forest. Each tree, the light, the clouds and the mist are invented, and the rock and water of the two falls are modelled by hand.</span></p>
-  <p class="cr"><span data-t="footData">Land heights: Terrain Tiles was accessed on 21 December 2026 from</span> <a href="https://registry.opendata.aws/terrain-tiles/">registry.opendata.aws/terrain-tiles</a>. <span data-t="footSat">Forest and ground colour:</span> <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">contains modified Copernicus Sentinel data 2026</a>. <span data-t="footRoad">Roads, rivers and lakes:</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution">Overture Maps Foundation</a>.</p>
+  <p class="cr"><span data-t="footFilm">The film was made in Blender for this page, and so were the views of Saranda, Hundru Falls and Dimna Lake. They are not photographs. The hills, the Patratu road and the lakes follow measured terrain and map data, and trees stand where satellite images show forest. Each tree, the light, the clouds and the mist are invented, and the rock and water of the two falls are modelled by hand.</span></p>
+  <p class="cr"><span data-t="footData">Land heights: Terrain Tiles was accessed on 21 and 22 December 2026 from</span> <a href="https://registry.opendata.aws/terrain-tiles/">registry.opendata.aws/terrain-tiles</a>. <span data-t="footSat">Forest and ground colour:</span> <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">contains modified Copernicus Sentinel data 2026</a>. <span data-t="footRoad">Roads, rivers and lakes:</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution">Overture Maps Foundation</a>.</p>
   <p class="cr" data-t="footCr">Photos come from Wikimedia Commons under the licences named beside them, and some are cropped. The paint layers of the Isko wall are taken from Kingshuk Mondal’s photo.</p>
 </div></footer>
 

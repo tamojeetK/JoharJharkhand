@@ -1,10 +1,10 @@
-/* The landing film: six short scenes in a loop. The numbered labels in the bar jump to a scene, and the line under the
+/* The landing film: seven short scenes in a loop. The numbered labels in the bar jump to a scene, and the line under the
    current one shows how far it has run. It pauses when it is out of sight, and it never starts by itself for anyone who
    asked for less motion or is saving data; they get a still for each place and a play button. */
 import { FILM, SCENES } from './data.js';
 
 const FADE = 1.3;
-export function createFilm({ box, scenes, where, play, still, words }) {
+export function createFilm({ box, scenes, line, where, play, still, words }) {
   const wide = matchMedia('(min-aspect-ratio: 1/1)');
   const file = (i, ext) => `film/${FILM[i].id}${wide.matches ? '' : '-tall'}.${ext}`;
   const type = document.createElement('video').canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
@@ -21,7 +21,7 @@ export function createFilm({ box, scenes, where, play, still, words }) {
   function mark() {
     scenes.querySelectorAll('button').forEach((b, i) => { b.style.removeProperty('--p'); if (i === FILM[now].s) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     tints.forEach((t, i) => t.classList.toggle('on', i === now)); box.dataset.now = FILM[now].id;
-    where.textContent = words.place(FILM[now]);
+    line.textContent = words.line(FILM[now]); where.textContent = words.place(FILM[now]);
     play.classList.toggle('off', !want); play.setAttribute('aria-label', want ? words.pause() : words.play());
     run();
   }

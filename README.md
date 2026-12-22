@@ -3,8 +3,9 @@
 A concept for a Jharkhand tourism site, in English and Hindi. It is not an official site of the
 Government of Jharkhand or JTDC.
 
-It opens with a short film of six places: the Patratu road, a river bend at Betla, Dimna lake, Parasnath, Hundru Falls
-and Dassam Falls. The name of the state sits across it in gold. Further down there are two cities seen through doorways,
+It opens with a short film of seven places: the Patratu road, the hills of Saranda, a river bend at Betla, Dimna lake,
+Parasnath, Hundru Falls and Dassam Falls. The name of the state sits across it in gold. Then scrolling lifts you over the
+first ridge of Saranda until hill after hill is in view. Further down there are two cities seen through doorways,
 a trip finder, three travel passes that unfold into strips of postcards, a Sohrai wall that is painted as you scroll,
 six crafts, a calendar and the distances from Ranchi. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
 
@@ -32,8 +33,9 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `index.html` | The page, with the English text |
 | `js/data.js` | Places, trails, festivals, distances and the order of the film, in both languages. **Edit content here.** |
 | `js/hi.js` | Hindi for the buttons, headings and labels |
-| `js/film.js`, `film/` | The film player, its six clips and their still pictures |
+| `js/film.js`, `film/` | The film player, its seven clips and their still pictures |
 | `js/main.js` | Language, trip finder, filters, travel passes, saved trails and scroll motion |
+| `js/climb.js`, `film/climb/` | The climb over Saranda: 41 pictures drawn on a canvas as you scroll, and the cut-outs of the first ridge |
 | `js/beads.js` | Cuts the wavy edges of the menu |
 | `js/post.js` | Draws the stamps and postmarks |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
@@ -56,6 +58,9 @@ No openly licensed footage of these places was found. **To put in real footage**
 | `<id>.webm`, `<id>.mp4` | 1440 × 810 | wide screens |
 | `<id>-tall.webm`, `<id>-tall.mp4` | 648 × 810 | phones and upright tablets |
 | `<id>.webp`, `<id>-tall.webp` | same sizes | the still shown before the clip loads, and with reduced motion |
+
+The climb uses `film/climb/w00.webp` to `w40.webp` (wide) and `t00.webp` to `t40.webp` (upright). The files with an `m`
+(`wm00.webp`) are masks of the first ridge, so the heading can stand behind it.
 
 Then change the note under the film: `filmNote` in `index.html` and `js/hi.js`. The order, the names and the numbered
 labels are in `FILM` and `SCENES` at the top of `js/data.js`. Clips have no sound.

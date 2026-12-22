@@ -35,8 +35,8 @@ async function setLang(next, save) {
 let film = null;
 const quiet = calm.matches || !!navigator.connection?.saveData;
 film = createFilm({
-  box: $('#film'), scenes: $('#scenes'), where: $('#where'), play: $('#play'), still: quiet,
-  words: { place: f => (hi() ? f.hi : f.n), scene: s => (hi() ? s[1] : s[0]), pause: () => tx('pause', 'Pause the film'), play: () => tx('play', 'Play the film') },
+  box: $('#film'), scenes: $('#scenes'), line: $('.yes'), where: $('#where'), play: $('#play'), still: quiet,
+  words: { line: f => (f.y ? (hi() ? f.yhi : f.y) : tx('yes', 'Yes, this is Jharkhand')), place: f => (hi() ? f.hi : f.n), scene: s => (hi() ? s[1] : s[0]), pause: () => tx('pause', 'Pause the film'), play: () => tx('play', 'Play the film') },
 });
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sheet.open && sheet.close(); setLang(hi() ? 'en' : 'hi', true); }));
 
@@ -244,14 +244,14 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
     .to('.film', { y: () => $('#hero').offsetHeight * 0.22, ease: 'none' }, 0).to('.title', { yPercent: -16, ease: 'none' }, 0);
 
   /* the ground changes colour through the page, as the light does through the day */
-  const G = $$('[data-g]').map(e => ({ e, c: gsap.utils.splitColor(e.dataset.g) })); let tops = [];
+  const G = $$('[data-g]').map(e => ({ e, c: gsap.utils.splitColor(e.dataset.g) })); let tops = []; const foot = $('#saranda .haze');   // the mist under the climb is made of the same colour
   const paint = () => {
     const low = scrollY + innerHeight, band = innerHeight * 0.7; let i = 0; while (i < G.length - 1 && low > tops[i + 1] - band) i++;
     const t = i ? clamp((low - tops[i] + band) / band) : 1, a = G[Math.max(0, i - 1)].c, b = G[i].c;
-    document.body.style.backgroundColor = `rgb(${b.map((v, k) => Math.round(a[k] + (v - a[k]) * t))})`;
+    const now = `rgb(${b.map((v, k) => Math.round(a[k] + (v - a[k]) * t))})`; document.body.style.backgroundColor = now; foot.style.setProperty('--g', now);
   };
   const measure = () => { tops = G.map(g => g.e.getBoundingClientRect().top + scrollY); paint(); };
-  const st0 = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: paint, onRefresh: measure }); undo.push(() => { st0.kill(); document.body.style.backgroundColor = ''; });
+  const st0 = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: paint, onRefresh: measure }); undo.push(() => { st0.kill(); document.body.style.backgroundColor = ''; foot.style.removeProperty('--g'); });
 
   $$('[data-weave]').forEach(e => undo.push(weave(e)));
 
@@ -262,6 +262,15 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   gsap.from('.dak figure', { y: -70, rotation: i => (i ? 16 : -14), autoAlpha: 0, duration: 0.8, stagger: 0.18, ease: 'back.out(1.3)', clearProps: 'all', scrollTrigger: { trigger: '.dak', start: 'top 80%', once: true } });
   trailsEl.classList.add('shut'); const fall = () => trailsEl.classList.remove('shut'); undo.push(fall);
   ScrollTrigger.create({ trigger: trailsEl, start: 'top 62%', once: true, onEnter: fall });
+
+  /* Saranda: scrolling lifts the camera over the first ridge */
+  if (tall && !quiet) {
+    const S = $('#saranda'); let climb = null, p = 0, gone = false;
+    S.classList.add('go');
+    const st = ScrollTrigger.create({ trigger: '#saranda .track', start: 'top top', end: 'bottom bottom', onUpdate: s => { p = clamp(s.progress / 0.86); climb?.set(p); }, onRefresh: s => { p = clamp(s.progress / 0.86); climb?.set(p); } });
+    const stopWatch = when2(S, async () => { const { createClimb } = await import('./climb.js'); if (gone) return; climb = createClimb({ box: S, far: $('#sarFar'), near: $('#sarNear'), first: () => S.classList.add('ready') }); climb.set(p); }, '60%');   // its pictures are heavy, so not before the reader has left the landing
+    undo.push(() => { gone = true; stopWatch(); climb?.stop(); st.kill(); S.classList.remove('go', 'ready'); });
+  }
 
   /* photographs drop like warp threads */
   gsap.from($$('.strip', strips), { clipPath: phone.matches ? 'inset(0% 100% 0% 0% round 10px)' : 'inset(0% 0% 100% 0% round 10px)', duration: 1.1, stagger: 0.06, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: strips, start: 'top 82%', once: true } });
@@ -293,7 +302,7 @@ function paintWall(p) {
 }
 
 /* load the painted wall only when the reader is getting close to it */
-function when2(el, fn) { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '180% 0px' }); o.observe(el); }
+function when2(el, fn, near = '180%') { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: `${near} 0px` }); o.observe(el); return () => o.disconnect(); }
 when2($('#walls'), async () => {
   if (!$('#walls').classList.contains('scrolly')) return;
   const m = await import('./wall.js'); STAGES = m.STAGES;

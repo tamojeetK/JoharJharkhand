@@ -55,7 +55,8 @@ p{text-wrap:pretty}
 .nojs{padding:24px var(--gut)}
 
 /* credits: always beside the picture, always small, never faint */
-.cr{font-size:12.5px;line-height:1.4;margin-top:10px;max-width:72ch;color:var(--soft);text-wrap:pretty}
+.cr{font-size:12.5px;line-height:1.4;margin-top:10px;max-width:58ch;color:var(--soft);text-wrap:pretty}
+.wrap.cr{max-width:calc(58ch + 2*var(--gut))}
 
 /* a bank of mist softens the edge where one part of the page meets the next.
    The picture is only a mask, so the mist takes whatever colour the ground has there. */
@@ -106,11 +107,13 @@ p{text-wrap:pretty}
 .title{position:absolute;left:0;right:0;top:calc(50% + var(--y,0vh));padding-inline:5%;translate:0 -8.1vw;white-space:nowrap;transition:top 1.3s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 0 1.6vw rgb(8 52 24/var(--glow,.25)))}
 /* the forest at Patratu carries the title as drawn. The other places need a deeper tint, and two need it lower down. */
 .t-patratu{--t:linear-gradient(#fff 33%,#46afa6 41%,#55b59a 50%,#fff 60%)}
+.t-saranda{--t:linear-gradient(#fff 30%,#7fc0a0 41%,#7cb87a 60%,#e6f2dc 76%,#fff)}
 .t-betla{--t:linear-gradient(#fff 34%,#5fb3c0 43%,#74bb6a 54%,#b4e096 74%,#fff 92%)}
 .t-dimna{--t:linear-gradient(#fff 10%,#efc0da 26%,#4b94aa 42%,#2f8894 62%,#7fc0b4 84%,#8cc3b6)}
 .t-parasnath{--t:linear-gradient(#fff 26%,#5fb3bd 39%,#74bb6a 52%,#93cf7b 70%,#cdeab4)}
 .t-hundru{--t:linear-gradient(#fff 28%,#86b98a 40%,#7db47c 62%,#eef6e6 76%,#fff)}
 .t-dassam{--t:linear-gradient(#fff 28%,#86b98a 40%,#7db47c 62%,#eef6e6 76%,#fff)}
+.hero:has([data-now=saranda]){--y:4vh;--glow:.45}
 .hero:has([data-now=betla]){--y:6vh;--glow:.45}
 .hero:has([data-now=parasnath]){--y:3vh;--glow:.5}
 .hero:has([data-now=dimna]){--glow:.45}
@@ -130,10 +133,10 @@ html[lang=hi] .secret{font-family:var(--head);font-size:4.4vw;margin-top:.4vw;-w
 .play:hover{background:#ffffff26}
 .play svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .play .pl{display:none;fill:currentColor}.play.off .pl{display:block}.play.off .pa{display:none}
-.scenes{display:flex;gap:0 20px}
-.scenes button{position:relative;border:0;background:none;padding:0;min-height:44px;font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;white-space:nowrap;transition:color .3s}
+.scenes{display:flex;gap:0 20px;min-height:44px}
+.scenes button{position:relative;border:0;background:none;padding:0;min-height:44px;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;transition:color .3s}
 html[lang=hi] :is(.yes,.scenes button){letter-spacing:.02em;font-size:14px}
-.scenes button::after{content:"";position:absolute;left:0;right:.17em;bottom:7px;height:2px;background:currentColor;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.scenes button::after{content:"";position:absolute;left:0;right:.13em;bottom:7px;height:2px;background:currentColor;transform:scaleX(var(--p,0));transform-origin:0 50%}
 .scenes button:hover,.scenes [aria-current]{color:#FFD55A}
 .hero :focus-visible{outline-color:var(--gold)}
 /* the one flourish: the stamp is pressed on as the page opens */
@@ -271,6 +274,18 @@ html[lang=hi] .back p{font-size:calc(var(--w)*.062);line-height:1.5}
 .kept h3+p{margin-top:4px}.kept .do{justify-content:flex-start;padding:0;gap:0 22px}
 
 /* painted walls */
+/* Saranda: the words stand between two layers of the same view (js/climb.js). Without motion it is one still picture. */
+.peak{position:relative;height:max(100svh,560px);overflow:hidden;isolation:isolate}
+.peak img,.peak canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.peak picture img,#sarFar,#sarNear{-webkit-mask:linear-gradient(#0000,#000 min(18vh,170px));mask:linear-gradient(#0000,#000 min(18vh,170px))}
+.peak canvas{display:none}
+.climb.go .track{height:330vh}.climb.go .peak{position:sticky;top:0;height:100svh}.climb.ready canvas{display:block}.climb.ready picture{visibility:hidden}
+.peak .say{position:absolute;inset:clamp(84px,12.5vh,130px) 0 auto}
+.peak h2{font-size:clamp(min(50px,14.2vw),min(9.4vw,17vh),168px);line-height:.98;max-width:none;letter-spacing:-.02em}
+.peak .lede{max-width:33em;margin-top:clamp(10px,1.6vh,20px);color:var(--ink)}
+.climb{padding-bottom:var(--sect)}.climb .track{position:relative}.climb .haze{--g:var(--mist)}
+html[lang=hi] .peak h2{font-size:clamp(44px,min(8.4vw,14vh),140px);line-height:1.25;letter-spacing:0}
+
 .walls{position:relative;background:#F6E3C0}
 .walls .haze.down{--g:#D9F0EC}.walls .haze.up{--g:#FFF4CC}
 .wallpic h2{padding-block:calc(var(--sect) + 60px) clamp(28px,3.4vw,52px);max-width:12em}
@@ -358,15 +373,16 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 .foot .cols li a{display:flex;align-items:center;min-height:44px;text-decoration:none}.foot .cols li a:hover{text-decoration:underline}
 .foot .btn{margin-top:22px}
 .foot .note{max-width:76ch;margin-top:34px;padding-top:18px;border-top:1px solid #143a1b4d;font-size:15px}
-.foot .cr{max-width:52ch;color:inherit}
+.foot .cr{max-width:48ch;color:inherit}
 .foot :focus-visible{outline-color:var(--ink)}
 
-@media(max-width:1439px){
+@media(max-width:1699px){
   .scenes{gap:0 clamp(10px,1.2vw,20px)}
   .reel p{position:absolute;left:5%;bottom:calc(100% + 8px);max-width:none;color:var(--cream);text-shadow:0 1px 2px #0a2a0f,0 1px 7px #0a2a0f}
 }
 @media(max-width:1180px){.bead{padding-inline:13px;font-size:14px}.top .logo{font-size:19px;padding-inline:22px}}
-@media(max-width:1130px){.scenes button{font-size:12px;letter-spacing:.08em}}
+/* small laptops: only the scene on screen is named, as on phones */
+@media(min-width:1001px) and (max-width:1260px){.scenes button{min-width:32px}.scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* laptops with a short window: the title sits higher so the stamp stays clear of it */
 @media(min-width:1001px) and (min-aspect-ratio:17/10){.title{translate:0 -10.4vw}html[lang=hi] .title{translate:0 -17.2vw}.stamp{width:min(20vw,31vh)}}
 
@@ -423,5 +439,19 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
   .rows .way{width:calc(var(--w)*.72)}
   .fringe{height:112px;background-size:896px 112px}.foot .fringe{height:140px;background-size:1120px 140px}.shawl{background-size:100% calc(100% - 90px)}
 }
-@media(max-width:350px){.reel p{font-size:11px;line-height:1.3;flex-basis:calc(100% - var(--bw) + 12px)}}
+/* short phones: the title stays up so the stamp has room under it */
+@media(max-width:720px) and (max-height:700px){.hero{--y:0vh!important}.stamp{width:19vh}}
+/* phones and tablets held sideways: one low bar, a smaller stamp, and the whole landing in one view */
+@media(max-width:1000px) and (min-aspect-ratio:11/10){
+  .hero{height:max(100svh,330px)}
+  .title{padding-inline:5%;translate:0 -9.6vw}h1{font-size:15.1vw}.secret{font-size:7.27vw;margin:-1.35vw 1.35% 0 0}
+  html[lang=hi] .title{translate:0 -15.6vw}html[lang=hi] h1{font-size:17.5vw}html[lang=hi] .secret{font-size:4.4vw;margin-top:.4vw}
+  .sill{flex-wrap:nowrap;min-height:78px;gap:12px 18px;padding:8px max(5%,var(--bw) + 10px) 8px 5%}.here{margin-right:0}.play,.scenes{order:0}.where{font-size:16px}.yes{letter-spacing:.12em}
+  .reel p{position:absolute;left:5%;bottom:calc(100% + 5px);min-height:0;padding:0;font-size:12px;text-shadow:0 1px 2px #0a2a0f,0 1px 7px #0a2a0f}
+  .scenes{flex:none;margin-left:auto;gap:0 4px}.scenes button{min-width:26px;font-size:12px;letter-spacing:.06em}.scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stamp{width:min(18vw,27vh);bottom:62px;right:8px}
+}
+@media(max-width:1000px) and (min-aspect-ratio:17/10){.hero{--y:0vh!important}.title{translate:0 -11.2vw}html[lang=hi] .title{translate:0 -17.2vw}.stamp{width:21vh;bottom:56px}}
+@media(max-width:800px) and (min-aspect-ratio:11/10){.scenes{display:none}}
+@media(max-width:350px){.scenes button{min-width:37px;letter-spacing:.06em}.where{font-size:15px}.yes{letter-spacing:.1em}.reel p{font-size:11px;line-height:1.3;flex-basis:calc(100% - var(--bw) + 12px)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
