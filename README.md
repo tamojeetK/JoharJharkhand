@@ -3,14 +3,14 @@
 A concept for a Jharkhand tourism site, in English and Hindi. It is not an official site of the
 Government of Jharkhand or JTDC.
 
-It opens with a short film of one day: dawn over Parasnath, a river bend at Betla, Hundru Falls, the Patratu
-road, Dassam Falls, and dusk on Dimna lake. The page takes its colours from that light and moves from dawn to
-night as you scroll. Further down you can pick what you want to see and when, follow three routes stitched across a 3D map of the real terrain,
-watch a Sohrai wall being painted as you scroll, and check the months and the distances from Ranchi.
+It opens with a short film of six places: the Patratu road, a river bend at Betla, Dimna lake, Parasnath, Hundru Falls
+and Dassam Falls. The name of the state sits across it in gold. Further down there are two cities seen through doorways,
+a trip finder, three travel passes that unfold into strips of postcards, a Sohrai wall that is painted as you scroll,
+six crafts, a calendar and the distances from Ranchi. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
 
 ## Run it
 
-There is no build step. The page loads its map and modules over HTTP, so use a small local server
+There is no build step. The page loads its modules over HTTP, so use a small local server
 rather than opening the file directly.
 
 ```bash
@@ -30,15 +30,15 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | Path | What it holds |
 | --- | --- |
 | `index.html` | The page, with the English text |
-| `js/data.js` | Places, routes, map pins, festivals and distances, in both languages. **Edit content here.** |
+| `js/data.js` | Places, trails, festivals, distances and the order of the film, in both languages. **Edit content here.** |
 | `js/hi.js` | Hindi for the buttons, headings and labels |
 | `js/film.js`, `film/` | The film player, its six clips and their still pictures |
-| `js/main.js` | Language, trip finder, filters, routes, menu and scroll motion |
-| `js/land.js`, `js/geo.js` | The 3D map (Three.js) |
-| `js/still.js` | The same routes on a still map, for browsers without WebGL |
+| `js/main.js` | Language, trip finder, filters, travel passes, saved trails and scroll motion |
+| `js/beads.js` | Cuts the wavy edges of the menu |
+| `js/post.js` | Draws the stamps and postmarks |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
 | `css/site.css` | All styles |
-| `data/` | Ground heights, state outline, brush paths |
+| `data/` | Brush paths for the painted wall |
 | `img/`, `fonts/`, `vendor/` | Pictures, typefaces, and local copies of the libraries |
 | `SOURCES.md` | The source of every fact and photo, and what still needs checking |
 
@@ -57,8 +57,15 @@ No openly licensed footage of these places was found. **To put in real footage**
 | `<id>-tall.webm`, `<id>-tall.mp4` | 648 × 810 | phones and upright tablets |
 | `<id>.webp`, `<id>-tall.webp` | same sizes | the still shown before the clip loads, and with reduced motion |
 
-Then change the note under the film: `filmNote` in `index.html` and `js/hi.js`. The order, names and times of day are in
-`FILM` at the top of `js/data.js`. Clips have no sound.
+Then change the note under the film: `filmNote` in `index.html` and `js/hi.js`. The order, the names and the numbered
+labels are in `FILM` and `SCENES` at the top of `js/data.js`. Clips have no sound.
+
+## Travel passes
+
+Each trail is a list of stops in `TRAILS` in `js/data.js`. A stop with a picture shows the picture side of its postcard.
+A stop without one (Ranchi, Jonha, Netarhat, Lodh, Jamshedpur, Ghatshila, Amadubi) shows the written side, because there is no
+photo for it yet. When you have one, add the place to `PLACES` and put its id in the stop. "Save trail" keeps the choice in
+the reader's own browser and nowhere else.
 
 ## Swap the two drawings for photos
 
@@ -79,8 +86,7 @@ rendered views for now. When you add a real photo there, remove `made: true` so 
 - **Hindi text:** needs a Hindi editor.
 - **ᱡᱚᱦᱟᱨ:** the Ol Chiki spelling needs a Santali reader.
 - **The painting steps:** come from the project's mood board. Ask a Sohrai painter.
-- **Six map pins:** Netarhat, Betla, Lodh, Hazaribagh, Dalma and Maluti are approximate.
-- **Route lines:** join the stops directly. They are not roads.
+- **The day counts of the three trails** (3, 4 and 3 days) come from the first design of this site, not from a published source.
 
 `SOURCES.md` has the details, and the facts that were left out because sources disagree.
 
@@ -88,10 +94,9 @@ rendered views for now. When you add a real photo there, remove `made: true` so 
 
 - The film has a pause button, stops when it is off screen, and does not start by itself with "reduce motion" or a
   data saver on. Those readers get a still for each place and can press play.
-- With "reduce motion" on, nothing is pinned or animated. The wall shows as the finished photo and the
-  map as a full view with its routes drawn.
-- Without WebGL, the map becomes a still picture with the same pins and routes.
-- The map and the wall load only when the reader gets near them.
+- With "reduce motion" on, nothing is pinned or animated. The wall shows as the finished photo and the first travel pass
+  is already open.
+- The painted wall loads only when the reader gets near it.
 - Everything works from the keyboard, with a visible focus ring.
 
 ## Netlify badge
@@ -101,17 +106,7 @@ out of that corner. If the badge goes away, set `--bw` and `--bh` at the top of 
 
 ## Libraries
 
-GSAP 3.15.1 with ScrollTrigger (GSAP standard licence, free to use), Lenis 1.3.32 (MIT) and Three.js 0.188.0 (MIT).
-`vendor/three.min.js` holds only the parts this page uses. To rebuild it after using a new Three.js class
-in `js/land.js`, list every class you need in an `entry.js`:
-
-```js
-export { WebGLRenderer, Scene, Fog, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, MeshBasicMaterial, ShaderMaterial, TextureLoader, CanvasTexture, SRGBColorSpace, RepeatWrapping, DoubleSide, Vector3, Color, SphereGeometry } from 'three';
-```
-
-```bash
-npm install three@0.188.0 esbuild && npx esbuild entry.js --bundle --minify --format=esm --outfile=vendor/three.min.js
-```
+GSAP 3.15.1 with ScrollTrigger (GSAP standard licence, free to use) and Lenis 1.3.32 (MIT).
 
 ## Licences and cultural rights
 

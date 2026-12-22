@@ -1,4 +1,4 @@
-/* Everything you can edit without touching the design: places, routes, calendar, distances.
+/* Everything you can edit without touching the design: places, trails, calendar, distances.
 
    To swap a photo, change img, alt and cr together.
    Set img and cr to null to show a labelled empty slot instead.
@@ -7,21 +7,23 @@
 
    hi holds the Hindi wording. Anything missing there falls back to English. */
 
-/* The film at the top, in the order of the day. Each shot is four files in film/: <id>.mp4, <id>.webm and the still
-   <id>.webp for wide screens, and the same three ending in -tall for phones. To use real footage, replace those files and
-   change the note under the film in index.html (filmNote) and js/hi.js. Any length from about 4 seconds works. */
+/* The scenes at the top, in playing order. Each is four files in film/: <id>.mp4, <id>.webm and the still <id>.webp for
+   wide screens, and the same three ending in -tall for phones. To use real footage, replace those files and change the
+   note in the bar in index.html (filmNote) and js/hi.js. Any length from about 4 seconds works.
+   s is the numbered label the scene belongs to. */
+export const SCENES = [['Highlands', 'पहाड़'], ['Waterfalls', 'झरने'], ['Valleys', 'घाटियाँ'], ['Forests', 'जंगल'], ['Lakes', 'झीलें']];
 export const FILM = [
-  { id: 'parasnath', n: 'Parasnath', t: 'Dawn', hi: ['पारसनाथ', 'भोर'] },
-  { id: 'betla', n: 'Betla', t: 'Early morning', hi: ['बेतला', 'सुबह-सुबह'] },
-  { id: 'hundru', n: 'Hundru Falls', t: 'Morning', hi: ['हुंडरू जलप्रपात', 'सुबह'] },
-  { id: 'patratu', n: 'Patratu Valley', t: 'Late morning', hi: ['पतरातू घाटी', 'दोपहर से पहले'] },
-  { id: 'dassam', n: 'Dassam Falls', t: 'Late afternoon', hi: ['दशम जलप्रपात', 'ढलती दोपहर'] },
-  { id: 'dimna', n: 'Dimna Lake', t: 'Dusk', hi: ['डिमना झील', 'साँझ'] },
+  { id: 'patratu', s: 2, n: 'Patratu Valley, Ramgarh', hi: 'पतरातू घाटी, रामगढ़' },
+  { id: 'betla', s: 3, n: 'Betla National Park, Latehar', hi: 'बेतला राष्ट्रीय उद्यान, लातेहार' },
+  { id: 'dimna', s: 4, n: 'Dimna Lake, Jamshedpur', hi: 'डिमना झील, जमशेदपुर' },
+  { id: 'parasnath', s: 0, n: 'Parasnath hill, Giridih', hi: 'पारसनाथ पहाड़ी, गिरिडीह' },
+  { id: 'hundru', s: 1, n: 'Hundru Falls, Ranchi', hi: 'हुंडरू जलप्रपात, राँची' },
+  { id: 'dassam', s: 1, n: 'Dassam Falls, Ranchi', hi: 'दशम जलप्रपात, राँची' },
 ];
 
 export const PLACES = [
   {
-    id: 'dassam', n: 'Dassam Falls', img: 'dassam', w: 1280, h: 960, k: ['falls'], pos: '42% 40%', pin: 'Dassam Falls',
+    id: 'dassam', n: 'Dassam Falls', img: 'dassam', w: 1280, h: 960, k: ['falls'], pos: '42% 40%',
     alt: 'The Kanchi river falling over broad steps of rock at Dassam Falls, with visitors on the rocks below',
     d: 'The Kanchi river drops about 44\u00a0m over broken rock. It is roughly 40\u00a0km from Ranchi, and fullest from July to September.',
     cr: ['Dassam Falls, Ranchi district', 'Kingshuk Mondal', 'by4', 'Dassam Falls, Jharkhand, India 02.jpg'],
@@ -32,7 +34,7 @@ export const PLACES = [
     },
   },
   {
-    id: 'parasnath', n: 'Parasnath', img: 'parasnath', w: 1280, h: 960, k: ['hills'], pos: '50% 70%', pin: 'Parasnath',
+    id: 'parasnath', n: 'Parasnath', img: 'parasnath', w: 1280, h: 960, k: ['hills'], pos: '50% 70%',
     alt: 'Cloud rolling over the forested slopes of Parasnath hill in the rainy season',
     d: 'Cloud drifts over these forested slopes in the rains. The top is about 1,375\u00a0m in the height data this page uses.',
     cr: ['Parasnath hill, Giridih', 'Shubham Jain', 'sa4', 'Shikharji 02.jpg'],
@@ -43,18 +45,18 @@ export const PLACES = [
     },
   },
   {
-    id: 'hundru', n: 'Hundru Falls', img: 'hundru', w: 1280, h: 960, made: true, k: ['falls'], pos: '50% 50%', pin: 'Hundru Falls',
-    alt: 'A rendered view of Hundru Falls: white water dropping over brown rock into a pool, with forest all round',
+    id: 'hundru', n: 'Hundru Falls', img: 'hundru', w: 1080, h: 810, made: true, k: ['falls'], pos: '50% 50%',
+    alt: 'A rendered view of Hundru Falls: white water dropping over a green, mossy rock wall, with forest along the top',
     d: 'The Subarnarekha river drops 98\u00a0m here, one of the tallest falls in Jharkhand.',
     cr: null,
     hi: {
-      n: 'हुंडरू जलप्रपात', alt: 'हुंडरू जलप्रपात का कंप्यूटर से बना दृश्य: भूरी चट्टानों से कुंड में गिरता सफ़ेद पानी, चारों ओर जंगल',
+      n: 'हुंडरू जलप्रपात', alt: 'हुंडरू जलप्रपात का कंप्यूटर से बना दृश्य: हरी काई वाली चट्टान से गिरता सफ़ेद पानी, ऊपर जंगल',
       d: 'यहाँ स्वर्णरेखा नदी 98\u00a0मीटर नीचे गिरती है। यह झारखंड के सबसे ऊँचे झरनों में है।',
       cap: 'हुंडरू जलप्रपात',
     },
   },
   {
-    id: 'netarhat', n: 'Netarhat', img: 'netarhat', w: 1280, h: 720, k: ['hills'], pos: '44% 50%', pin: 'Netarhat',
+    id: 'netarhat', n: 'Netarhat', img: 'netarhat', w: 1280, h: 720, k: ['hills'], pos: '44% 50%',
     alt: 'A painted statue of two seated figures against the setting sun at Netarhat',
     d: 'People call it the Queen of Chotanagpur. It sits at about 3,500\u00a0ft and stays cool all year. Be at Magnolia Point for sunset.',
     cr: ['Sunset at Netarhat', 'Noukayami', 'sa4', 'Sunsetttt.jpg'],
@@ -65,7 +67,7 @@ export const PLACES = [
     },
   },
   {
-    id: 'betla', n: 'Betla', img: 'betla', w: 844, h: 606, k: ['wild'], pos: '49% 60%', pin: 'Betla',
+    id: 'betla', n: 'Betla', img: 'betla', w: 844, h: 606, k: ['wild'], pos: '49% 60%',
     alt: 'Two gaur, large wild oxen, in dry forest in Betla National Park',
     d: 'A national park of about 232\u00a0sq km, with elephants, sloth bears and more than 200 species of birds.',
     cr: ['Gaur in Betla National Park', 'Marian kispotta', 'sa4', 'Wild gaur.jpg'],
@@ -76,7 +78,7 @@ export const PLACES = [
     },
   },
   {
-    id: 'isko', n: 'Isko', img: 'isko', w: 960, h: 793, k: ['painted'], pin: 'Isko',
+    id: 'isko', n: 'Isko', img: 'isko', w: 960, h: 793, k: ['painted'],
     alt: 'Red and white leaves on a black stem, painted on a mud wall at Isko',
     d: 'Mud walls in this Hazaribagh village carry Munda Sohrai paintings. The painted rock shelter close by is a protected site.',
     cr: ['Sohrai painting at Isko village, Hazaribagh', 'Kingshuk Mondal', 'by4', 'A Munda tribesman sitting in front of wall decorated with Munda style Sohrai Painting at Isko Village, Hazaribagh.jpg'],
@@ -87,7 +89,7 @@ export const PLACES = [
     },
   },
   {
-    id: 'maluti', n: 'Maluti', img: 'maluti', w: 1280, h: 857, k: ['temples'], pos: '22% 50%', pin: 'Maluti',
+    id: 'maluti', n: 'Maluti', img: 'maluti', w: 1280, h: 857, k: ['temples'], pos: '22% 50%',
     alt: 'A cluster of small terracotta temples in Maluti village',
     d: 'This village in Dumka district once had 108 terracotta temples. 72 are still standing.',
     cr: ['Temples at Maluti, Dumka district', 'amitabho58', 'sa3', '"1. Cluster Of Temples in the village of Maluti in the Dumka district of Jharkhand.jpg'],
@@ -98,7 +100,7 @@ export const PLACES = [
     },
   },
   {
-    id: 'patratu', n: 'Patratu', img: 'patratu', w: 1280, h: 960, k: ['hills'], pos: '40% 60%', pin: 'Patratu',
+    id: 'patratu', n: 'Patratu', img: 'patratu', w: 1280, h: 960, k: ['hills'], pos: '40% 60%',
     alt: 'A road bending through forested hills at Patratu, with the reservoir beyond',
     d: 'The valley road folds back on itself through the forest, down towards the reservoir. It is about 40\u00a0km from Ranchi.',
     cr: ['Patratu Valley, Ramgarh district', 'TribhuwanKumar', 'sa4', 'Patratu valley.jpg'],
@@ -109,8 +111,8 @@ export const PLACES = [
     },
   },
   {
-    id: 'dimna', n: 'Dimna Lake', img: 'dimna', w: 1280, h: 960, made: true, k: ['hills'], pos: '50% 50%', pin: 'Dimna Lake',
-    alt: 'A rendered view of Dimna lake at dusk, with the Dalma hills behind the still water',
+    id: 'dimna', n: 'Dimna Lake', img: 'dimna', w: 1080, h: 810, made: true, k: ['hills'], pos: '50% 50%',
+    alt: 'A rendered view of Dimna lake under a pink evening sky, with the Dalma hills behind the still water',
     d: 'A man-made lake at the foot of the Dalma hills, 13\u00a0km from Jamshedpur. Fog settles here from November to February.',
     cr: null,
     hi: {
@@ -120,7 +122,7 @@ export const PLACES = [
     },
   },
   {
-    id: 'dalma', n: 'Dalma', img: 'dalma', w: 1280, h: 848, k: ['wild', 'hills'], pos: '40% 45%', pin: 'Dalma',
+    id: 'dalma', n: 'Dalma', img: 'dalma', w: 1280, h: 848, k: ['wild', 'hills'], pos: '40% 45%',
     alt: 'An Indian giant squirrel feeding in a tree in Dalma Wildlife Sanctuary',
     d: 'An elephant sanctuary since 1975, about 30\u00a0km from Jamshedpur. Look up as well, because giant squirrels live in these trees.',
     cr: ['Indian giant squirrel in Dalma Wildlife Sanctuary', 'Joydeep 87', 'sa4', 'Time For Lunch.jpg'],
@@ -140,44 +142,42 @@ export const WINDOWS = [
 ];
 
 /* Map pins: [longitude, latitude, Hindi name]. See SOURCES.md for which ones are approximate. */
-export const PINS = {
-  Ranchi: [85.3094, 23.3432, 'राँची'],
-  Netarhat: [84.27, 23.48, 'नेतरहाट'],
-  Betla: [84.19, 23.89, 'बेतला'],
-  'Hundru Falls': [85.65, 23.45, 'हुंडरू जलप्रपात'],
-  'Dassam Falls': [85.4664, 23.1433, 'दशम जलप्रपात'],
-  Hazaribagh: [85.36, 23.99, 'हज़ारीबाग'],
-  Deoghar: [86.699, 24.4898, 'देवघर'],
-  Jamshedpur: [86.1855, 22.8028, 'जमशेदपुर'],
-  Dalma: [86.22, 22.89, 'दलमा'],
-  'Dimna Lake': [86.2597, 22.8619, 'डिमना झील'],
-  Seraikela: [85.9313, 22.6996, 'सरायकेला'],
-  Dumka: [87.2486, 24.2678, 'दुमका'],
-  Parasnath: [86.135, 23.963, 'पारसनाथ'],
-  'Lodh Falls': [84.02, 23.48, 'लोध जलप्रपात'],
-  Patratu: [85.2731, 23.5749, 'पतरातू'],
-  Isko: [85.3274, 23.8085, 'इस्को'],
-  Maluti: [87.675, 24.157, 'मलूटी'],
-};
-
-/* s = stops, d = one note per stop. The lines on the map join the stops directly, not by road. */
-export const ROUTES = [
+/* Travel passes. Each stop: [name, note, picture id from PLACES or null, words for the written side, motif, Hindi name, Hindi note, Hindi words].
+   A stop with no picture shows the written side of its postcard. Give it a picture id and it turns over. */
+export const TRAILS = [
   {
-    n: 'The high edge', s: ['Ranchi', 'Netarhat', 'Lodh Falls', 'Betla'],
-    d: ['Start here by air, rail or road.', '150 km from Ranchi, 3,500 ft up. Watch the sun go down at Magnolia Point.', '60 km from Netarhat, in the forest.', 'A national park of about 232 sq km. Stop at Suga Bandh on the way.'],
-    hi: { n: 'ऊँचा किनारा', d: ['यहाँ हवाई जहाज़, रेल या सड़क से पहुँचिए।', 'राँची से 150 किमी, 3,500 फ़ीट ऊपर। मैगनोलिया पॉइंट से सूर्यास्त देखिए।', 'नेतरहाट से 60 किमी, जंगल के बीच।', 'लगभग 232 वर्ग किमी का राष्ट्रीय उद्यान। रास्ते में सुगा बाँध पर रुकिए।'] },
+    n: 'The Waterfall & Valley Circuit', days: 3, hi: 'झरने और घाटी का चक्कर',
+    s: [
+      ['Ranchi', 'Use the city as your base.', null, 'Pack light, start early', 'flower', 'राँची', 'शहर में ठहरिए और यहीं से निकलिए।', 'सामान कम, सुबह जल्दी'],
+      ['Patratu Valley', 'About 40\u00a0km from Ranchi, on a road that folds back on itself again and again.', 'patratu', '', '', 'पतरातू घाटी', 'राँची से लगभग 40\u00a0किमी, बार-बार मुड़ती सड़क पर।', ''],
+      ['Hundru Falls', 'The Subarnarekha drops 98\u00a0m here.', 'hundru', '', '', 'हुंडरू जलप्रपात', 'स्वर्णरेखा नदी यहाँ 98\u00a0मीटर नीचे गिरती है।', ''],
+      ['Dassam Falls', 'On the Kanchi river, and fullest from July to September.', 'dassam', '', '', 'दशम जलप्रपात', 'काँची नदी पर। जुलाई से सितंबर तक सबसे ज़्यादा पानी।', ''],
+      ['Jonha Falls', 'About 40\u00a0km from Ranchi, so end here and be back in town by night.', null, 'One more, before home', 'falls', 'जोन्हा जलप्रपात', 'राँची से लगभग 40\u00a0किमी। यहाँ से रात तक शहर लौट आइए।', 'घर से पहले एक और'],
+    ],
   },
   {
-    n: 'Falls around Ranchi', s: ['Ranchi', 'Hundru Falls', 'Dassam Falls'],
-    d: ['Use the city as your base.', 'The Subarnarekha drops 98 m here.', 'About 40 km from Ranchi, on the Kanchi river. Fullest from July to September.'],
-    hi: { n: 'राँची के आसपास के झरने', d: ['शहर में ठहरिए और यहीं से निकलिए।', 'स्वर्णरेखा नदी यहाँ 98 मीटर नीचे गिरती है।', 'राँची से लगभग 40 किमी, काँची नदी पर। जुलाई से सितंबर तक सबसे ज़्यादा पानी।'] },
+    n: 'Highlands, Pines & Wild Sal', days: 4, hi: 'ऊँचे पठार, चीड़ और साल के जंगल',
+    s: [
+      ['Netarhat', '150\u00a0km from Ranchi and about 3,500\u00a0ft up, so it stays cool all year.', null, 'Bring a shawl', 'pine', 'नेतरहाट', 'राँची से 150\u00a0किमी, लगभग 3,500\u00a0फ़ीट ऊपर, इसलिए साल भर ठंडा।', 'शॉल साथ रखिए'],
+      ['Magnolia Point', 'Be here for sunset.', 'netarhat', '', '', 'मैगनोलिया पॉइंट', 'सूर्यास्त यहीं से देखिए।', ''],
+      ['Lodh Falls', '60\u00a0km from Netarhat, in the forest.', null, 'You hear it first', 'falls', 'लोध जलप्रपात', 'नेतरहाट से 60\u00a0किमी, जंगल के बीच।', 'पहले आवाज़ आती है'],
+      ['Betla National Park', 'About 232\u00a0sq\u00a0km of forest. Stop at Suga Bandh on the way.', 'betla', '', '', 'बेतला राष्ट्रीय उद्यान', 'लगभग 232\u00a0वर्ग\u00a0किमी का जंगल। रास्ते में सुगा बाँध पर रुकिए।', ''],
+    ],
   },
   {
-    n: 'Elephants and masks', s: ['Ranchi', 'Dalma', 'Jamshedpur', 'Seraikela'],
-    d: ['Leave from the capital.', '100 km from Ranchi. An elephant sanctuary since 1975.', '30 km from Dalma, with Dimna lake 13 km out of town.', 'Home of the masked Seraikela Chhau.'],
-    hi: { n: 'हाथी और मुखौटे', d: ['राजधानी से निकलिए।', 'राँची से 100 किमी। 1975 से हाथियों का अभयारण्य।', 'दलमा से 30 किमी। डिमना झील शहर से 13 किमी दूर है।', 'मुखौटों वाले सरायकेला छऊ का घर।'] },
+    n: 'The Cool Twin & Scroll Village', days: 3, hi: 'जमशेदपुर और चित्रकथाओं का गाँव',
+    s: [
+      ['Jamshedpur', 'The planned city built around a steelworks.', null, 'Meet me at the park', 'wheel', 'जमशेदपुर', 'इस्पात के कारख़ाने के चारों ओर बसा योजनाबद्ध शहर।', 'पार्क में मिलते हैं'],
+      ['Dimna Lake', '13\u00a0km out of town, at the foot of the Dalma hills.', 'dimna', '', '', 'डिमना झील', 'शहर से 13\u00a0किमी, दलमा की पहाड़ियों के नीचे।', ''],
+      ['Dalma Hills', 'A sanctuary for elephants since 1975.', 'dalma', '', '', 'दलमा की पहाड़ियाँ', '1975 से हाथियों का अभयारण्य।', ''],
+      ['Ghatshila', 'A riverside town on the Subarnarekha.', null, 'Slow down here', 'river', 'घाटशिला', 'स्वर्णरेखा के किनारे बसा शहर।', 'यहाँ ज़रा ठहरिए'],
+      ['Amadubi', 'The village of the Paitkar scroll painters.', null, 'Ask for the song', 'scroll', 'अमाडुबी', 'पाइटकर चित्रकथाएँ बनाने वालों का गाँव।', 'गीत भी सुनिए'],
+    ],
   },
 ];
+
+/* The two postcards beside the opening line: picture id and what is written on them. */
+export const DAK = [['dassam', 'The Dassam cascades', 'दशम के झरने'], ['netarhat', 'Queen of Chotanagpur', 'छोटानागपुर की रानी']];
 
 /* The year: [name, note, first month, last month, kind, Hindi name, Hindi note].
    kind 's' is a season, 'f' a festival. A run past December wraps round. */

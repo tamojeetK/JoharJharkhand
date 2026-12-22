@@ -19,6 +19,17 @@ Every factual line on the page has a source here. Lines without a good source we
 | Dimna lake: man-made, 13 km from Jamshedpur, fog November to February | "Just 13 km away from this city, is Dimna Lake, a man-made oasis covering an area of about two square miles" | II `/jamshedpur/dimna-lake` |
 | Dimna lake: at the foot of the Dalma hills | "nestled at the foothills of the Dalma range" | II |
 | Parasnath: top at about 1,375 m | highest value in the elevation data for the hill: 1,376 m | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), measured for this page |
+| 32 tribal cultures | 32 Scheduled Tribes in the state (search extracts) | [Tribal Research Institute, Jharkhand](https://www.trijharkhand.in/en/tribes-of-jharkhand), [Wikipedia](https://en.wikipedia.org/wiki/Tribes_of_Jharkhand) |
+| Stamp: "Est. 2000", "Land of forests" | statehood on 15 November 2000; meaning of the name | [jharkhand.gov.in](https://jharkhand.gov.in/home/AboutState), [Wikipedia](https://en.wikipedia.org/wiki/Jharkhand) |
+| Stamp: Ranchi 834001 | PIN of Ranchi GPO | [villageinfo.in](https://villageinfo.in/post-office/ranchi-gpo-834001/) |
+| Film captions: districts of the six places | listed on the district sites | [Latehar](https://latehar.nic.in/tourist-place/betla-national-park/), [Ranchi](https://ranchi.nic.in/tourist-place/hundru-waterfall/), [Jamshedpur](https://jamshedpur.nic.in/tourist-place/dimna-lake), [Ramgarh](https://ramgarh.nic.in/tourist-place/patratu-dam/) |
+| Jamshedpur: planned, Jubilee Park | a planned city; park given by Tata Steel | [Wikipedia](https://en.wikipedia.org/wiki/Jubilee_Park,_Jamshedpur), [travelindia.io](https://travelindia.io/travel-to-jamshedpur/) |
+| Magnolia Point: sunset | also called Sunset Point, near Netarhat | [Latehar district](https://latehar.nic.in/tourist-place/magnolia-sunset-point/) |
+| Netarhat: pine forest | page text | [Wikipedia](https://en.wikipedia.org/wiki/Netarhat) |
+| Ghatshila: on the Subarnarekha | page text (search extract) | [Tripoto](https://www.tripoto.com/jharkhand/places-to-visit/ghatshila) |
+| Khovar: white over black, cut with a comb or fingers, for weddings | search extracts | [Folkartopedia](https://www.folkartopedia.com/folk-painting/photo-archives-khovar-painting-hazaribagh-jharkhand/), [Arts of the Earth](https://www.artsoftheearthindia.in/painting/hazaribagh-khovar-painting-648776426) |
+| Paitkar: scrolls of Amadubi, each with a song | "traditional scroll painting of Amadubi"; each painting has a song that goes with it (search extracts) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/54), [Rural India Online](https://ruralindiaonline.org/article/in-jharkhand-paitkar-art-is-fading-out) |
+| Jadopatia: Santhal families, Dumka, the soul after death, sung while unrolled | search extracts | [Craft Revival Trust](https://www.asiainch.org/craft/jadopatiya-painting-of-jharkhand/), [Philadelphia Museum of Art](https://philamuseum.org/collection/object/106661), [Abir Pothi](https://www.abirpothi.com/the-miracle-workers-story-of-jadu-patuas-of-jharkhand/) |
 | McCluskieganj 60 km, Deoghar about 240 km from Ranchi | page text | II |
 | Ranchi and Deoghar: best October to March | "ideal time to visit Ranchi is from October to March" | II |
 | Patratu: about 40 km from Ranchi | "approx. 40 KMS from Ranchi" | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/190/3). The [Ramgarh district site](https://ramgarh.nic.in/tourist-place/patratu-dam/) says 28 km. |
@@ -38,7 +49,8 @@ Every factual line on the page has a source here. Lines without a good source we
 
 - **Distance from Ranchi to Hundru Falls.** An II page gives 11 km. The mapped position of the falls does not fit that, so no distance is shown.
 - **Height of Lodh Falls.** II calls it the highest in the state at 143 ft, and also gives Hundru 98 m. Both cannot be right.
-- **Trail lengths and day counts** from the current live page. No source found.
+- **Trail lengths in kilometres.** No source found. The day counts on the travel passes come from the first design of this site and are a plan, not a sourced fact.
+- **From the first design:** "0% tourist crowds", "30%+ forest cover" and "468 ft" for Lodh Falls. No source found, or sources disagree.
 - **"One of India's oldest national parks"** for Betla, from the current live page. II says it became a national park in 1989.
 
 ## Needs a person to check
@@ -49,7 +61,6 @@ Every factual line on the page has a source here. Lines without a good source we
 - Two openly licensed photos could stand in for them. Wikimedia refused this project's automated downloads, so a person has to save them: [Radha Krishna in Seraikella Chhau](https://commons.wikimedia.org/wiki/File:Radha_Khrisna_in_Seraikella_Chhau_Dance.jpg) (Ramesh Lalwani, CC BY 2.0) and [Making of Dokra metal craft](https://commons.wikimedia.org/wiki/File:Making_of_Dokra_Metal_Craft.jpg) (Contact Base, CC BY-SA 4.0; the page does not say where it was taken).
 - The wall-painting steps. They come from the mood board, not from a published source or a Sohrai painter.
 - The distance to Patratu. [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/190/3) says "approx. 40 KMS from Ranchi"; the [Ramgarh district site](https://ramgarh.nic.in/tourist-place/patratu-dam/) says 28 km. The page uses 40.
-- Pin positions. Dassam, Hundru, Isko, Patratu and Parasnath match the coordinates stored with the photos. Ranchi, Deoghar, Jamshedpur, Seraikela and Dumka match GeoNames. Netarhat, Betla, Lodh, Hazaribagh, Dalma and Maluti are approximate.
 
 ## Photos
 
@@ -90,15 +101,19 @@ Rendered in Blender 5.3 for this page. It is not footage, and the page says so.
 Sentinel-2 scenes: `S2A_45QUG_20231014_0_L2A` (Patratu), `S2B_45QVG_20251107_0_L2A` (Parasnath), `S2A_45QUF_20251114_0_L2A`
 (Hundru, Dassam), `S2A_44QRM_20231126_0_L2A` (Betla), `S2A_45QVF_20231014_0_L2A` (Dimna).
 
-`img/hundru*.webp`, `img/dimna*.webp` and `film/dusk*.webp` are frames from the same renders.
+`img/hundru*.webp` and `img/dimna*.webp` are frames from the same renders.
 
 ## Drawn for this page
 
+- Combed mud behind the footer: a texture computed for this page and coloured in the gold of the title. It is not a photo of a wall.
 - Woven bands and tassels: redrawn as vectors from the Kukhna photos in the mood board. The thread is printed in a softer red than the real cloth, and the page says so.
-- Relief map: rendered from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), accessed 21 December 2026. State outline from the MIT-licensed `datamaps` package.
+- `img/stamp.svg`: from the project owner's own Figma design "4Redone". Its five smallest lines were set again in Plus Jakarta Sans.
+- Khovar, Paitkar and Jadopatia signs, and the small stamps on the postcards: drawn for this page. They stand for each craft and are not copies of real works.
+- The menu: wavy gold labels on one line, after a picture the project owner found on Pinterest. Nothing was copied from it.
 - The third mood board sheet of motifs was not used. Its own text says "THE TODA ANKLET" and "THE NILGIRI WILD ROSE", so it shows Toda embroidery from the Nilgiri hills, not Jharkhand.
 
 ## Typefaces
 
-Gotu and Mukta by Ek Type, each covering Latin and Devanagari, and Noto Sans Ol Chiki. All under the SIL Open Font License
-(copies in `fonts/`). `gotu-devanagari-few.woff2` holds only the letters the English page needs; the full Devanagari files load on the Hindi page.
+Gloock, Pinyon Script, Playfair Display and Plus Jakarta Sans for English. Rozha One and Mukta for Hindi. Noto Sans Ol Chiki for
+ᱡᱚᱦᱟᱨ. All under the SIL Open Font License (copies in `fonts/`). `rozha-devanagari-few.woff2` holds only the letters the English
+page needs; the full Devanagari files load on the Hindi page.
