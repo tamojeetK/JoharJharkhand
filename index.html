@@ -10,9 +10,9 @@
 <meta property="og:description" content="Waterfalls, sal forest and painted mud houses, on a high plateau in eastern India.">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero.webp" media="(min-aspect-ratio: 3/4)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero-tall.webp" media="not all and (min-aspect-ratio: 3/4)" fetchpriority="high">
+<link rel="preload" href="fonts/gotu-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="film/parasnath.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="film/parasnath-tall.webp" media="not all and (min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -32,31 +32,28 @@
   <form method="dialog"><button class="x" data-t="close">Close</button></form>
   <nav><a href="#places" data-t="n1">Places</a><a href="#land" data-t="n2">Map and routes</a><a href="#walls" data-t="n3">Painted walls</a><a href="#cloth" data-t="n6">Kukhna cloth</a><a href="#year" data-t="n4">When to go</a><a href="#far" data-t="n5">Distances</a></nav>
   <button class="lang" type="button" data-lang><span lang="hi" class="ds">हिन्दी</span></button>
-  <div class="band b-bw" role="presentation"></div>
 </dialog>
 
 <main id="main" tabindex="-1">
 <section class="hero" id="hero">
-  <picture><source media="not all and (min-aspect-ratio: 3/4)" srcset="img/hero-tall.webp"><img class="sky" src="img/hero.webp" width="1920" height="1440" alt="Cloud rolling over the forested slopes of Parasnath hill in the rainy season" data-talt="heroAlt" fetchpriority="high"></picture>
-  <h1 class="word">
-    <span class="sr" data-t="state">Jharkhand</span>
-    <span class="en" aria-hidden="true"><span class="ln"><i style="font-stretch:75%">J</i><i style="font-stretch:92%">H</i><i style="font-stretch:75%">A</i><i style="font-stretch:112%">R</i></span><span class="ln"><i style="font-stretch:75%">K</i><i style="font-stretch:108%">H</i><i style="font-stretch:75%">A</i><i style="font-stretch:98%">N</i><i style="font-stretch:80%">D</i></span></span>
-    <span class="hi ds" lang="hi" aria-hidden="true"><i>झारखंड</i></span>
-  </h1>
-  <picture><source media="not all and (min-aspect-ratio: 3/4)" srcset="img/hero-ridge-tall.webp"><img class="ridge" src="img/hero-ridge.webp" width="1920" height="1440" alt=""></picture>
-  <div class="say">
-    <p data-t="intro">Waterfalls, sal forest and painted mud houses, on a high plateau in eastern India.</p>
-    <form class="find" id="find">
-      <label for="f1"><span data-t="want">I want to see</span><select id="f1" name="see"></select></label>
-      <label for="f2"><span data-t="month">I can travel in</span><select id="f2" name="month"></select></label>
-      <button class="btn" data-t="findBtn">Find places</button>
-    </form>
-    <p class="cr"><span data-t="heroCr">Parasnath hill, Giridih. Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Shikharji_02.jpg">Shubham Jain</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a><span data-t="cropped">, cropped</span></p>
+  <div class="film" id="film" role="img" data-ta="filmAlt" aria-label="A rendered film of one day in Jharkhand: dawn mist around Parasnath hill, a river bend at Betla, Hundru Falls, the Patratu valley road, Dassam Falls, and dusk on Dimna lake.">
+    <picture><source media="not all and (min-aspect-ratio: 1/1)" srcset="film/parasnath-tall.webp"><img src="film/parasnath.webp" width="1440" height="810" alt="" fetchpriority="high"></picture>
+  </div>
+  <div class="base">
+    <div class="rise" aria-hidden="true"></div>
+    <div class="wrap say">
+      <h1 data-t="state">Jharkhand</h1>
+      <div><p class="lede" data-t="intro">Waterfalls, sal forest and painted mud houses, on a high plateau in eastern India.</p><a class="btn" href="#find" data-t="plan">Plan my trip</a></div>
+    </div>
+    <div class="wrap day" id="day">
+      <button class="play" type="button" id="play" aria-label="Pause the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5.5v13M16 5.5v13"/><path class="pl" d="M8 5v14l11-7z"/></svg></button>
+      <div class="path"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,100Q50,-76 100,100"/></svg><i class="orb" id="orb"></i><ol id="stops"></ol></div>
+    </div>
+    <p class="wrap cr"><span data-t="filmNote">This is a rendered film, not real footage.</span> <a href="#credits" data-t="filmMore">How it was made</a></p>
   </div>
 </section>
-<div class="band b-full" data-weave="9" role="presentation"></div>
 
-<section class="wrap greet" id="greet">
+<section class="wrap greet" id="greet" data-g="#E9E5E1">
   <p class="three" id="three"><span class="oc" lang="sat">ᱡᱚᱦᱟᱨ</span><span class="ds" lang="hi">जोहार</span><span class="la" lang="en">Johar</span></p>
   <div>
     <p class="big" data-t="big">Forest <img src="img/w-hill.webp" width="240" height="103" alt=""> covers the hills, rivers <img src="img/w-fall.webp" width="240" height="103" alt=""> drop off the plateau, and people paint <img src="img/w-wall.webp" width="240" height="103" alt=""> their homes after the harvest.</p>
@@ -65,15 +62,20 @@
   </div>
 </section>
 
-<section class="wrap places" id="places" aria-labelledby="h-places">
+<section class="wrap places" id="places" data-g="#E4E8E3" aria-labelledby="h-places">
   <div class="head"><h2 id="h-places" data-t="hPlaces">Where to go</h2>
+    <form class="find" id="find">
+      <label for="f1"><span data-t="want">I want to see</span><select id="f1" name="see"></select></label>
+      <label for="f2"><span data-t="month">I can travel in</span><select id="f2" name="month"></select></label>
+      <button class="btn" data-t="findBtn">Find places</button>
+    </form>
     <div class="chips" role="group" aria-label="Filter places" data-ta="filter" id="kinds"></div></div>
   <p class="found" id="found" role="status"></p>
   <div class="strips" id="strips"></div>
   <p class="cr" id="crs"></p>
 </section>
 
-<section class="land" id="land" aria-labelledby="h-land"><div class="stage">
+<section class="land" id="land" data-g="#E1E6E2" aria-labelledby="h-land"><div class="stage">
   <script>if (window.WebGL2RenderingContext) document.getElementById('land').classList.add('soon')</script><!-- the 3D map is coming, so don't fetch the still one -->
   <div class="relief" id="relief">
     <picture class="still"><source media="(max-width:720px)" srcset="img/mapm.webp"><img src="img/map.webp" width="1467" height="968" loading="lazy" alt="Relief map of Jharkhand. High ground in the west around Netarhat, the Ranchi plateau in the centre, low green valleys to the east and south." data-talt="mapAlt"></picture>
@@ -82,7 +84,7 @@
     <div id="pins" aria-hidden="true"></div>
   </div>
   <div class="wrap opening"><h2 id="h-land" data-t="hLand">The plateau drops, and the rivers fall</h2>
-    <p class="lede" data-t="landLede">This is Jharkhand’s real terrain, with heights stretched so you can read them. The red western hills hold Netarhat. Green is low ground, and the red and white edge is Kukhna weave.</p></div>
+    <p class="lede" data-t="landLede">This is Jharkhand’s real terrain, with heights stretched so you can read them. The mauve hills in the west hold Netarhat. Green is low ground, and the woven edge is Kukhna cloth.</p></div>
   <div class="wrap routes">
     <div class="chips" role="group" aria-label="Choose a route" data-ta="routes" id="routes"></div>
     <div class="tickets" id="tickets"></div>
@@ -94,7 +96,8 @@
   </div>
 </div></section>
 
-<section class="walls" id="walls" aria-labelledby="h-walls">
+<section class="walls" id="walls" data-g="#DFD4C9" aria-labelledby="h-walls">
+  <div class="haze down" aria-hidden="true"></div>
   <div class="track"><div class="stage">
     <figure class="wallpic" id="wallpic">
       <h2 class="wrap" id="h-walls" data-t="hWalls">Every harvest, the walls are painted again</h2>
@@ -103,20 +106,21 @@
       <figcaption class="wrap cr"><span data-t="muralCr">Munda Sohrai painting at Isko village, Hazaribagh. Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:A_Munda_tribesman_sitting_in_front_of_wall_decorated_with_Munda_style_Sohrai_Painting_at_Isko_Village,_Hazaribagh.jpg">Kingshuk Mondal</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></figcaption>
     </figure>
     <ol class="wrap steps" id="steps">
-      <li style="--p:#C98B5B"><h3 data-t="s1">Coat the wall</h3><p data-t="s1d">It is cleaned, then covered with a layer of mud.</p></li>
-      <li style="--p:#FAF9F5"><h3 data-t="s2">Draw the outline</h3><p data-t="s2d">Fingers, sticks and simple tools do the drawing.</p></li>
-      <li style="--p:#D8433A"><h3 data-t="s3">Fill with earth</h3><p data-t="s3d">Red ochre, black, white and yellow, all from local materials.</p></li>
-      <li style="--p:#CD9A20"><h3 data-t="s4">Celebrate Sohrai</h3><p data-t="s4d">The festival comes in October or November.</p></li>
+      <li style="--p:#B58663"><h3 data-t="s1">Coat the wall</h3><p data-t="s1d">It is cleaned, then covered with a layer of mud.</p></li>
+      <li style="--p:#4A4643"><h3 data-t="s2">Draw the outline</h3><p data-t="s2d">Fingers, sticks and simple tools do the drawing.</p></li>
+      <li style="--p:#AF6A5E"><h3 data-t="s3">Fill with earth</h3><p data-t="s3d">Red ochre, black, white and yellow, all from local materials.</p></li>
+      <li style="--p:#C7A468"><h3 data-t="s4">Celebrate Sohrai</h3><p data-t="s4d">The festival comes in October or November.</p></li>
     </ol>
   </div></div>
   <div class="wrap txt lede"><p data-t="w1">Sohrai is the harvest festival, and it is also the painting that goes with it. Most of the painters are women. They coat the mud walls of the house with fresh earth, then draw birds, animals and plants on them.</p><p data-t="w2">Khovar is its sister art, painted for weddings. In 2020 the two became the first craft from Jharkhand with a Geographical Indication tag.</p></div>
+  <div class="haze up" aria-hidden="true"></div>
 </section>
 
-<section class="clothsec" id="cloth" aria-labelledby="h-cloth">
+<section class="clothsec" id="cloth" data-g="#E6E4E1" aria-labelledby="h-cloth">
   <div class="wrap two"><h2 id="h-cloth" data-t="hCloth">Kukhna, the cloth behind this page</h2>
     <p class="lede" data-t="clothLede">Kukhna is Jharkhand’s handwoven textile. Various tribal communities wear it as a shawl. Red and green thread runs through white yarn in bands like these.</p></div>
-  <div class="band bfw" data-weave="9" role="presentation"></div>
-  <p class="wrap cr" data-t="clothCr">Bands redrawn from the Kukhna cloth on Jharcraft’s poster.</p>
+  <div class="shawl" role="presentation"><div class="band b-full" data-weave="9"></div><div class="fringe" id="fringe"></div></div>
+  <p class="wrap cr" data-t="clothCr">Bands redrawn from the Kukhna cloth on Jharcraft’s poster, in softer colours than the real thread.</p>
   <div class="wrap made">
     <article><div class="pic"><img src="img/painter.webp" width="787" height="716" loading="lazy" alt="A woman in a green and purple sari paints a black bird on white paper with a thin brush" data-talt="painterAlt"></div><p class="cr"><span data-t="painterCr">Painting Sohrai on paper. Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Sohrai_painting,_Jharkhand.jpg">Shreyashprashu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p><h3 data-t="m1">Sohrai on paper</h3><p data-t="m1d">Painters also put the wall designs on paper.</p></article>
     <!-- To fill a slot: replace the .ph block with an <img>, and write the credit in the .cr line below it. -->
@@ -125,19 +129,18 @@
   </div>
 </section>
 
-<section class="wrap year" id="year" aria-labelledby="h-year">
+<section class="wrap year" id="year" data-g="#E0E3E6" aria-labelledby="h-year">
   <div class="head"><h2 id="h-year" data-t="hYear">When to go</h2><p class="lede" data-t="yearLede">Come from October to March for cool days. Come between July and September if you want the waterfalls at full strength.</p></div>
   <div class="cal" id="cal"></div>
 </section>
 
-<section class="wrap far" id="far" aria-labelledby="h-far">
+<section class="wrap far" id="far" data-g="#D9DAE2" aria-labelledby="h-far">
   <div class="head"><h2 id="h-far" data-t="hFar">How far from Ranchi</h2><p class="lede" data-t="farLede">Ranchi is the capital. All distances are approximate.</p></div>
   <ul class="rows" id="rows"></ul>
 </section>
-<div class="hem" role="presentation"><div class="band b-l"></div><div class="band b-b" data-weave="3"></div><div class="band b-l"></div></div>
 </main>
 
-<footer class="foot"><div class="fringe" id="fringe"></div><div class="in">
+<footer class="foot"><picture class="dusk"><source media="not all and (min-aspect-ratio: 1/1)" srcset="film/dusk-tall.webp"><img src="film/dusk.webp" width="1440" height="810" loading="lazy" alt="Night coming down over Dimna lake and the Dalma hills, in a rendered view" data-talt="duskAlt"></picture><div class="haze down" aria-hidden="true"></div><div class="in">
   <p class="bye" data-t="bye">See you there</p>
   <div class="cols">
     <div class="lede"><p data-t="footLede">Pick what you want to see and the month you can travel, and we will show you the places that fit.</p><a class="btn" href="#find" data-t="plan">Plan my trip</a></div>
@@ -145,7 +148,9 @@
     <ul><li><a href="#walls" data-t="n3">Painted walls</a></li><li><a href="#cloth" data-t="n6">Kukhna cloth</a></li><li><a href="#far" data-t="n5">Distances</a></li></ul>
   </div>
   <p class="note" id="credits" data-t="note">This is a design concept. It is not an official site of the Government of Jharkhand or JTDC.</p>
-  <p class="cr"><span data-t="footCr">Photos come from Wikimedia Commons under the licences named beside them, and some are cropped. The ridge cut out of the Parasnath photo is shared under CC BY-SA 4.0. The paint layers of the Isko wall are taken from Kingshuk Mondal’s photo. Terrain Tiles was accessed on 21 December 2026 from</span> <a href="https://registry.opendata.aws/terrain-tiles/">registry.opendata.aws/terrain-tiles</a>.</p>
+  <p class="cr"><span data-t="footFilm">The film and this evening view were made in Blender for this page. They are not photographs. The hills, the Patratu road and the lakes follow measured terrain and map data, and trees stand where satellite images show forest. Each tree, the light and the mist are invented, and the rock and water of the two falls are modelled by hand.</span></p>
+  <p class="cr"><span data-t="footData">Land heights: Terrain Tiles was accessed on 21 December 2026 from</span> <a href="https://registry.opendata.aws/terrain-tiles/">registry.opendata.aws/terrain-tiles</a>. <span data-t="footSat">Forest and ground colour:</span> <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">contains modified Copernicus Sentinel data 2026</a>. <span data-t="footRoad">Roads, rivers and lakes:</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution">Overture Maps Foundation</a>.</p>
+  <p class="cr" data-t="footCr">Photos come from Wikimedia Commons under the licences named beside them, and some are cropped. The paint layers of the Isko wall are taken from Kingshuk Mondal’s photo.</p>
 </div></footer>
 
 <noscript><p class="nojs">Turn on JavaScript to see the places, the map and the calendar.</p></noscript>

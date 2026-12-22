@@ -3,8 +3,9 @@
 A concept for a Jharkhand tourism site, in English and Hindi. It is not an official site of the
 Government of Jharkhand or JTDC.
 
-It opens on fog over Parasnath hill, with the state's name standing behind the ridge. From there you can
-pick what you want to see and when, follow three routes stitched across a 3D map of the real terrain,
+It opens with a short film of one day: dawn over Parasnath, a river bend at Betla, Hundru Falls, the Patratu
+road, Dassam Falls, and dusk on Dimna lake. The page takes its colours from that light and moves from dawn to
+night as you scroll. Further down you can pick what you want to see and when, follow three routes stitched across a 3D map of the real terrain,
 watch a Sohrai wall being painted as you scroll, and check the months and the distances from Ranchi.
 
 ## Run it
@@ -31,6 +32,7 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `index.html` | The page, with the English text |
 | `js/data.js` | Places, routes, map pins, festivals and distances, in both languages. **Edit content here.** |
 | `js/hi.js` | Hindi for the buttons, headings and labels |
+| `js/film.js`, `film/` | The film player, its six clips and their still pictures |
 | `js/main.js` | Language, trip finder, filters, routes, menu and scroll motion |
 | `js/land.js`, `js/geo.js` | The 3D map (Three.js) |
 | `js/still.js` | The same routes on a still map, for browsers without WebGL |
@@ -39,6 +41,24 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `data/` | Ground heights, state outline, brush paths |
 | `img/`, `fonts/`, `vendor/` | Pictures, typefaces, and local copies of the libraries |
 | `SOURCES.md` | The source of every fact and photo, and what still needs checking |
+
+## The film
+
+The film is **rendered, not real footage**, and the page says so under it. It was made in Blender from open data:
+measured ground heights, the mapped Patratu road, rivers and lakes, and satellite images that show where forest stands.
+Each tree, the light and the mist are invented. The elevation data is too coarse for a cliff, so the rock and water of
+the two falls are modelled by hand. `SOURCES.md` lists the data and the satellite scenes.
+
+No openly licensed footage of these places was found. **To put in real footage**, replace the files for that place in `film/`:
+
+| File | Size | Used on |
+| --- | --- | --- |
+| `<id>.webm`, `<id>.mp4` | 1440 × 810 | wide screens |
+| `<id>-tall.webm`, `<id>-tall.mp4` | 648 × 810 | phones and upright tablets |
+| `<id>.webp`, `<id>-tall.webp` | same sizes | the still shown before the clip loads, and with reduced motion |
+
+Then change the note under the film: `filmNote` in `index.html` and `js/hi.js`. The order, names and times of day are in
+`FILM` at the top of `js/data.js`. Clips have no sound.
 
 ## Add the two missing photos
 
@@ -51,7 +71,8 @@ Replace the whole `<div class="ph" …>` with an image, and fill in the credit l
 ```
 
 To swap a place photo, save it in `img/` as `name.webp` with a 720 px wide copy called `name-720.webp`,
-then change `img`, `w`, `h`, `alt` and the credit for that place in `js/data.js`.
+then change `img`, `w`, `h`, `alt` and the credit for that place in `js/data.js`. Hundru Falls and Dimna Lake show
+rendered views for now. When you add a real photo there, remove `made: true` so the credit line appears.
 
 ## Check before a real launch
 
@@ -65,6 +86,8 @@ then change `img`, `w`, `h`, `alt` and the credit for that place in `js/data.js`
 
 ## Motion, access and older devices
 
+- The film has a pause button, stops when it is off screen, and does not start by itself with "reduce motion" or a
+  data saver on. Those readers get a still for each place and can press play.
 - With "reduce motion" on, nothing is pinned or animated. The wall shows as the finished photo and the
   map as a full view with its routes drawn.
 - Without WebGL, the map becomes a still picture with the same pins and routes.

@@ -10,13 +10,15 @@ Every factual line on the page has a source here. Lines without a good source we
 | Dassam: Kanchi river, about 44 m | "plunges from a height of about 44 meters (144 feet)" | II `/ranchi/dassam-falls` |
 | Dassam and Jonha: about 40 km from Ranchi | "both roughly 40 kilometres away from Ranchi" | II |
 | Dassam: fullest July to September | "The best time to visit Dassam Falls is during the monsoon season, from July to September" | II `/ranchi/dassam-falls` |
-| Hundru: Subarnarekha, 98 m | "formed by the Subarnarekha River, plunging from a remarkable height of 98 metres" | II |
+| Hundru: Subarnarekha, 98 m, one of the tallest | "formed by the Subarnarekha River, plunging from a remarkable height of 98 metres and they stand as one of Jharkhand's tallest waterfalls" | II |
 | Netarhat: Queen of Chotanagpur, 3,500 ft, cool all year, 150 km from Ranchi | "on top of a plateau at a height of 3500 ft and is cold throughout the year"; "150 kms from Ranchi" | II |
 | Lodh Falls: 60 km from Netarhat | "60 kms from Netarahat" | II |
 | Suga Bandh is on the way to Betla | "on the route from Netarhat to Betla National Park" | II `/ranchi/suga-bandh-waterfall` |
 | Betla: 232 sq km, 200+ bird species, elephants, sloth bears | "approximately 232 square kilometres"; "over 200 species of birds" | II `/ranchi/betla-national-park` |
 | Dalma: since 1975, elephants, 100 km from Ranchi, 30 km from Jamshedpur | "30 kilometres from the city of Jamshedpur" | II `/jamshedpur/dalma-hills` |
-| Dimna lake: 13 km from Jamshedpur, fog November to February | page text | II `/jamshedpur/dimna-lake` |
+| Dimna lake: man-made, 13 km from Jamshedpur, fog November to February | "Just 13 km away from this city, is Dimna Lake, a man-made oasis covering an area of about two square miles" | II `/jamshedpur/dimna-lake` |
+| Dimna lake: at the foot of the Dalma hills | "nestled at the foothills of the Dalma range" | II |
+| Parasnath: top at about 1,375 m | highest value in the elevation data for the hill: 1,376 m | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), measured for this page |
 | McCluskieganj 60 km, Deoghar about 240 km from Ranchi | page text | II |
 | Ranchi and Deoghar: best October to March | "ideal time to visit Ranchi is from October to March" | II |
 | Patratu: about 40 km from Ranchi | "approx. 40 KMS from Ranchi" | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/190/3). The [Ramgarh district site](https://ramgarh.nic.in/tourist-place/patratu-dam/) says 28 km. |
@@ -34,6 +36,7 @@ Every factual line on the page has a source here. Lines without a good source we
 
 ## Left out because sources disagree or are missing
 
+- **Distance from Ranchi to Hundru Falls.** An II page gives 11 km. The mapped position of the falls does not fit that, so no distance is shown.
 - **Height of Lodh Falls.** II calls it the highest in the state at 143 ft, and also gives Hundru 98 m. Both cannot be right.
 - **Trail lengths and day counts** from the current live page. No source found.
 - **"One of India's oldest national parks"** for Betla, from the current live page. II says it became a national park in 1989.
@@ -52,7 +55,7 @@ All from Wikimedia Commons. Some are cropped. Files ending in `-720` are smaller
 
 | File | Photo | Photographer | Licence |
 | --- | --- | --- | --- |
-| `hero.webp`, `hero-tall.webp`, `hero-ridge.webp`, `hero-ridge-tall.webp` | [Shikharji 02](https://commons.wikimedia.org/wiki/File:Shikharji_02.jpg) | Shubham Jain | CC BY-SA 4.0 |
+| `parasnath.webp` | [Shikharji 02](https://commons.wikimedia.org/wiki/File:Shikharji_02.jpg) | Shubham Jain | CC BY-SA 4.0 |
 | `mural.webp`, `mural-tall.webp`, `mural-lines.webp`, `mural-fills.webp`, `isko.webp` | [Munda man and Sohrai wall, Isko](https://commons.wikimedia.org/wiki/File:A_Munda_tribesman_sitting_in_front_of_wall_decorated_with_Munda_style_Sohrai_Painting_at_Isko_Village,_Hazaribagh.jpg) | Kingshuk Mondal | CC BY 4.0 |
 | `dassam.webp`, `w-fall.webp` | [Dassam Falls 02](https://commons.wikimedia.org/wiki/File:Dassam_Falls,_Jharkhand,_India_02.jpg) | Kingshuk Mondal | CC BY 4.0 |
 | `patratu.webp`, `w-hill.webp` | [Patratu valley](https://commons.wikimedia.org/wiki/File:Patratu_valley.jpg) | TribhuwanKumar | CC BY-SA 4.0 |
@@ -67,16 +70,33 @@ Rejected: "Sunset in netarhatt, jharkhand.jpg". It shows cedar-like trees and wh
 
 ## Made from the photos
 
-- `hero-ridge*.webp` is the ridge cut out of Shubham Jain's photo so the lettering can sit behind it. It is shared under CC BY-SA 4.0, like the original.
 - `mural-lines.webp` and `mural-fills.webp` are the black lines and the coloured fills lifted from Kingshuk Mondal's Isko photo. The scroll animation lays them down in order, then shows the untouched photo. The man in the photo is never cut out or placed on another wall.
 - `data/mural.json` holds the brush paths traced over that photo.
 
+## The film
+
+Rendered in Blender 5.3 for this page. It is not footage, and the page says so.
+
+| What | Where it comes from |
+| --- | --- |
+| Shape of the land | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), accessed 21 December 2026 |
+| Patratu road, rivers, lakes, position of the two falls | Overture Maps Foundation, release 2026-12-16.0, transportation and base themes. Credit line from [Overture](https://docs.overturemaps.org/attribution): "© OpenStreetMap contributors, Overture Maps Foundation". Licence: ODbL. |
+| Where forest stands, and ground colour | Copernicus Sentinel-2 L2A from [AWS open data](https://registry.opendata.aws/sentinel-2-l2a-cogs/). Notice from the [Sentinel licence](https://ads.atmosphere.copernicus.eu/licences/ec-sentinel): "Contains modified Copernicus Sentinel data [Year]" |
+| Trees, light, mist, colour | invented |
+| Rock and water of Hundru and Dassam | modelled by hand, because the elevation data is too coarse for a cliff. They sit at the mapped position of each fall, but the rock and the channels are not a survey. |
+
+Sentinel-2 scenes: `S2A_45QUG_20231014_0_L2A` (Patratu), `S2B_45QVG_20251107_0_L2A` (Parasnath), `S2A_45QUF_20251114_0_L2A`
+(Hundru, Dassam), `S2A_44QRM_20231126_0_L2A` (Betla), `S2A_45QVF_20231014_0_L2A` (Dimna).
+
+`img/hundru*.webp`, `img/dimna*.webp` and `film/dusk*.webp` are frames from the same renders.
+
 ## Drawn for this page
 
-- Woven bands and tassels: redrawn as vectors from the Kukhna photos in the mood board.
+- Woven bands and tassels: redrawn as vectors from the Kukhna photos in the mood board. The thread is printed in a softer red than the real cloth, and the page says so.
 - Relief map: rendered from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), accessed 21 December 2026. State outline from the MIT-licensed `datamaps` package.
 - The third mood board sheet of motifs was not used. Its own text says "THE TODA ANKLET" and "THE NILGIRI WILD ROSE", so it shows Toda embroidery from the Nilgiri hills, not Jharkhand.
 
 ## Typefaces
 
-Anek Latin and Anek Devanagari by Ek Type, and Noto Sans Ol Chiki. All under the SIL Open Font License. `anek-devanagari.woff2` holds only the letters the English page needs; `anek-devanagari-full.woff2` loads on the Hindi page.
+Gotu and Mukta by Ek Type, each covering Latin and Devanagari, and Noto Sans Ol Chiki. All under the SIL Open Font License
+(copies in `fonts/`). `gotu-devanagari-few.woff2` holds only the letters the English page needs; the full Devanagari files load on the Hindi page.

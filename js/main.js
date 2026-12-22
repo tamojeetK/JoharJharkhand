@@ -1,5 +1,6 @@
 import { PLACES, WINDOWS, PINS, ROUTES, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
 import { place, thread } from './geo.js';
+import { createFilm } from './film.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -25,10 +26,17 @@ async function setLang(next, save) {
   $$('[data-ta]').forEach(e => e.setAttribute('aria-label', keep(e, 'ta', e.getAttribute('aria-label'))));
   $$('[data-talt]').forEach(e => { e.alt = keep(e, 'talt', e.alt); });
   $$('[data-lang]').forEach(b => { b.innerHTML = hi() ? '<span lang="en">English</span>' : '<span lang="hi" class="ds">हिन्दी</span>'; });
-  drawPlaces(); drawTickets(); drawYear(); drawFar(); drawFinder(); land?.labels(); showLand();
+  drawPlaces(); drawTickets(); drawYear(); drawFar(); drawFinder(); film?.draw(); land?.labels(); showLand();
   if (save) { store.set('lang', next); const u = new URL(location); next === 'hi' ? u.searchParams.set('lang', 'hi') : u.searchParams.delete('lang'); address('replaceState', u); }
   ScrollTrigger.refresh();
 }
+/* ------------------------------------------------------------ the film */
+let film = null;
+const quiet = calm.matches || !!navigator.connection?.saveData;
+film = createFilm({
+  box: $('#film'), stops: $('#stops'), orb: $('#orb'), play: $('#play'), still: quiet,
+  words: { place: f => (hi() ? f.hi[0] : f.n), time: f => (hi() ? f.hi[1] : f.t), pause: () => tx('pause', 'Pause the film'), play: () => tx('play', 'Play the film') },
+});
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sheet.open && sheet.close(); setLang(hi() ? 'en' : 'hi', true); }));
 
 /* ------------------------------------------------------------ places */
@@ -40,13 +48,13 @@ const credit = c => {
 const strips = $('#strips'), kinds = $('#kinds'), found = $('#found');
 let open = 0, kind = '';
 const P = i => (hi() ? { ...PLACES[i], ...PLACES[i].hi } : PLACES[i]);
-const placeCredit = i => credit(PLACES[i].cr && [hi() ? PLACES[i].hi.cap : PLACES[i].cr[0], ...PLACES[i].cr.slice(1)]);
+const placeCredit = i => PLACES[i].made ? tx('made', '{n}. A rendered view, not a photo', { n: P(i).n }) : credit(PLACES[i].cr && [hi() ? PLACES[i].hi.cap : PLACES[i].cr[0], ...PLACES[i].cr.slice(1)]);
 
 function drawPlaces() {
   kinds.innerHTML = [['', 'All places', HI?.all], ...KINDS].map(([k, en, h]) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${hi() ? h : en}</button>`).join('');
   strips.innerHTML = PLACES.map((raw, i) => {
     const p = P(i), set = raw.w > 900 ? ` srcset="img/${raw.img}-720.webp 720w, img/${raw.img}.webp ${raw.w}w" sizes="(max-width:720px) 240px, 60vw"` : '';
-    return `<article class="strip" style="--c:${raw.c};--ct:${raw.t || 'var(--cloth)'}">
+    return `<article class="strip">
 ${raw.img ? `<img src="img/${raw.img}.webp"${set} width="${raw.w}" height="${raw.h}" alt="${p.alt}" loading="lazy" style="object-position:${raw.pos || '50% 50%'}">` : `<div class="ph" data-image-slot="${raw.id}"><b>${tx('need', 'Photo needed')}</b>${p.alt}</div>`}
 <button type="button" aria-expanded="false" aria-label="${tx('show', 'Show {n}', { n: p.n })}"><span>${p.n}</span></button>
 <div class="info"><h3>${p.n}</h3><div><p>${p.d}</p><p><a href="#land" data-pin="${raw.pin}">${tx('onMap', 'See {n} on the map', { n: p.n })}</a></p><p class="cr">${placeCredit(i)}</p></div></div></article>`;
@@ -192,7 +200,7 @@ document.addEventListener('click', e => {
   const to = $(a.getAttribute('href')); if (!to) return;
   e.preventDefault(); if (sheet.open) { sheet.close(); wakeScroll(); }
   address('pushState', a.getAttribute('href'));
-  if (to.id === 'find') { goTo(0, () => see.focus({ preventScroll: true })); return; }
+  if (to.id === 'find') { goTo($('#places'), () => see.focus({ preventScroll: true })); return; }
   goTo(to.id === 'main' ? 0 : to);
   const h = $('h2,h1', to); (to.id === 'main' ? to : h)?.setAttribute('tabindex', '-1'); (to.id === 'main' ? to : h)?.focus({ preventScroll: true });
 });
@@ -237,17 +245,27 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   if (!move) { reach = 1; showLand(); return; }
   undo.push(startLenis());
 
-  /* hero: the word sinks behind the ridge as you leave */
+  /* leaving the film: the mist climbs until it has covered the hills */
   gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.word', { y: () => $('#hero').offsetHeight * 0.5, ease: 'none' }, 0).to('.hero .sky', { y: () => $('#hero').offsetHeight * 0.24, ease: 'none' }, 0);
+    .to('.rise', { y: () => -$('#film').offsetHeight * 0.62, ease: 'none' }, 0).to('.film', { y: () => $('#hero').offsetHeight * 0.2, ease: 'none' }, 0);
+
+  /* the ground changes colour through the page, as the light does through the day */
+  const G = $$('[data-g]').map(e => ({ e, c: gsap.utils.splitColor(e.dataset.g) })); let tops = [];
+  const paint = () => {
+    const low = scrollY + innerHeight, band = innerHeight * 0.7; let i = 0; while (i < G.length - 1 && low > tops[i + 1] - band) i++;
+    const t = i ? clamp((low - tops[i] + band) / band) : 1, a = G[Math.max(0, i - 1)].c, b = G[i].c;
+    document.body.style.backgroundColor = `rgb(${b.map((v, k) => Math.round(a[k] + (v - a[k]) * t))})`;
+  };
+  const measure = () => { tops = G.map(g => g.e.getBoundingClientRect().top + scrollY); paint(); };
+  const st0 = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: paint, onRefresh: measure }); undo.push(() => { st0.kill(); document.body.style.backgroundColor = ''; });
 
   $$('[data-weave]').forEach(e => undo.push(weave(e)));
 
   /* the photo windows open in the sentence */
-  gsap.from('.big img', { clipPath: 'inset(0% 50% 0% 50%)', duration: 1, stagger: 0.22, ease: 'power3.inOut', scrollTrigger: { trigger: '.big', start: 'top 78%', once: true } });
+  gsap.from('.big img', { clipPath: 'inset(0% 50% 0% 50% round 40px)', duration: 1, stagger: 0.22, ease: 'power3.inOut', scrollTrigger: { trigger: '.big', start: 'top 78%', once: true } });
 
   /* photographs drop like warp threads */
-  gsap.from($$('.strip', strips), { clipPath: phone.matches ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)', duration: 1, stagger: 0.07, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: strips, start: 'top 82%', once: true } });
+  gsap.from($$('.strip', strips), { clipPath: phone.matches ? 'inset(0% 100% 0% 0% round 10px)' : 'inset(0% 0% 100% 0% round 10px)', duration: 1.1, stagger: 0.06, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: strips, start: 'top 82%', once: true } });
 
   if (tall) {
     const W = $('#walls'), steps = $$('#steps li');

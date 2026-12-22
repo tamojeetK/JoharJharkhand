@@ -8,7 +8,7 @@ import { place, thread, W, H } from './geo.js';
 import { PINS, ROUTES } from './data.js';
 
 const DEPTH = 10 * H / W, TALL = 9, UNIT = 10 / 955 / 560 * TALL;   // heights are drawn nine times taller than life
-const GREEN = 0x046436;
+const MIST = 0xe1e6e2;   // the ground behind the map, so far hills fade into it
 const wx = x => (x - 0.5) * 10, wz = y => (y - 0.5) * DEPTH;
 const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 
@@ -74,7 +74,7 @@ export async function createLand({ canvas, pinsEl, small, name, panel }) {
     return new Mesh(g, mat);
   };
   const scene = new Scene();
-  scene.fog = new Fog(GREEN, 2, 9);
+  scene.fog = new Fog(MIST, 2, 9);
   map.colorSpace = SRGBColorSpace; map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   scene.add(mesh(pos, uv, idx, new MeshBasicMaterial({ map, alphaTest: 0.5, alphaToCoverage: true })));
 
@@ -88,7 +88,7 @@ export async function createLand({ canvas, pinsEl, small, name, panel }) {
     if (i < n) { const k = i * 2; ex.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
   }
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
-  const g = cv.getContext('2d'), RED = '#7E1A1B', WHITE = '#F7F3EA';
+  const g = cv.getContext('2d'), RED = '#8C5F58', WHITE = '#F3F0EA';
   g.fillStyle = RED; g.fillRect(0, 0, 512, 256);
   for (const y of [70, 150]) {
     g.fillStyle = WHITE; g.fillRect(0, y, 512, 34); g.fillStyle = RED;
@@ -122,7 +122,7 @@ export async function createLand({ canvas, pinsEl, small, name, panel }) {
       m.geometry.setAttribute('u', new BufferAttribute(new Float32Array(us), 1));
       m.visible = false; scene.add(m); return m;
     };
-    const uni = { t: { value: 0 }, n: { value: Math.round(line.len * 10 / 0.17) }, dim: { value: 0 }, red: { value: new Color(0xbe1b20) }, cloth: { value: new Color(0xfaf9f5) } };
+    const uni = { t: { value: 0 }, n: { value: Math.round(line.len * 10 / 0.17) }, dim: { value: 0 }, red: { value: new Color(0x8e5e57) }, cloth: { value: new Color(0xf6f6f2) } };
     const vs = 'attribute float u;uniform float dim;varying float vU;varying vec3 vN;void main(){vU=u;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position-normal*.018*dim,1.);}';
     const body = make(7, 0.036, 0.8, 0.034, new ShaderMaterial({
       uniforms: uni, vertexShader: vs, side: DoubleSide,
@@ -130,11 +130,11 @@ export async function createLand({ canvas, pinsEl, small, name, panel }) {
     }));
     const shade = make(6, 0.075, 0.1, 0.012, new ShaderMaterial({
       uniforms: uni, vertexShader: vs, transparent: true, depthWrite: false, side: DoubleSide,
-      fragmentShader: 'uniform float t,dim;varying float vU;void main(){if(vU>t)discard;gl_FragColor=vec4(0.,.02,.01,.42*(1.-dim*.6));}',
+      fragmentShader: 'uniform float t,dim;varying float vU;void main(){if(vU>t)discard;gl_FragColor=vec4(.10,.15,.13,.34*(1.-dim*.6));}',
     }));
     return { line, pts, uni, body, shade };
   });
-  const knot = new Mesh(new SphereGeometry(0.052, 16, 12), new MeshBasicMaterial({ color: 0xfaf9f5, fog: false }));
+  const knot = new Mesh(new SphereGeometry(0.052, 16, 12), new MeshBasicMaterial({ color: 0xe2a67e, fog: false }));
   scene.add(knot);
 
   /* labels */
@@ -221,7 +221,7 @@ export async function createLand({ canvas, pinsEl, small, name, panel }) {
   }
 
   /* put labels where they do not touch each other; stops on the route choose first */
-  const SIDES = { Jamshedpur: 'r', Seraikela: 'l', Dalma: 't', 'Hundru Falls': 'r', 'Dassam Falls': 'r', Netarhat: 'r', 'Lodh Falls': 'l', Betla: 't', Ranchi: 't' };
+  const SIDES = { Jamshedpur: 'r', Seraikela: 'l', Dalma: 't', 'Hundru Falls': 'r', 'Dassam Falls': 'r', Netarhat: 'r', 'Lodh Falls': 'l', Betla: 't', Ranchi: 't', 'Dimna Lake': 'r' };
   const box = (p, s) => s === 't' ? [p.sx - p.lw / 2, p.sy - 12 - p.lh, p.sx + p.lw / 2, p.sy - 12] : s === 'b' ? [p.sx - p.lw / 2, p.sy + 12, p.sx + p.lw / 2, p.sy + 12 + p.lh]
     : s === 'r' ? [p.sx + 13, p.sy - p.lh / 2, p.sx + 14 + p.lw, p.sy + p.lh / 2] : [p.sx - 14 - p.lw, p.sy - p.lh / 2, p.sx - 13, p.sy + p.lh / 2];
   function place2d(sort) {
