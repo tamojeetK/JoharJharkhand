@@ -71,6 +71,11 @@ then change `img`, `w`, `h`, `alt` and the credit for that place in `js/data.js`
 - The map and the wall load only when the reader gets near them.
 - Everything works from the keyboard, with a visible focus ring.
 
+## Netlify badge
+
+Netlify adds a "Powered by Netlify" badge to the bottom-right corner of the live site. The layout keeps text
+out of that corner. If the badge goes away, set `--bw` and `--bh` at the top of `css/site.css` to `0px`.
+
 ## Libraries
 
 GSAP 3.15.1 with ScrollTrigger (GSAP standard licence, free to use), Lenis 1.3.32 (MIT) and Three.js 0.188.0 (MIT).
