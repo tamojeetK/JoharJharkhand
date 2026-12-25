@@ -1,5 +1,9 @@
-import { PLACES, WINDOWS, PINS, ROUTES, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
-import { place, thread } from './geo.js';
+import { PHOTOS, PLACES, WINDOWS, TRAILS, DAK, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
+import { stamp, postmark } from './post.js';
+import { createFilm } from './film.js';
+import { thread } from './beads.js';
+import { sew } from './sew.js';
+import { createTale } from './tale.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,7 +17,6 @@ gsap.registerPlugin(ScrollTrigger);
 let lang = 'en', HI = null;
 const hi = () => lang === 'hi';
 const tx = (key, en, fill = {}) => ((hi() && HI[key]) || en).replace(/\{(\w)\}/g, (_, k) => fill[k] ?? '');
-const pinName = n => (hi() && PINS[n][2]) || n;
 const EN = new Map(), title = document.title;
 const keep = (el, key, now) => { const k = el.dataset[key]; if (!EN.has(el)) EN.set(el, {}); const o = EN.get(el); if (!(key in o)) o[key] = now; return (hi() && HI[k]) || o[key]; };
 
@@ -24,52 +27,66 @@ async function setLang(next, save) {
   $$('[data-t]').forEach(e => { e.innerHTML = keep(e, 't', e.innerHTML); });
   $$('[data-ta]').forEach(e => e.setAttribute('aria-label', keep(e, 'ta', e.getAttribute('aria-label'))));
   $$('[data-talt]').forEach(e => { e.alt = keep(e, 'talt', e.alt); });
+  $$('.bead').forEach(b => b.redraw?.());
   $$('[data-lang]').forEach(b => { b.innerHTML = hi() ? '<span lang="en">English</span>' : '<span lang="hi" class="ds">हिन्दी</span>'; });
-  drawPlaces(); drawTickets(); drawYear(); drawFar(); drawFinder(); land?.labels(); showLand();
+  drawShots(); drawPlaces(); drawDak(); drawTrails(); drawYear(); drawFar(); drawFinder(); film?.draw();
   if (save) { store.set('lang', next); const u = new URL(location); next === 'hi' ? u.searchParams.set('lang', 'hi') : u.searchParams.delete('lang'); address('replaceState', u); }
   ScrollTrigger.refresh();
 }
+/* ------------------------------------------------------------ the film */
+let film = null;
+const quiet = calm.matches || !!navigator.connection?.saveData;
+film = createFilm({
+  box: $('#film'), scenes: $('#scenes'), line: $('.yes'), where: $('#where'), play: $('#play'), still: quiet,
+  words: { line: f => (f.y ? (hi() ? f.yhi : f.y) : tx('yes', 'Yes, this is Jharkhand')), place: f => (hi() ? f.hi : f.n), scene: s => (hi() ? s[1] : s[0]), pause: () => tx('pause', 'Pause the film'), play: () => tx('play', 'Play the film') },
+});
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sheet.open && sheet.close(); setLang(hi() ? 'en' : 'hi', true); }));
 
 /* ------------------------------------------------------------ places */
-const credit = c => {
-  if (!c) return tx('crHere', 'Photo credit goes here');
-  const [what, who, lic, file] = c;
-  return `${what}${hi() ? '।' : '.'} ${tx('photo', 'Photo')}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}">${who}</a>, <a href="${LICENCES[lic][1]}">${LICENCES[lic][0]}</a>`;
-};
-const strips = $('#strips'), kinds = $('#kinds'), found = $('#found');
+const by = (who, lic, src) => `<a href="${/^https?:/.test(src) ? src : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(src.replace(/ /g, '_'))}">${who}</a>, <a href="${LICENCES[lic][1]}">${LICENCES[lic][0]}</a>`;
+/* one picture and its credit, from PHOTOS. sizes tells the browser how wide it will be shown. */
+const pic = (k, sizes = '(max-width:720px) 80vw, 33vw') => { const p = PHOTOS[k], f = `img/${p.file || k}`; return `<img src="${f}.webp"${p.w > 900 ? ` srcset="${f}-720.webp ${k === 'boats' ? 900 : 720}w, ${f}.webp ${p.w}w" sizes="${sizes}"` : ''} width="${p.w}" height="${p.h}" alt="${hi() ? p.altHi : p.alt}" loading="lazy" style="object-position:${p.pos || '50% 50%'}">`; };
+const credit = (k, short) => { const p = PHOTOS[k]; return `${short ? '' : `${hi() ? p.capHi + '।' : p.cap + '.'} `}${tx('photo', 'Photo')}: ${by(p.by, p.lic, p.src)}`; };
+/* the single pictures in index.html: <div data-pic="key"> with a <p class="cr"> somewhere after it */
+function drawShots() { $$('[data-pic]').forEach(e => { e.innerHTML = pic(e.dataset.pic, e.dataset.pic === 'boats' ? '100vw' : '(max-width:1000px) 92vw, 50vw'); let c = e; while (!c.nextElementSibling?.matches('.cr')) c = c.nextElementSibling || c.parentNode; c.nextElementSibling.innerHTML = credit(e.dataset.pic); }); }
+
+const spots = $('#spots'), kinds = $('#kinds'), found = $('#found');
 let open = 0, kind = '';
 const P = i => (hi() ? { ...PLACES[i], ...PLACES[i].hi } : PLACES[i]);
-const placeCredit = i => credit(PLACES[i].cr && [hi() ? PLACES[i].hi.cap : PLACES[i].cr[0], ...PLACES[i].cr.slice(1)]);
 
 function drawPlaces() {
   kinds.innerHTML = [['', 'All places', HI?.all], ...KINDS].map(([k, en, h]) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${hi() ? h : en}</button>`).join('');
-  strips.innerHTML = PLACES.map((raw, i) => {
-    const p = P(i), set = raw.w > 900 ? ` srcset="img/${raw.img}-720.webp 720w, img/${raw.img}.webp ${raw.w}w" sizes="(max-width:720px) 240px, 60vw"` : '';
-    return `<article class="strip" style="--c:${raw.c};--ct:${raw.t || 'var(--cloth)'}">
-${raw.img ? `<img src="img/${raw.img}.webp"${set} width="${raw.w}" height="${raw.h}" alt="${p.alt}" loading="lazy" style="object-position:${raw.pos || '50% 50%'}">` : `<div class="ph" data-image-slot="${raw.id}"><b>${tx('need', 'Photo needed')}</b>${p.alt}</div>`}
-<button type="button" aria-expanded="false" aria-label="${tx('show', 'Show {n}', { n: p.n })}"><span>${p.n}</span></button>
-<div class="info"><h3>${p.n}</h3><div><p>${p.d}</p><p><a href="#land" data-pin="${raw.pin}">${tx('onMap', 'See {n} on the map', { n: p.n })}</a></p><p class="cr">${placeCredit(i)}</p></div></div></article>`;
+  spots.innerHTML = PLACES.map((raw, i) => {
+    const p = P(i);
+    return `<article class="spot" id="place-${raw.id}"><div class="shot">${pic(raw.img, '(max-width:720px) 82vw, (max-width:1000px) 60vw, 56vw')}</div><p class="cr">${credit(raw.img)}</p>
+<h3>${p.n}</h3><p>${p.d}</p><p class="gm"><a href="#place-${raw.id}" aria-label="${tx('visitA', 'Plan a visit to {n}', { n: p.n })}">${tx('visit', 'Plan a visit')}</a></p></article>`;
   }).join('');
-  $('#crw').innerHTML = `${tx('photos', 'Photos')}: ` + WINDOWS.map(([n, who, lic, file, h]) => credit([hi() ? h : n, who, lic, file]).replace(/[.।] [^:]+:/, ',')).join('; ');
+  $('#crw').innerHTML = `${tx('photos', 'Photos')}: ` + WINDOWS.map(([n, who, lic, file, h]) => `${hi() ? h : n}, ${by(who, lic, file)}`).join('; ');
   showPlaces();
 }
+/* rows of two and three in turn, each row one height. In a pair the taller photograph takes the narrow side.
+   The chosen place wears the woven frame. */
 function showPlaces() {
-  $$('.strip', strips).forEach((s, i) => {
-    const on = i === open; s.hidden = !!kind && !PLACES[i].k.includes(kind);
-    s.classList.toggle('on', on); $('button', s).setAttribute('aria-expanded', on);
-    if (on) $('img', s)?.setAttribute('sizes', '(max-width:720px) 780px, 60vw');
-  });
+  const all = $$('.spot', spots), on = [];
+  all.forEach((s, i) => { s.hidden = !!kind && !PLACES[i].k.includes(kind); s.classList.toggle('on', i === open); $('.shot', s).classList.toggle('kf', i === open); if (!s.hidden) on.push(i); });
+  dress($('.shot', all[open]));
+  let left = on.slice(), two = on.length !== 3, wide = true;
+  while (left.length) {
+    const n = left.length === 1 || left.length === 2 || left.length === 4 ? Math.min(2, left.length) : left.length === 3 ? 3 : two ? 2 : 3, row = left.splice(0, n); two = n === 3;
+    const tall = row.map(i => PHOTOS[PLACES[i].img]).map(p => p.h > p.w), first = tall[0] !== tall[1] ? !tall[0] : wide;
+    row.forEach((i, k) => { all[i].dataset.w = n === 3 ? 4 : n === 1 ? 12 : (k === 0) === first ? 7 : 5; }); if (n === 2) wide = !first;
+  }
   $$('button', kinds).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
-  $('#crs').innerHTML = placeCredit(open);
 }
-function setKind(k) { kind = k; if (k && !PLACES[open].k.includes(k)) open = PLACES.findIndex(p => p.k.includes(k)); showPlaces(); }
+/* the frame is woven on when the gallery is first reached, and again whenever it moves to another place */
+let worn = null, reached = true;
+function dress(el) {
+  const name = PLACES[open].id; if (calm.matches || !reached) { if (!reached) sew(el)(0); return; } if (worn === name) return; worn = name;
+  $$('.sewing', spots).forEach(e => sew(e)(1)); weaveFrame(el, 1.3);
+}
+function weaveFrame(el, seconds, delay = 0) { const set = sew(el), p = { v: 0 }; set(0); return gsap.to(p, { v: 1, duration: seconds, delay, ease: 'power1.inOut', onUpdate: () => set(p.v) }); }
+function setKind(k) { kind = k; if (k && !PLACES[open].k.includes(k)) open = PLACES.findIndex(p => p.k.includes(k)); showPlaces(); spots.scrollLeft = 0; }
 kinds.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setKind(b.dataset.k); found.textContent = ''; pickMonth(0); ScrollTrigger.refresh(); } });
-strips.addEventListener('click', e => {
-  const b = e.target.closest('.strip>button'), m = e.target.closest('[data-pin]');
-  if (b) { open = $$('.strip', strips).indexOf(b.parentNode); showPlaces(); $('.info a', b.parentNode).focus({ preventScroll: true }); setTimeout(() => ScrollTrigger.refresh(), 750); }
-  if (m) { e.preventDefault(); showOnMap(m.dataset.pin); }
-});
 
 /* ------------------------------------------------------------ trip finder */
 const see = $('#f1'), when = $('#f2');
@@ -94,69 +111,80 @@ function pickMonth(m) { $$('#cal .m').forEach((e, i) => e.classList.toggle('pick
 when.addEventListener('change', () => { month = +when.value; });
 $('#find').addEventListener('submit', e => { e.preventDefault(); month = +when.value; setKind(see.value); answer(); pickMonth(month); ScrollTrigger.refresh(); goTo($('#places')); });
 
-/* ------------------------------------------------------------ routes */
-const landEl = $('#land'), routesEl = $('#routes'), tickets = $('#tickets'), turn = $('#turn');
-const LINES = ROUTES.map(r => thread(r.s.map(s => place(...PINS[s]))));
-let busy = 0, land = null, still = null, route = 0, reach = 1, hot = '', fly = null;
-
-const mapsLink = r => 'https://www.google.com/maps/dir/?' + new URLSearchParams({ api: 1, origin: `${r.s[0]}, Jharkhand`, destination: `${r.s.at(-1)}, Jharkhand`, waypoints: r.s.slice(1, -1).map(s => `${s}, Jharkhand`).join('|'), travelmode: 'driving' });
-function drawTickets() {
-  routesEl.innerHTML = ROUTES.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="${i === route}">${hi() ? r.hi.n : r.n}</button>`).join('');
-  tickets.innerHTML = ROUTES.map((r, i) => `<article class="ticket" data-i="${i}"><h3>${hi() ? r.hi.n : r.n}</h3><ol>${r.s.map((s, k) => `<li><b>${pinName(s)}</b><span>${(hi() ? r.hi.d : r.d)[k]}</span></li>`).join('')}</ol>
-<p class="do"><a href="${mapsLink(r).replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a><button type="button" data-copy="${i}">${tx('copy', 'Copy this route')}</button></p></article>`).join('');
-}
-function showLand() {
-  $$('button', routesEl).forEach((b, i) => {
-    if (i === route && b.getAttribute('aria-pressed') !== 'true') routesEl.scrollTo({ left: b.offsetLeft - innerWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
-    b.setAttribute('aria-pressed', i === route);
-  });
-  $$('.ticket', tickets).forEach((t, i) => {
-    t.hidden = i !== route; if (t.hidden) return;
-    const U = LINES[i].stops, li = $$('li', t); let now = 0;
-    li.forEach((l, k) => { const on = reach + 0.001 >= U[k]; if (on) now = k; l.classList.toggle('on', on); if (k < U.length - 1) l.style.setProperty('--f', clamp((reach - U[k]) / (U[k + 1] - U[k])).toFixed(3)); });
-    li.forEach((l, k) => l.classList.toggle('now', k === now));
-  });
-  still?.(route, hot, pinName);
-}
-tickets.addEventListener('click', async e => {
-  const b = e.target.closest('[data-copy]'); if (!b) return;
-  const r = ROUTES[b.dataset.copy], d = hi() ? r.hi.d : r.d, text = `${hi() ? r.hi.n : r.n}\n` + r.s.map((s, k) => `${k + 1}. ${pinName(s)}: ${d[k]}`).join('\n') + `\n${mapsLink(r)}`;
-  let ok = true; try { await navigator.clipboard.writeText(text); } catch { ok = false; }
-  b.textContent = ok ? tx('copied', 'Route copied') : tx('copyFail', 'Could not copy, try again');
-  setTimeout(() => { b.textContent = tx('copy', 'Copy this route'); }, 2400);
+/* a place opened up */
+const seen = () => $$('.spot', spots).flatMap((s, i) => (s.hidden ? [] : [i]));
+const tale = createTale({
+  gsap, box: $('#tale'), still: () => calm.matches, tx, hi, pic, credit, address, shown: seen, picked: id => picks.includes(id), onPick: pickPlace,
+  onOpen: () => lenis?.stop(),
+  onClose: i => {   // the gallery is left standing at the place you were reading about
+    wakeScroll(); top.classList.remove('away'); const s = $$('.spot', spots)[i]; if (i !== open) { open = i; worn = PLACES[i].id; showPlaces(); }
+    if (phone.matches) spots.scrollLeft = s.offsetLeft - spots.offsetLeft - parseFloat(getComputedStyle(spots).paddingLeft);
+    const r = $('.shot', s).getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight + r.height * 0.4) { const y = scrollY + r.top - 96; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); }
+  },
+  onShut: i => $('.gm a', $$('.spot', spots)[i]).focus({ preventScroll: true }),
 });
+spots.addEventListener('click', e => { const a = e.target.closest('.shot, h3, .gm a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); tale.open($$('.spot', spots).indexOf(a.closest('.spot'))); });
 
-/* scroll share where the map opens, and where each route starts */
-const OPEN = 0.17, LEG = (1 - OPEN) / 3, SEWN = 0.74;
-function scrollLand(p) {
-  const o = clamp(p / OPEN), r = clamp(Math.floor((p - OPEN) / LEG), 0, 2), q = clamp((p - OPEN - r * LEG) / LEG);
-  route = r; reach = p < OPEN ? 0 : clamp((q - 0.06) / SEWN);
-  const s = landEl.style, a = 1 - clamp((o - 0.34) / 0.3), b = clamp((o - 0.66) / 0.3);
-  s.setProperty('--o', a); s.setProperty('--ov', a > 0 ? 'visible' : 'hidden'); s.setProperty('--u', b); s.setProperty('--uv', b > 0 ? 'visible' : 'hidden');
-  if (hot && !busy) hot = '';
-  land?.view({ open: 1 - clamp((o - 0.12) / 0.88), route: r, from: Math.max(0, r - 1), k: r ? clamp(q / 0.2) : 1, t: reach, hot });
-  showLand();
-}
-const routeStop = i => { const t = ScrollTrigger.getById('land'); return t.start + (t.end - t.start) * (OPEN + LEG * (i + 0.06 + SEWN + 0.04)); };
-function pickRoute(i) {
-  if (landEl.classList.contains('scrolly')) return goTo(routeStop(i));
-  hot = ''; route = i; reach = 1; land?.view({ open: 0, route: i, from: i, k: 1, t: 1, hot }); showLand();
-}
-routesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickRoute(+b.dataset.i); });
-function showOnMap(pin) {
-  const i = Math.max(0, ROUTES.findIndex(r => r.s.includes(pin)));
-  hot = pin; busy++;
-  if (landEl.classList.contains('scrolly')) goTo(routeStop(i), () => { hot = pin; land?.view({ hot }); setTimeout(() => { busy--; }, 400); });
-  else { route = i; reach = 1; land?.view({ open: 0, route: i, from: i, k: 1, t: 1, hot }); showLand(); goTo($('#relief')); busy--; }
+/* the city links go straight to the right photograph and give it the frame */
+$('#cities').addEventListener('click', e => {
+  const a = e.target.closest('[data-place]'); if (!a) return;
+  e.preventDefault(); e.stopPropagation(); open = PLACES.findIndex(p => p.id === a.dataset.place); setKind(''); found.textContent = ''; pickMonth(0); ScrollTrigger.refresh();
+  const s = $$('.spot', spots)[open], h = $('h3', s); address('pushState', '#places');
+  if (phone.matches) spots.scrollLeft = s.offsetLeft - spots.offsetLeft - parseFloat(getComputedStyle(spots).paddingLeft);
+  goTo(phone.matches ? spots : s, () => {}); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+});
+function drawDak() {
+  $('#dak').innerHTML = DAK.map(([k, n, h]) => `<figure><div class="kf">${pic(k, '(max-width:1000px) 50vw, 24vw')}</div><figcaption><b>${hi() ? h : n}</b><p class="cr">${credit(k)}</p></figcaption></figure>`).join('');
 }
 
-turn.addEventListener('input', () => land?.turn(+turn.value));
-{
-  const c = $('#terrain'); let from = null;
-  c.addEventListener('pointerdown', e => { if (!land) return; from = { x: e.clientX, a: land.turned }; c.setPointerCapture(e.pointerId); });
-  c.addEventListener('pointermove', e => { if (from) turn.value = land.turn(from.a - (e.clientX - from.x) * 0.22); });
-  for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => { from = null; });
+/* ------------------------------------------------------------ travel passes */
+const trailsEl = $('#trails'), mine = $('#mine'), kept = $('#kept');
+let pass = 0, saved = (store.get('trails') || '').split(',').filter(x => x !== '' && TRAILS[x]).map(Number);
+let picks = (store.get('places') || '').split(',').filter(id => PLACES.some(p => p.id === id));   // single places, added from their stories
+function pickPlace(id) { picks = picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]; store.set('places', picks.join(',')); showTrails(); if (!saved.length && !picks.length && kept.open) kept.close(); }
+const T = i => { const t = TRAILS[i], h = hi(); return { n: h ? t.hi : t.n, days: tx('days', '{n} days', { n: t.days }), s: t.s.map(s => ({ n: h ? s[5] : s[0], d: h ? s[6] : s[1], pic: s[2], say: h ? s[7] : s[3], motif: s[4] })) }; };
+const mapsLink = i => { const s = TRAILS[i].s.map(x => `${x[0]}, Jharkhand`); return 'https://www.google.com/maps/dir/?' + new URLSearchParams({ api: 1, origin: s[0], destination: s.at(-1), waypoints: s.slice(1, -1).join('|'), travelmode: 'driving' }); };
+const doing = i => `<p class="do"><a href="${mapsLink(i).replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a><button type="button" data-copy="${i}">${tx('copy', 'Copy this trail')}</button>`;
+function drawTrails() {
+  trailsEl.innerHTML = TRAILS.map((_, i) => {
+    const t = T(i);
+    return `<li class="trail" data-i="${i}"><div class="pass"><button class="fold" type="button" aria-controls="out${i}"><svg viewBox="0 0 26 26" aria-hidden="true"><path/></svg><b>${t.n}</b><span class="via">${t.s.map(s => s.n).join(', ')}</span><span class="days">${t.days}</span></button><button class="save" type="button" data-save="${i}"></button></div>
+<div class="out" id="out${i}"><div><ol class="cards" style="--n:${t.s.length}">${t.s.map((s, k) => `<li><article class="card"><div class="face${s.pic ? '' : ' back'}">${s.pic ? pic(s.pic, '372px') : `<p>${s.say}</p>${stamp(s.motif)}${postmark(s.n, `${i}${k}`)}`}</div><div class="say"><h3>${s.n}</h3><p>${s.d}</p>${s.pic ? `<p class="cr">${credit(s.pic, true)}</p>` : ''}</div></article></li>`).join('')}</ol>${doing(i)}</p></div></div></li>`;
+  }).join('');
+  showTrails();
 }
+const SHUT = 'M5 5h16v16H5zM5 5h16v16H5z', OPEN = 'M3 7l10-3v16L3 23zM13 4l10 3v16l-10-3z';
+function showTrails() {
+  $$('.trail', trailsEl).forEach((li, i) => {
+    const on = i === pass; li.classList.toggle('on', on); $('.fold', li).setAttribute('aria-expanded', on); $('.fold path', li).setAttribute('d', on ? OPEN : SHUT);
+    const b = $('.save', li), is = saved.includes(i); b.setAttribute('aria-pressed', is); b.textContent = is ? tx('savedT', 'Saved') : tx('save', 'Save trail');
+  });
+  const all = saved.length + picks.length, stops = picks.map(id => PLACES.findIndex(p => p.id === id)), names = stops.map(i => `${PLACES[i].n}, Jharkhand`);
+  mine.hidden = !all; mine.innerHTML = `${tx('hKept', 'My Johar trail')} (${all})`; mine.redraw?.();
+  const route = 'https://www.google.com/maps/' + (names.length > 1 ? 'dir/?' + new URLSearchParams({ api: 1, origin: names[0], destination: names.at(-1), waypoints: names.slice(1, -1).join('|'), travelmode: 'driving' }) : 'search/?' + new URLSearchParams({ api: 1, query: names[0] || '' }));
+  $('#keptList').innerHTML = (stops.length ? `<li><h3>${tx('hPicks', 'Places I picked')}</h3><ul class="own">${stops.map(i => `<li>${P(i).n}<button type="button" data-unpick="${PLACES[i].id}" aria-label="${tx('dropA', 'Remove {n}', { n: P(i).n })}">${tx('drop', 'Remove')}</button></li>`).join('')}</ul><p class="do"><a href="${route.replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a></p></li>` : '') + saved.map(i => { const t = T(i); return `<li><h3>${t.n}</h3><p>${t.s.map(s => s.n).join(', ')}. ${t.days}.</p>${doing(i)}<button type="button" data-save="${i}">${tx('drop', 'Remove')}</button></p></li>`; }).join('');
+}
+function keep_(i) {
+  saved = saved.includes(i) ? saved.filter(x => x !== i) : [...saved, i].sort(); store.set('trails', saved.join(',')); showTrails();
+  if (!saved.length && !picks.length && kept.open) kept.close();
+}
+document.addEventListener('click', async e => {
+  const s = e.target.closest('[data-save]'), u = e.target.closest('[data-unpick]'), b = e.target.closest('[data-copy]');
+  if (s) { const inside = kept.contains(s); $('#top').classList.remove('away'); keep_(+s.dataset.save); if (inside && kept.open) $('.btn', kept).focus(); }
+  if (u) { pickPlace(u.dataset.unpick); if (kept.open) $('.btn', kept).focus(); }
+  if (!b) return;
+  const i = +b.dataset.copy, t = T(i), text = `${t.n}, ${t.days}\n` + t.s.map((x, k) => `${k + 1}. ${x.n}: ${x.d}`).join('\n') + `\n${mapsLink(i)}`;
+  let ok = true; try { await navigator.clipboard.writeText(text); } catch { ok = false; }
+  b.textContent = ok ? tx('copied', 'Trail copied') : tx('copyFail', 'Could not copy, try again');
+  setTimeout(() => { b.textContent = tx('copy', 'Copy this trail'); }, 2400);
+});
+trailsEl.addEventListener('click', e => {
+  const b = e.target.closest('.fold'); if (!b) return; trailsEl.classList.remove('shut');
+  const i = +b.closest('.trail').dataset.i; pass = i === pass ? -1 : i; showTrails(); setTimeout(() => ScrollTrigger.refresh(), 760);
+});
+mine.addEventListener('click', () => { kept.showModal(); lenis?.stop(); });
+kept.addEventListener('close', () => { if (lenis?.isStopped) lenis.start(); });
+kept.addEventListener('click', e => { if (e.target === kept) kept.close(); });
 
 /* ------------------------------------------------------------ calendar and distances */
 const phone = matchMedia('(max-width:720px)');
@@ -170,29 +198,34 @@ function drawYear() {
     }).join('');
 }
 const HI_SHORT = 'जन फ़र मार्च अप्रै मई जून जुला अग सितं अक्टू नवं दिसं'.split(' ');
-phone.addEventListener('change', () => { drawYear(); showLand(); });
+phone.addEventListener('change', drawYear);
 function drawFar() { $('#rows').innerHTML = FAR.map(([n, k, h]) => `<li><b>${hi() ? h : n}</b><span class="way" style="--w:${(k / 240 * 82).toFixed(1)}%"><i></i><em>${k} ${tx('km', 'km')}</em></span></li>`).join(''); }
 
 /* ------------------------------------------------------------ menu, header, moving about */
 const sheet = $('#sheet'), top = $('#top'), menuBtn = $('#menuBtn');
 menuBtn.addEventListener('click', () => { sheet.showModal(); lenis?.stop(); });
+thread($$('.bead'), gsap, calm.matches);
+/* the bead for the part of the page in view turns green */
+const parts = new Map($$('.top nav a').map(a => [$(a.getAttribute('href')), a]));
+const inView = new IntersectionObserver(es => es.forEach(e => { const a = parts.get(e.target); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54% 0px' });
+parts.forEach((_, s) => inView.observe(s));
 sheet.addEventListener('close', wakeScroll);
 
 let lenis = null;
 function wakeScroll() { if (lenis?.isStopped) lenis.start(); }   // only if stopped, because starting again would cancel a scroll in progress
 function goTo(to, done) {
-  const y = typeof to === 'number' ? to : to.getBoundingClientRect().top + scrollY - (to.id === 'places' || to.id === 'year' || to.id === 'far' ? 40 : 0);
+  const y = typeof to === 'number' ? to : to.getBoundingClientRect().top + scrollY - (to.id === 'places' || to.id === 'far' ? 40 : to === spots || to.matches('.spot') ? 84 : 0);
   if (!lenis) { scrollTo({ top: y, behavior: 'auto' }); done?.(); return; }
   // a long way off: hop close first, so the page does not race past in a blur
   const far = y - scrollY; if (Math.abs(far) > innerHeight * 5) lenis.scrollTo(y - Math.sign(far) * innerHeight * 1.6, { immediate: true, force: true });
   lenis.scrollTo(y, { duration: 1.5, force: true, onComplete: () => done?.() });
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]'); if (!a || a.dataset.pin) return;
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const to = $(a.getAttribute('href')); if (!to) return;
   e.preventDefault(); if (sheet.open) { sheet.close(); wakeScroll(); }
   address('pushState', a.getAttribute('href'));
-  if (to.id === 'find') { goTo(0, () => see.focus({ preventScroll: true })); return; }
+  if (to.id === 'find') { goTo($('#places'), () => see.focus({ preventScroll: true })); return; }
   goTo(to.id === 'main' ? 0 : to);
   const h = $('h2,h1', to); (to.id === 'main' ? to : h)?.setAttribute('tabindex', '-1'); (to.id === 'main' ? to : h)?.focus({ preventScroll: true });
 });
@@ -204,7 +237,6 @@ function header() {
 addEventListener('scroll', header, { passive: true });
 
 /* ------------------------------------------------------------ motion */
-const hasGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 const small = matchMedia('(max-width:720px)').matches;
 
 let wall = null, wallAt = 0, STAGES = [];
@@ -234,29 +266,61 @@ await setLang(want === 'hi' ? 'hi' : 'en', false);
 const mm = gsap.matchMedia();
 mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 560px)' }, ({ conditions: { move, tall } }) => {
   const undo = [];
-  if (!move) { reach = 1; showLand(); return; }
+  if (!move) return;
   undo.push(startLenis());
 
-  /* hero: the word sinks behind the ridge as you leave */
+  /* leaving the film: the hills stay behind while the lettering goes ahead */
   gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.word', { y: () => $('#hero').offsetHeight * 0.5, ease: 'none' }, 0).to('.hero .sky', { y: () => $('#hero').offsetHeight * 0.24, ease: 'none' }, 0);
+    .to('.film', { y: () => $('#hero').offsetHeight * 0.22, ease: 'none' }, 0).to('.title', { yPercent: -16, ease: 'none' }, 0);
+
+  /* the ground changes colour through the page, as the light does through the day */
+  const G = $$('[data-g]').map(e => ({ e, c: gsap.utils.splitColor(e.dataset.g) })); let tops = []; const mists = $$('.haze');   // the banks of mist are made of the same colour as the ground
+  const paint = () => {
+    const low = scrollY + innerHeight, band = innerHeight * 0.45; let i = 0; while (i < G.length - 1 && low > tops[i + 1] - band) i++;
+    const t = i ? clamp((low - tops[i] + band) / band) : 1, a = G[Math.max(0, i - 1)].c, b = G[i].c;
+    const lift = a.join() === b.join() ? 0 : 40 * t * (1 - t);   // brighter half way, so two pale colours never meet in grey
+    const now = `rgb(${b.map((v, k) => Math.min(255, Math.round(a[k] + (v - a[k]) * t + lift)))})`;
+    document.body.style.backgroundColor = now; mists.forEach(m => m.style.setProperty('--g', now));
+  };
+  const measure = () => { tops = G.map(g => g.e.getBoundingClientRect().top + scrollY); paint(); };
+  const st0 = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: paint, onRefresh: measure }); undo.push(() => { st0.kill(); document.body.style.backgroundColor = ''; mists.forEach(m => m.style.removeProperty('--g')); });
 
   $$('[data-weave]').forEach(e => undo.push(weave(e)));
 
   /* the photo windows open in the sentence */
-  gsap.from('.big img', { clipPath: 'inset(0% 50% 0% 50%)', duration: 1, stagger: 0.22, ease: 'power3.inOut', scrollTrigger: { trigger: '.big', start: 'top 78%', once: true } });
+  gsap.from('.big img', { clipPath: 'inset(0% 50% 0% 50% round 40px)', duration: 1, stagger: 0.22, ease: 'power3.inOut', scrollTrigger: { trigger: '.big', start: 'top 78%', once: true } });
+
+  /* the postcards are dropped on the page, and the first pass falls open when you reach it */
+  gsap.from('.dak figure', { y: -70, rotation: i => (i ? 16 : -14), autoAlpha: 0, duration: 0.8, stagger: 0.18, ease: 'back.out(1.3)', clearProps: 'all', scrollTrigger: { trigger: '.dak', start: 'top 80%', once: true } });
+  const dak = $$('.dak .kf'); dak.forEach(e => sew(e)(0)); undo.push(() => dak.forEach(e => sew(e)(1)));
+  ScrollTrigger.create({ trigger: '.dak', start: 'top 80%', once: true, onEnter: () => dak.forEach((e, i) => weaveFrame(e, 1.5, 0.45 + i * 0.25)) });
+
+  /* the frames round the single photographs follow your scrolling, as the shawl does */
+  $$('.kf[data-pic]').forEach(e => {
+    const set = sew(e), p = { v: 0 }; set(0); undo.push(() => set(1));
+    gsap.to(p, { v: 1, ease: 'none', onUpdate: () => set(p.v), scrollTrigger: { trigger: e, start: 'top 90%', end: 'top 38%', scrub: 0.5 } });
+  });
+  trailsEl.classList.add('shut'); const fall = () => trailsEl.classList.remove('shut'); undo.push(fall);
+  ScrollTrigger.create({ trigger: trailsEl, start: 'top 62%', once: true, onEnter: fall });
+
+  /* Saranda: scrolling lifts the camera over the first ridge */
+  if (tall && !quiet) {
+    const S = $('#saranda'); let climb = null, p = 0, gone = false;
+    S.classList.add('go');
+    const st = ScrollTrigger.create({ trigger: '#saranda .track', start: 'top top', end: 'bottom bottom', onUpdate: s => { p = clamp(s.progress / 0.86); climb?.set(p); }, onRefresh: s => { p = clamp(s.progress / 0.86); climb?.set(p); } });
+    const stopWatch = when2(S, async () => { const { createClimb } = await import('./climb.js'); if (gone) return; climb = createClimb({ box: S, far: $('#sarFar'), near: $('#sarNear'), first: () => S.classList.add('ready') }); climb.set(p); }, '60%');   // its pictures are heavy, so not before the reader has left the landing
+    undo.push(() => { gone = true; stopWatch(); climb?.stop(); st.kill(); S.classList.remove('go', 'ready'); });
+  }
 
   /* photographs drop like warp threads */
-  gsap.from($$('.strip', strips), { clipPath: phone.matches ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)', duration: 1, stagger: 0.07, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: strips, start: 'top 82%', once: true } });
+  reached = false; worn = null; sew($('.shot.kf', spots))(0); const reach = () => { reached = true; dress($('.spot.on .shot', spots)); }; undo.push(reach);
+  ScrollTrigger.create({ trigger: spots, start: 'top 62%', once: true, onEnter: reach });
+  gsap.from($$('.shot', spots), { clipPath: phone.matches ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)', duration: 1.1, stagger: 0.08, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: spots, start: 'top 82%', once: true } });
 
   if (tall) {
     const W = $('#walls'), steps = $$('#steps li');
     W.classList.add('scrolly'); undo.push(() => { W.classList.remove('scrolly'); steps.forEach(s => s.style.removeProperty('--f')); });
     ScrollTrigger.create({ trigger: '#walls .track', start: 'top top', end: 'bottom bottom', onUpdate: s => paintWall(s.progress), onRefresh: s => paintWall(s.progress) });
-    if (hasGL) {
-      landEl.classList.add('scrolly'); undo.push(() => { landEl.classList.remove('scrolly'); for (const v of ['--o', '--ov', '--u', '--uv']) landEl.style.removeProperty(v); pickRoute(route); });
-      ScrollTrigger.create({ id: 'land', trigger: landEl, start: 'top top', end: 'bottom bottom', onUpdate: s => scrollLand(s.progress), onRefresh: s => scrollLand(s.progress) });
-    }
   }
 
   /* the year is woven in, the roads are stitched out */
@@ -264,10 +328,12 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   gsap.fromTo('#rows .way', { clipPath: 'inset(-20px 100% -20px -20px)' }, { clipPath: 'inset(-20px -140px -20px -20px)', duration: 1.1, stagger: 0.08, ease: 'power2.out', clearProps: 'clipPath', scrollTrigger: { trigger: '#rows', start: 'top 78%', once: true } });
 
   /* tassels swing when you scroll and settle on their own */
-  const fr = $('#fringe'); let a = 0, v = 0, sees = false;
-  const st = ScrollTrigger.create({ trigger: fr, start: 'top bottom', end: 'bottom top', onToggle: s => { sees = s.isActive; } });
-  const sway = (_, dt) => { if (!sees && Math.abs(a) < 0.01) return; const s = Math.min(dt, 40) / 1000, pull = sees ? clamp(st.getVelocity() / 260, -9, 9) : 0; v += ((pull - a) * 60 - v * 5) * s; a += v * s; fr.style.transform = `skewX(${a.toFixed(2)}deg)`; };
-  gsap.ticker.add(sway); undo.push(() => { gsap.ticker.remove(sway); fr.style.transform = ''; });
+  $$('.fringe').forEach(fr => {
+    let a = 0, v = 0, sees = false;
+    const st = ScrollTrigger.create({ trigger: fr, start: 'top bottom', end: 'bottom top', onToggle: s => { sees = s.isActive; } });
+    const sway = (_, dt) => { if (!sees && Math.abs(a) < 0.01) return; const s = Math.min(dt, 40) / 1000, pull = sees ? clamp(st.getVelocity() / 260, -9, 9) : 0; v += ((pull - a) * 60 - v * 5) * s; a += v * s; fr.style.transform = `skewX(${a.toFixed(2)}deg)`; };
+    gsap.ticker.add(sway); undo.push(() => { gsap.ticker.remove(sway); fr.style.transform = ''; });
+  });
 
   return () => undo.forEach(f => f());
 });
@@ -277,29 +343,8 @@ function paintWall(p) {
   STAGES.length && $$('#steps li').forEach((l, i) => l.style.setProperty('--f', clamp((p - STAGES[i][0]) / (STAGES[i][1] - STAGES[i][0])).toFixed(3)));
 }
 
-/* load the two heavy pieces only when the reader is getting close to them */
-function when2(el, fn) { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '180% 0px' }); o.observe(el); }
-landEl.classList.toggle('soon', hasGL);
-const noGL = async () => { landEl.classList.remove('scrolly', 'soon'); still = (await import('./still.js')).drawStill; reach = 1; showLand(); };
-when2(landEl, async () => {
-  if (!hasGL) return noGL();
-  try {
-    const { createLand } = await import('./land.js');
-    const box = $('#relief');
-    const panel = () => {   // rect: free space for the stops. block: where the ticket covers the map
-      const w = box.clientWidth, h = box.clientHeight, wide = innerWidth > 1000;
-      if (!landEl.classList.contains('scrolly')) return { rect: [w * 0.09, h * 0.2, w * 0.9, h * 0.8], near: 8, openY: 0, all: wide };
-      if (wide) { const l = Math.min(460, w * 0.34); return { rect: [l + 110, h * 0.24, w - 150, h * 0.74], near: 10, openY: h * 0.2, block: [0, h * 0.14, l, h * 0.9] }; }
-      const t = Math.round((tickets.offsetHeight + $('.tools').offsetHeight + 26) / 40) * 40;   // in steps, so the view holds still while the ticket text changes
-      return { rect: [w * 0.13, 172, w * 0.87, Math.max(300, h - t - 34)], near: 11, openY: h * 0.2, block: [0, h - t, w, h] };
-    };
-    land = await createLand({ canvas: $('#terrain'), pinsEl: $('#pins'), small, name: pinName, panel });
-    landEl.classList.add('gl');
-    let near = false; new IntersectionObserver(e => { near = e.at(-1).isIntersecting; if (near) land.wake(); }).observe(box);
-    gsap.ticker.add((_, dt) => { if (near) land.draw(Math.min(dt, 60) / 1000); });
-    const t = ScrollTrigger.getById('land'); t ? scrollLand(t.progress) : pickRoute(route);
-  } catch (e) { console.warn('3D map unavailable, using the still map.', e); noGL(); ScrollTrigger.refresh(); }
-});
+/* load the painted wall only when the reader is getting close to it */
+function when2(el, fn, near = '180%') { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: `${near} 0px` }); o.observe(el); return () => o.disconnect(); }
 when2($('#walls'), async () => {
   if (!$('#walls').classList.contains('scrolly')) return;
   const m = await import('./wall.js'); STAGES = m.STAGES;
@@ -308,5 +353,5 @@ when2($('#walls'), async () => {
 });
 
 /* ------------------------------------------------------------ start */
-if (location.hash.length > 1 && location.hash !== '#main') { const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => goTo(t)); }
+if (location.hash.length > 1 && location.hash !== '#main') { const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => { goTo(t); if (t.matches('.spot')) setTimeout(() => tale.open($$('.spot', spots).indexOf(t), false), calm.matches ? 0 : 900); }); }
 document.fonts.ready.then(() => ScrollTrigger.refresh());

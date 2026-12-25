@@ -9,14 +9,41 @@ Every factual line on the page has a source here. Lines without a good source we
 | --- | --- | --- |
 | Dassam: Kanchi river, about 44 m | "plunges from a height of about 44 meters (144 feet)" | II `/ranchi/dassam-falls` |
 | Dassam and Jonha: about 40 km from Ranchi | "both roughly 40 kilometres away from Ranchi" | II |
+| Hundru: 45 km from Ranchi | "Hundru Falls is about 45 kms away from Ranchi town, located on the Ranchi Purulia Highway"; "Hundru fall is about 45 kms from Ranchi on Ranchi-Purulia Road" (search extracts) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/95), [Ranchi district](https://ranchi.nic.in/tourist-place/hundru-waterfall/) |
+| Jamshedpur area (Dalma, Ghatshila): best October to February | "the best time to visit Jamshedpur is during the winter months from October to February" (search extract). It is said of the city, and the page says "the Jamshedpur area" | II `/jamshedpur` |
+| Betla: best November to March | "The best time to visit Betla National Park is from November to March." | II `/ranchi/betla-national-park` |
+| Betla: 25 km from Daltonganj, 170 km from Ranchi | "From Daltonganj via Dubiakhanr (25 Km.)"; "From Ranchi via Latehar (170 Km.)" (search extracts). II says about 140 km from Ranchi; the page uses the forest department's figure | [Jharkhand forest department](https://forest.jharkhand.gov.in/wings_wildlife_protectedarea_betla.aspx) |
+| Parasnath: best October to March | "the time between October to March is best time to visit the city" (search extract, said of Giridih) | [Giridih district](https://giridih.nic.in/geography/) |
+| Parasnath: 35 km from Giridih | 35 km from Giridih town, as reported by a search of the page, not a checked quotation. Wikivoyage says about 40 km | [Office of the Chief Minister](https://cm.jharkhand.gov.in/parasnath) |
+| Maluti: 55 km from Dumka | "at a distance of 55 Km from Dumka district headquarter" (search extract) | [Dumka district](https://dumka.nic.in/tourist-place/malooti/) |
+| Maithon: best October to February | "The best time to visit Maithon Dam is during the winter months from October to February" (search extract, a travel company and not an official site) | [MakeMyTrip](https://www.makemytrip.com/tripideas/attractions/maithon-dam) |
+| Isko: 32 km from Hazaribagh | "at a distance of about 32 km west from the district town of Hazaribagh" (search extract). Other sites give 38 to 45 km | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
 | Dassam: fullest July to September | "The best time to visit Dassam Falls is during the monsoon season, from July to September" | II `/ranchi/dassam-falls` |
-| Hundru: Subarnarekha, 98 m | "formed by the Subarnarekha River, plunging from a remarkable height of 98 metres" | II |
+| Hundru: Subarnarekha, 98 m, one of the tallest | "formed by the Subarnarekha River, plunging from a remarkable height of 98 metres and they stand as one of Jharkhand's tallest waterfalls" | II |
 | Netarhat: Queen of Chotanagpur, 3,500 ft, cool all year, 150 km from Ranchi | "on top of a plateau at a height of 3500 ft and is cold throughout the year"; "150 kms from Ranchi" | II |
 | Lodh Falls: 60 km from Netarhat | "60 kms from Netarahat" | II |
 | Suga Bandh is on the way to Betla | "on the route from Netarhat to Betla National Park" | II `/ranchi/suga-bandh-waterfall` |
 | Betla: 232 sq km, 200+ bird species, elephants, sloth bears | "approximately 232 square kilometres"; "over 200 species of birds" | II `/ranchi/betla-national-park` |
 | Dalma: since 1975, elephants, 100 km from Ranchi, 30 km from Jamshedpur | "30 kilometres from the city of Jamshedpur" | II `/jamshedpur/dalma-hills` |
-| Dimna lake: 13 km from Jamshedpur, fog November to February | page text | II `/jamshedpur/dimna-lake` |
+| Dimna lake: man-made, 13 km from Jamshedpur, fog November to February | "Just 13 km away from this city, is Dimna Lake, a man-made oasis covering an area of about two square miles" | II `/jamshedpur/dimna-lake` |
+| Dimna lake: at the foot of the Dalma hills | "nestled at the foothills of the Dalma range" | II |
+| Maithon: reservoir behind the dam, boating, 45 km from Dhanbad | "offers breathtaking views of the expansive reservoir"; "attract visitors for boating, picnicking, and relaxation"; "approximately 45 km from Dhanbad City" | [Dhanbad district](https://dhanbad.nic.in/?p=28409) |
+| Ghatshila: on the Subarnarekha, 45 km from Jamshedpur, waterfalls nearby | "nearly 45 Kms from Jamshedpur"; "located on the banks of river Subarnarekha"; "A waterfall, which is 20 feet high, is located at Dharagiri" | [Maps of India](https://www.mapsofindia.com/jamshedpur/weekend-tours/ghatshila.html) |
+| Parasnath: top at about 1,375 m | highest value in the elevation data for the hill: 1,376 m | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), measured for this page |
+| 32 tribal cultures | 32 Scheduled Tribes in the state (search extracts) | [Tribal Research Institute, Jharkhand](https://www.trijharkhand.in/en/tribes-of-jharkhand), [Wikipedia](https://en.wikipedia.org/wiki/Tribes_of_Jharkhand) |
+| Stamp: "Est. 2000", "Land of forests" | statehood on 15 November 2000; meaning of the name | [jharkhand.gov.in](https://jharkhand.gov.in/home/AboutState), [Wikipedia](https://en.wikipedia.org/wiki/Jharkhand) |
+| Stamp: Ranchi 834001 | PIN of Ranchi GPO | [villageinfo.in](https://villageinfo.in/post-office/ranchi-gpo-834001/) |
+| Film captions: districts of the seven places | listed on the district sites; for Saranda "located in the West Singhbhum District" (search extract) | [Latehar](https://latehar.nic.in/tourist-place/betla-national-park/), [Ranchi](https://ranchi.nic.in/tourist-place/hundru-waterfall/), [Jamshedpur](https://jamshedpur.nic.in/tourist-place/dimna-lake), [Ramgarh](https://ramgarh.nic.in/tourist-place/patratu-dam/), [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/76) |
+| Saranda: "the land of seven hundred hills" in the Ho language | "In the local Ho language it means "The land of seven hundred hills"" (search extract) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/76) |
+| Saranda: Asia's largest sal forest, given as the board's own claim | "Asia's largest Sal Forest and Jharkhand's Pride" (search extract) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/76) |
+| Kiriburu: sunrise over Saranda | "sunrise and sun set of Kiriburu in the hills of Saranda is a spectacular sight" (search extract) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/106) |
+| Jamshedpur: planned, Jubilee Park | a planned city; park given by Tata Steel | [Wikipedia](https://en.wikipedia.org/wiki/Jubilee_Park,_Jamshedpur), [travelindia.io](https://travelindia.io/travel-to-jamshedpur/) |
+| Magnolia Point: sunset | also called Sunset Point, near Netarhat | [Latehar district](https://latehar.nic.in/tourist-place/magnolia-sunset-point/) |
+| Netarhat: pine forest | page text | [Wikipedia](https://en.wikipedia.org/wiki/Netarhat) |
+| Ghatshila: on the Subarnarekha | page text (search extract) | [Tripoto](https://www.tripoto.com/jharkhand/places-to-visit/ghatshila) |
+| Khovar: white over black, cut with a comb or fingers, for weddings | search extracts | [Folkartopedia](https://www.folkartopedia.com/folk-painting/photo-archives-khovar-painting-hazaribagh-jharkhand/), [Arts of the Earth](https://www.artsoftheearthindia.in/painting/hazaribagh-khovar-painting-648776426) |
+| Paitkar: scrolls of Amadubi, each with a song | "traditional scroll painting of Amadubi"; each painting has a song that goes with it (search extracts) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/54), [Rural India Online](https://ruralindiaonline.org/article/in-jharkhand-paitkar-art-is-fading-out) |
+| Jadopatia: Santhal families, Dumka, the soul after death, sung while unrolled | search extracts | [Craft Revival Trust](https://www.asiainch.org/craft/jadopatiya-painting-of-jharkhand/), [Philadelphia Museum of Art](https://philamuseum.org/collection/object/106661), [Abir Pothi](https://www.abirpothi.com/the-miracle-workers-story-of-jadu-patuas-of-jharkhand/) |
 | McCluskieganj 60 km, Deoghar about 240 km from Ranchi | page text | II |
 | Ranchi and Deoghar: best October to March | "ideal time to visit Ranchi is from October to March" | II |
 | Patratu: about 40 km from Ranchi | "approx. 40 KMS from Ranchi" | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/190/3). The [Ramgarh district site](https://ramgarh.nic.in/tourist-place/patratu-dam/) says 28 km. |
@@ -26,33 +53,46 @@ Every factual line on the page has a source here. Lines without a good source we
 | GI tag, 2020, first from Jharkhand | registry entry and news report | [IP India](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/658), [Daily Pioneer](https://www.dailypioneer.com/2020/state-editions/iconic-sohrai-khovar-paintings-get-gi-tag.html) |
 | Steps for painting a wall | text on the Sohrai infographic in the mood board | needs a check by a Sohrai painter |
 | Kukhna wording | text on the Jharcraft poster in the mood board | poster |
-| Seraikela masks: paper and river clay | "finished off with a thin layer of the unusually smooth clay from the nearby Kharkai river" | [IGNCA](https://ignca.gov.in/man-and-mask/masks/masks_detail/group/Seraikella%20Chhau%20Masks.html) |
-| Dokra: wax model, then brass or bronze, Malhar makers | "replaced with molten metal, either brass or bronze" | [Google Arts & Culture](https://artsandculture.google.com/story/kAUBNhtpqUgiIg) |
+| Seraikela masks: clay face on a wooden frame, six layers of paper, dried, cut free, painted (one maker, Tentoposi village) | "six layers of paper" pasted with flour-based glue; dried, then "removed with a blade" (search extracts, page not opened) | [Rural India Online](https://ruralindiaonline.org/article/saraikela-chhaus-soul-lies-in-its-masks) |
+| Dokra: clay core, threads of wax or tar, mud mould, then brass or bronze, Malhar makers | "The tar which acts like a wax in thread form, is twisted in the desired shape and design"; "replaced with molten metal, either brass or bronze" (search extracts) | [Google Arts & Culture](https://artsandculture.google.com/story/kAUBNhtpqUgiIg) |
 | Festival months | Sarhul Mar to Apr, Karma Aug to Sep, Sohrai Oct to Nov | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals), [Jharkhand Tourism](https://tourism.jharkhand.gov.in/festivals) |
 | Chhau at Chaitra Parva, Mar to Apr | inscribed by UNESCO in 2010 | [UNESCO](https://ich.unesco.org/en/RL/chhau-dance-00337), [Outlook](https://www.outlookindia.com/traveller/jharkhand-chaitra-parva-chhau) |
 | Shravani Mela, Jul to Aug | "31st July- 28th August 2026" | [II](https://www.incredibleindia.gov.in/en/festivals-and-events/jharkhand/shravani-mela-deogarh) |
 
 ## Left out because sources disagree or are missing
 
+- **An II page puts Hundru Falls 11 km from Ranchi.** The state tourism site and the Ranchi district site both say about 45 km, so the page uses 45.
+- **Best months for Maluti.** Only a travel blog gives any, so the page shows none.
+- **Distance to Patratu Lake.** The two official figures for Patratu disagree (see below), so the lake shows none.
+- **"Pair it with"** is a suggestion for a trip, not a claim about distance.
 - **Height of Lodh Falls.** II calls it the highest in the state at 143 ft, and also gives Hundru 98 m. Both cannot be right.
-- **Trail lengths and day counts** from the current live page. No source found.
+- **Trail lengths in kilometres.** No source found. The day counts on the travel passes come from the first design of this site and are a plan, not a sourced fact.
+- **From the first design:** "0% tourist crowds", "30%+ forest cover" and "468 ft" for Lodh Falls. No source found, or sources disagree.
 - **"One of India's oldest national parks"** for Betla, from the current live page. II says it became a national park in 1989.
 
 ## Needs a person to check
 
 - The spelling ᱡᱚᱦᱟᱨ, by a Santali reader.
 - The Hindi wording in `js/hi.js` and `js/data.js`, by a Hindi editor.
+- The two made pictures of the mask and Dokra steps, by a Seraikela mask maker and a Malhar metalworker. They show the order of work, not a real mask or a real piece.
+- Two openly licensed photos could stand in for them. Wikimedia refused this project's automated downloads, so a person has to save them: [Radha Krishna in Seraikella Chhau](https://commons.wikimedia.org/wiki/File:Radha_Khrisna_in_Seraikella_Chhau_Dance.jpg) (Ramesh Lalwani, CC BY 2.0) and [Making of Dokra metal craft](https://commons.wikimedia.org/wiki/File:Making_of_Dokra_Metal_Craft.jpg) (Contact Base, CC BY-SA 4.0; the page does not say where it was taken).
 - The wall-painting steps. They come from the mood board, not from a published source or a Sohrai painter.
+- The meaning of the name Saranda. Jharkhand Tourism's own pages differ: one says "the land of seven hundred hills", another says the name comes from elephants. The page uses the first and names its source. A Ho speaker should confirm it.
+- The area of Saranda. Sources say 820 or about 900 sq km, so the page gives none.
 - The distance to Patratu. [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/190/3) says "approx. 40 KMS from Ranchi"; the [Ramgarh district site](https://ramgarh.nic.in/tourist-place/patratu-dam/) says 28 km. The page uses 40.
-- Pin positions. Dassam, Hundru, Isko, Patratu and Parasnath match the coordinates stored with the photos. Ranchi, Deoghar, Jamshedpur, Seraikela and Dumka match GeoNames. Netarhat, Betla, Lodh, Hazaribagh, Dalma and Maluti are approximate.
 
 ## Photos
 
-All from Wikimedia Commons. Some are cropped. Files ending in `-720` are smaller copies of the same photo.
+From Wikimedia Commons and Pexels. Files ending in `-720` are smaller copies of the same photo.
+
+**Changes made to them.** They are cropped, and their light and colour are matched to each other: exposure, contrast, white balance, the
+hue and strength of greens and blues, and a pale blue tint where a sky was bare white. Nothing was painted in or taken out, and no
+person was changed. The pictures of the Isko wall and of the painter at work are only cropped, so the pigments stay as photographed. The changed versions of the
+CC BY-SA photos are under the same licence as the originals.
 
 | File | Photo | Photographer | Licence |
 | --- | --- | --- | --- |
-| `hero.webp`, `hero-tall.webp`, `hero-ridge.webp`, `hero-ridge-tall.webp` | [Shikharji 02](https://commons.wikimedia.org/wiki/File:Shikharji_02.jpg) | Shubham Jain | CC BY-SA 4.0 |
+| `parasnath.webp` | [Shikharji 02](https://commons.wikimedia.org/wiki/File:Shikharji_02.jpg) | Shubham Jain | CC BY-SA 4.0 |
 | `mural.webp`, `mural-tall.webp`, `mural-lines.webp`, `mural-fills.webp`, `isko.webp` | [Munda man and Sohrai wall, Isko](https://commons.wikimedia.org/wiki/File:A_Munda_tribesman_sitting_in_front_of_wall_decorated_with_Munda_style_Sohrai_Painting_at_Isko_Village,_Hazaribagh.jpg) | Kingshuk Mondal | CC BY 4.0 |
 | `dassam.webp`, `w-fall.webp` | [Dassam Falls 02](https://commons.wikimedia.org/wiki/File:Dassam_Falls,_Jharkhand,_India_02.jpg) | Kingshuk Mondal | CC BY 4.0 |
 | `patratu.webp`, `w-hill.webp` | [Patratu valley](https://commons.wikimedia.org/wiki/File:Patratu_valley.jpg) | TribhuwanKumar | CC BY-SA 4.0 |
@@ -62,21 +102,61 @@ All from Wikimedia Commons. Some are cropped. Files ending in `-720` are smaller
 | `w-wall.webp` | [Sohrai wall painting](https://commons.wikimedia.org/wiki/File:Sohrai_wall_painting_jharkhand_India.jpg) | Shreyashprashu | CC BY-SA 4.0 |
 | `dalma.webp` | [Time For Lunch](https://commons.wikimedia.org/wiki/File:Time_For_Lunch.jpg) (Indian giant squirrel, Dalma) | Joydeep 87 | CC BY-SA 4.0 |
 | `netarhat.webp` | [Netarhat sunset](https://commons.wikimedia.org/wiki/File:Sunsetttt.jpg) | Noukayami | CC BY-SA 4.0 |
+| `hundru.webp` | [Scenic waterfall with bamboo raft](https://www.pexels.com/photo/scenic-waterfall-with-bamboo-raft-in-india-41010613/). The page says Jharkhand. The falls match the next photo, which is named. | Ravi Kant | Pexels |
+| `hundru-gorge.webp` | [Picturesque Hundru Falls](https://www.pexels.com/photo/picturesque-hundru-falls-in-jharkhand-india-41010573/) | Ravi Kant | Pexels |
+| `netarhat-pines.webp` | [Pine forest at sunrise in Netarhat](https://www.pexels.com/photo/serene-pine-forest-landscape-at-sunrise-in-netarhat-36068091/) | Ethan Sarkar | Pexels |
+| `netarhat-road.webp` | [Tree-lined road in Netarhat](https://www.pexels.com/photo/scenic-tree-lined-road-in-netarhat-india-36061368/) | Ethan Sarkar | Pexels |
+| `maithon.webp` | [Colorful boats, Maithon](https://www.pexels.com/photo/colorful-boats-on-tranquil-lake-in-maithon-india-35308761/) | Dibakar Roy | Pexels |
+| `maithon-boat.webp` | [Boat ride on Maithon Lake](https://www.pexels.com/photo/scenic-boat-ride-on-maithon-lake-jharkhand-35308778/) | Dibakar Roy | Pexels |
+| `patratu-lake.webp` | [Patratu Lake with colorful boats](https://www.pexels.com/photo/serene-view-of-patratu-lake-with-colorful-boats-41496877/) | Shantum Singh | Pexels |
+| `dalma-road.webp` | [Dalma Wildlife Sanctuary](https://www.pexels.com/photo/dalma-wildlife-sanctuary-jharkhand-india-12601505/) | Suman Boipai | Pexels |
+| `ghatshila.webp` | [Waterfall in dense forest, Ghatshila](https://www.pexels.com/photo/serene-waterfall-in-dense-forest-ghatshila-36606817/) | Swagoto Mondal | Pexels |
+| `ranchi-road.webp` | [Curvy road on the mountain](https://www.pexels.com/photo/a-curvy-road-on-the-mountain-10387035/). The page says Ranchi. The exact spot is not given. | Ayan Roy | Pexels |
+| `harvest.webp` | [Golden rice fields](https://www.pexels.com/photo/golden-rice-fields-in-jh-india-at-sunrise-40965724/). The page says Jharkhand, no village. | Krishna Kumar | Pexels |
+
+Pexels asks for no credit, but the page gives one. Its [licence](https://www.pexels.com/license/) does not allow showing recognisable people in a bad light.
+
+No usable real photo was found for Dimna Lake, Jamshedpur city, Jonha, Lodh or Amadubi. A person can save [Dimna Lake](https://commons.wikimedia.org/wiki/Category:Dimna_Lake) by hand from Wikimedia Commons.
 
 Rejected: "Sunset in netarhatt, jharkhand.jpg". It shows cedar-like trees and what look like patches of snow, which does not fit Netarhat.
 
 ## Made from the photos
 
-- `hero-ridge*.webp` is the ridge cut out of Shubham Jain's photo so the lettering can sit behind it. It is shared under CC BY-SA 4.0, like the original.
 - `mural-lines.webp` and `mural-fills.webp` are the black lines and the coloured fills lifted from Kingshuk Mondal's Isko photo. The scroll animation lays them down in order, then shows the untouched photo. The man in the photo is never cut out or placed on another wall.
 - `data/mural.json` holds the brush paths traced over that photo.
 
+## The film
+
+Rendered in Blender 5.3 for this page, together with the climb over Saranda. They are not footage and not photographs. The page itself no
+longer prints this, at the project owner's request, so this file is the record. The data credits stay in the footer because the licences ask for them.
+
+| What | Where it comes from |
+| --- | --- |
+| Shape of the land | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), accessed 21 December 2026 (Saranda: 22 December 2026) |
+| Patratu road, rivers, lakes, position of the two falls | Overture Maps Foundation, release 2026-12-16.0, transportation and base themes. Credit line from [Overture](https://docs.overturemaps.org/attribution): "© OpenStreetMap contributors, Overture Maps Foundation". Licence: ODbL. |
+| Where forest stands, and ground colour | Copernicus Sentinel-2 L2A from [AWS open data](https://registry.opendata.aws/sentinel-2-l2a-cogs/). Notice from the [Sentinel licence](https://ads.atmosphere.copernicus.eu/licences/ec-sentinel): "Contains modified Copernicus Sentinel data [Year]" |
+| Trees, light, mist, colour | invented |
+| Rock and water of Hundru and Dassam | modelled by hand, because the elevation data is too coarse for a cliff. They sit at the mapped position of each fall, but the rock and the channels are not a survey. |
+
+Sentinel-2 scenes: `S2A_45QUG_20231014_0_L2A` (Patratu), `S2B_45QVG_20251107_0_L2A` (Parasnath), `S2A_45QUF_20251114_0_L2A`
+(Hundru, Dassam), `S2A_44QRM_20231126_0_L2A` (Betla), `S2A_45QVF_20231014_0_L2A` (Dimna), `S2B_45QUE_20251127_0_L2A` (Saranda).
+
+Saranda is shown twice, in the film and in the climb below it. Both cameras look north from the hills near Kiriburu. The satellite
+picture also shows open mining pits around Kiriburu. Both cameras look away from them.
+
+Below the climb no picture of a place comes from the film. `img/mask-steps.webp` and `img/dokra-steps.webp` are rendered too.
+
 ## Drawn for this page
 
-- Woven bands and tassels: redrawn as vectors from the Kukhna photos in the mood board.
-- Relief map: rendered from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), accessed 21 December 2026. State outline from the MIT-licensed `datamaps` package.
+- Combed mud behind the footer: a texture computed for this page and coloured in the gold of the title. It is not a photo of a wall.
+- Woven bands, the picture frame `img/frame.svg` and the tassels: redrawn as vectors from the Kukhna photos in the mood board. The thread is printed in a softer red than the real cloth, and the page says so.
+- `img/stamp.svg`: from the project owner's own Figma design "4Redone". Its five smallest lines were set again in Plus Jakarta Sans.
+- Khovar, Paitkar and Jadopatia signs, and the small stamps on the postcards: drawn for this page. They stand for each craft and are not copies of real works.
+- The menu: wavy gold labels on one line, after a picture the project owner found on Pinterest. Nothing was copied from it.
 - The third mood board sheet of motifs was not used. Its own text says "THE TODA ANKLET" and "THE NILGIRI WILD ROSE", so it shows Toda embroidery from the Nilgiri hills, not Jharkhand.
 
 ## Typefaces
 
-Anek Latin and Anek Devanagari by Ek Type, and Noto Sans Ol Chiki. All under the SIL Open Font License. `anek-devanagari.woff2` holds only the letters the English page needs; `anek-devanagari-full.woff2` loads on the Hindi page.
+Gloock, Pinyon Script, Playfair Display and Plus Jakarta Sans for English. Rozha One and Mukta for Hindi. Noto Sans Ol Chiki for
+ᱡᱚᱦᱟᱨ. All under the SIL Open Font License (copies in `fonts/`). `rozha-devanagari-few.woff2` holds only the letters the English
+page needs; the full Devanagari files load on the Hindi page.

@@ -3,13 +3,17 @@
 A concept for a Jharkhand tourism site, in English and Hindi. It is not an official site of the
 Government of Jharkhand or JTDC.
 
-It opens on fog over Parasnath hill, with the state's name standing behind the ridge. From there you can
-pick what you want to see and when, follow three routes stitched across a 3D map of the real terrain,
-watch a Sohrai wall being painted as you scroll, and check the months and the distances from Ranchi.
+It opens with a short film of seven places: the Patratu road, the hills of Saranda, a river bend at Betla, Dimna lake,
+Parasnath, Hundru Falls and Dassam Falls. The name of the state sits across it in gold. Then scrolling lifts you over the
+first ridge of Saranda until hill after hill is in view. Below that every picture of a place is a real photograph:
+two cities, twelve places with a trip finder, and the boats on Maithon Lake. Tap a place and its photo grows to fill the screen,
+with the best months, the distance and what to pair it with beside it. There are three travel passes that unfold into strips of
+postcards, a Sohrai wall that is painted as you scroll, six crafts, a calendar and the distances from Ranchi. Borders from the Kukhna shawl run through the page as picture frames
+and as bands between its parts. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
 
 ## Run it
 
-There is no build step. The page loads its map and modules over HTTP, so use a small local server
+There is no build step. The page loads its modules over HTTP, so use a small local server
 rather than opening the file directly.
 
 ```bash
@@ -29,46 +33,100 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | Path | What it holds |
 | --- | --- |
 | `index.html` | The page, with the English text |
-| `js/data.js` | Places, routes, map pins, festivals and distances, in both languages. **Edit content here.** |
+| `js/data.js` | Photos and their credits, places, trails, festivals, distances and the order of the film, in both languages. **Edit content here.** |
 | `js/hi.js` | Hindi for the buttons, headings and labels |
-| `js/main.js` | Language, trip finder, filters, routes, menu and scroll motion |
-| `js/land.js`, `js/geo.js` | The 3D map (Three.js) |
-| `js/still.js` | The same routes on a still map, for browsers without WebGL |
+| `js/film.js`, `film/` | The film player, its seven clips and their still pictures |
+| `js/main.js` | Language, trip finder, filters, travel passes, saved trails and scroll motion |
+| `js/climb.js`, `film/climb/` | The climb over Saranda: 41 pictures drawn on a canvas as you scroll, and the cut-outs of the first ridge |
+| `js/tale.js` | A place opened to fill the screen: the growing photo, the months, the distances and the way back |
+| `js/sew.js` | Weaves the Kukhna frame round a picture, stitch by stitch |
+| `js/beads.js` | Cuts the wavy edges of the menu |
+| `js/post.js` | Draws the stamps and postmarks |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
 | `css/site.css` | All styles |
-| `data/` | Ground heights, state outline, brush paths |
+| `data/` | Brush paths for the painted wall |
 | `img/`, `fonts/`, `vendor/` | Pictures, typefaces, and local copies of the libraries |
 | `SOURCES.md` | The source of every fact and photo, and what still needs checking |
 
-## Add the two missing photos
+## The film
 
-Two frames in the craft section are marked "Photo needed", because no suitable freely licensed photo was
-found: a Seraikela Chhau mask and Dokra metalwork. Find them in `index.html` by `data-image-slot`.
-Replace the whole `<div class="ph" …>` with an image, and fill in the credit line under it:
+The film and the climb over Saranda are **made in Blender, not real footage**. The page does not print this, so keep it in mind
+when you describe them to other people, and do not call them photos or footage. They were made from open data:
+measured ground heights, the mapped Patratu road, rivers and lakes, and satellite images that show where forest stands.
+Each tree, the light and the mist are invented. The elevation data is too coarse for a cliff, so the rock and water of
+the two falls are modelled by hand. `SOURCES.md` lists the data and the satellite scenes.
+
+No openly licensed footage of these places was found. **To put in real footage**, replace the files for that place in `film/`:
+
+| File | Size | Used on |
+| --- | --- | --- |
+| `<id>.webm`, `<id>.mp4` | 1440 × 810 | wide screens |
+| `<id>-tall.webm`, `<id>-tall.mp4` | 648 × 810 | phones and upright tablets |
+| `<id>.webp`, `<id>-tall.webp` | same sizes | the still shown before the clip loads, and with reduced motion |
+
+The climb uses `film/climb/w00.webp` to `w40.webp` (wide) and `t00.webp` to `t40.webp` (upright). The files with an `m`
+(`wm00.webp`) are masks of the first ridge, so the heading can stand behind it.
+
+The order, the names and the numbered
+labels are in `FILM` and `SCENES` at the top of `js/data.js`. Clips have no sound.
+
+## Travel passes
+
+Each trail is a list of stops in `TRAILS` in `js/data.js`. A stop with a picture shows the picture side of its postcard.
+A stop without one (Ranchi, Jonha, Lodh, Jamshedpur, Dimna Lake, Amadubi) shows the written side. When you have a photo,
+add it to `PHOTOS` and put its key in the stop. "Save trail" keeps the choice in
+the reader's own browser and nowhere else. "Add to my trail" inside a place does the same for single places.
+
+## Places
+
+Each place is one entry in `PLACES` in `js/data.js`. What shows when it is opened comes from four optional parts, and anything
+you leave out is simply not shown:
+
+| Part | What it holds |
+| --- | --- |
+| `when` | first good month, last good month, the sentence in English, the sentence in Hindi |
+| `far` | the distances: town, km, town in Hindi |
+| `pair` | ids of places to go on to |
+| `more` | keys of extra photos |
+
+Add a month or a distance only with a source, and write the source in `SOURCES.md`. Every place has its own link, such as
+`#place-hundru`, which opens it directly.
+
+## Photos and frames
+
+Every place photo is one line in `PHOTOS` in `js/data.js`: its size, alt text, caption, photographer, licence and link.
+Save the picture in `img/` as `name.webp` with a 720 px wide copy called `name-720.webp`, add the line, then use its key in
+`PLACES`, `TRAILS`, `DAK`, or as `data-pic="name"` in `index.html`. The credit is printed under the picture by itself.
+
+All the photos share one colour treatment, so they look like one set: the same light, the same family of greens and blues, and a pale
+morning sky where the original was bare white. Nothing was painted in or taken out. A new photo will look better if you bring it close
+to its neighbours before adding it.
+
+The woven frame is `img/frame.svg`. Put the class `kf` on the box around a picture to give it one. `--f` sets its width.
+
+Two pictures in the craft section, the Seraikela mask and the Dokra pot, are made pictures of the steps, not photos.
+`SOURCES.md` names two openly licensed photos that could replace them. Replace the `<img>`, its `alt` text and the credit line under it:
 
 ```html
 <img src="img/seraikela-mask.webp" width="1200" height="1500" alt="Describe the mask" loading="lazy">
 ```
-
-To swap a place photo, save it in `img/` as `name.webp` with a 720 px wide copy called `name-720.webp`,
-then change `img`, `w`, `h`, `alt` and the credit for that place in `js/data.js`.
 
 ## Check before a real launch
 
 - **Hindi text:** needs a Hindi editor.
 - **ᱡᱚᱦᱟᱨ:** the Ol Chiki spelling needs a Santali reader.
 - **The painting steps:** come from the project's mood board. Ask a Sohrai painter.
-- **Six map pins:** Netarhat, Betla, Lodh, Hazaribagh, Dalma and Maluti are approximate.
-- **Route lines:** join the stops directly. They are not roads.
+- **The day counts of the three trails** (3, 4 and 3 days) come from the first design of this site, not from a published source.
 
 `SOURCES.md` has the details, and the facts that were left out because sources disagree.
 
 ## Motion, access and older devices
 
-- With "reduce motion" on, nothing is pinned or animated. The wall shows as the finished photo and the
-  map as a full view with its routes drawn.
-- Without WebGL, the map becomes a still picture with the same pins and routes.
-- The map and the wall load only when the reader gets near them.
+- The film has a pause button, stops when it is off screen, and does not start by itself with "reduce motion" or a
+  data saver on. Those readers get a still for each place and can press play.
+- With "reduce motion" on, nothing is pinned or animated. The wall shows as the finished photo and the first travel pass
+  is already open.
+- The painted wall loads only when the reader gets near it.
 - Everything works from the keyboard, with a visible focus ring.
 
 ## Netlify badge
@@ -78,22 +136,13 @@ out of that corner. If the badge goes away, set `--bw` and `--bh` at the top of 
 
 ## Libraries
 
-GSAP 3.15.1 with ScrollTrigger (GSAP standard licence, free to use), Lenis 1.3.32 (MIT) and Three.js 0.188.0 (MIT).
-`vendor/three.min.js` holds only the parts this page uses. To rebuild it after using a new Three.js class
-in `js/land.js`, list every class you need in an `entry.js`:
-
-```js
-export { WebGLRenderer, Scene, Fog, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, MeshBasicMaterial, ShaderMaterial, TextureLoader, CanvasTexture, SRGBColorSpace, RepeatWrapping, DoubleSide, Vector3, Color, SphereGeometry } from 'three';
-```
-
-```bash
-npm install three@0.188.0 esbuild && npx esbuild entry.js --bundle --minify --format=esm --outfile=vendor/three.min.js
-```
+GSAP 3.15.1 with ScrollTrigger (GSAP standard licence, free to use) and Lenis 1.3.32 (MIT).
 
 ## Licences and cultural rights
 
-The code is yours to do as you like with. The photos are not: each has its own Creative Commons licence and
-needs its credit, which is printed beside it on the page and listed in `SOURCES.md`.
+The code is yours to do as you like with. The photos are not. The ones from Wikimedia Commons have
+Creative Commons licences and need their credit. The ones from Pexels are free to use under the
+[Pexels licence](https://www.pexels.com/license/). Every credit is printed under its picture and listed in `SOURCES.md`.
 
 The traditions are not either. Sohrai-Khovar is GI-protected, registered to Sohrai Kala Mahila Vikas
 Sahyog Samiti Limited, Hazaribagh. Commercial use of those motifs goes through the rights holder.
