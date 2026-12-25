@@ -231,6 +231,8 @@ html[lang=hi] .spot h3{line-height:1.4;letter-spacing:0;font-size:clamp(25px,2.3
    --a is the angle of every fold: 88deg is shut, 13deg is laid out on the table. */
 @property --a{syntax:'<angle>';inherits:true;initial-value:13deg}
 .passes{padding-bottom:var(--sect);overflow-x:clip}
+/* the postcards wait tilted before they drop in. Unclipped, phones widen the whole page to fit them */
+#about{overflow-x:clip}
 .passes .head .lede{max-width:24em}
 .trail{position:relative}
 .trail+.trail{margin-top:10px}
