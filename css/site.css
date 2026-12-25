@@ -305,7 +305,7 @@ html[lang=hi] .back p{font-size:calc(var(--w)*.062);line-height:1.5}
 .more button[aria-pressed=true]{background:var(--gold)}
 .more img{display:block;width:100%;height:100%;object-fit:cover}
 .tale .read{overflow:auto;overscroll-behavior:contain;background:var(--sky);display:flex;flex-direction:column;padding:clamp(66px,8vh,120px) clamp(24px,3.6vw,64px) 16px}
-.tale h2{font-size:clamp(42px,4.9vw,86px);line-height:1;letter-spacing:-.018em;outline:none}
+.tale h2{font-size:clamp(34px,4.5vw,84px);line-height:1;letter-spacing:-.018em;outline:none}
 html[lang=hi] .tale h2{line-height:1.25;letter-spacing:0;font-size:clamp(38px,4.2vw,74px)}
 .tale .lede{margin-top:18px;max-width:32em}
 .tale section{margin-top:clamp(16px,2.2vh,34px)}
@@ -465,8 +465,10 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 @media(max-width:1000px) and (max-aspect-ratio:11/10){
   .tale .leaf{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}.tale .view{flex:none;height:min(58svh,92vw)}.tale .cr{background:var(--yarn)}.tale .more{left:14px}.more button{width:58px;height:58px}
   .tale .read{flex:1 0 auto;overflow:visible;padding:24px clamp(18px,4.6vw,44px) 26px}.turn{margin-top:14px}
+  /* small enough that the name never runs under Close as the page scrolls */
+  .tale h2{font-size:min(9.3vw,max(42px,4.9vw))}html[lang=hi] .tale h2{font-size:min(10.4vw,max(38px,4.2vw))}
 }
-@media(max-width:1000px) and (min-aspect-ratio:11/10){.tale .read{padding-top:76px}.more button{width:52px;height:52px}}
+@media(max-width:1000px) and (min-aspect-ratio:11/10){.tale .read{padding-top:76px}.tale h2{font-size:4.1vw}.more button{width:52px;height:52px}}
 @media(max-width:1000px) and (max-height:780px){.walls.scrolly .steps{row-gap:12px}}
 @media(max-width:720px){
   /* phones: the title runs edge to edge, and only the scene now showing spells out its name */
