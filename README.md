@@ -6,8 +6,9 @@ Government of Jharkhand or JTDC.
 It opens with a short film of seven places: the Patratu road, the hills of Saranda, a river bend at Betla, Dimna lake,
 Parasnath, Hundru Falls and Dassam Falls. The name of the state sits across it in gold. Then scrolling lifts you over the
 first ridge of Saranda until hill after hill is in view. Below that every picture of a place is a real photograph:
-two cities, twelve places with a trip finder, and the boats on Maithon Lake. There are three travel passes that unfold into strips of postcards, a Sohrai wall that is painted as you scroll,
-six crafts, a calendar and the distances from Ranchi. Borders from the Kukhna shawl run through the page as picture frames
+two cities, twelve places with a trip finder, and the boats on Maithon Lake. Tap a place and its photo grows to fill the screen,
+with the best months, the distance and what to pair it with beside it. There are three travel passes that unfold into strips of
+postcards, a Sohrai wall that is painted as you scroll, six crafts, a calendar and the distances from Ranchi. Borders from the Kukhna shawl run through the page as picture frames
 and as bands between its parts. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
 
 ## Run it
@@ -37,6 +38,8 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `js/film.js`, `film/` | The film player, its seven clips and their still pictures |
 | `js/main.js` | Language, trip finder, filters, travel passes, saved trails and scroll motion |
 | `js/climb.js`, `film/climb/` | The climb over Saranda: 41 pictures drawn on a canvas as you scroll, and the cut-outs of the first ridge |
+| `js/tale.js` | A place opened to fill the screen: the growing photo, the months, the distances and the way back |
+| `js/sew.js` | Weaves the Kukhna frame round a picture, stitch by stitch |
 | `js/beads.js` | Cuts the wavy edges of the menu |
 | `js/post.js` | Draws the stamps and postmarks |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
@@ -72,13 +75,32 @@ labels are in `FILM` and `SCENES` at the top of `js/data.js`. Clips have no soun
 Each trail is a list of stops in `TRAILS` in `js/data.js`. A stop with a picture shows the picture side of its postcard.
 A stop without one (Ranchi, Jonha, Lodh, Jamshedpur, Dimna Lake, Amadubi) shows the written side. When you have a photo,
 add it to `PHOTOS` and put its key in the stop. "Save trail" keeps the choice in
-the reader's own browser and nowhere else.
+the reader's own browser and nowhere else. "Add to my trail" inside a place does the same for single places.
+
+## Places
+
+Each place is one entry in `PLACES` in `js/data.js`. What shows when it is opened comes from four optional parts, and anything
+you leave out is simply not shown:
+
+| Part | What it holds |
+| --- | --- |
+| `when` | first good month, last good month, the sentence in English, the sentence in Hindi |
+| `far` | the distances: town, km, town in Hindi |
+| `pair` | ids of places to go on to |
+| `more` | keys of extra photos |
+
+Add a month or a distance only with a source, and write the source in `SOURCES.md`. Every place has its own link, such as
+`#place-hundru`, which opens it directly.
 
 ## Photos and frames
 
 Every place photo is one line in `PHOTOS` in `js/data.js`: its size, alt text, caption, photographer, licence and link.
 Save the picture in `img/` as `name.webp` with a 720 px wide copy called `name-720.webp`, add the line, then use its key in
 `PLACES`, `TRAILS`, `DAK`, or as `data-pic="name"` in `index.html`. The credit is printed under the picture by itself.
+
+All the photos share one colour treatment, so they look like one set: the same light, the same family of greens and blues, and a pale
+morning sky where the original was bare white. Nothing was painted in or taken out. A new photo will look better if you bring it close
+to its neighbours before adding it.
 
 The woven frame is `img/frame.svg`. Put the class `kf` on the box around a picture to give it one. `--f` sets its width.
 

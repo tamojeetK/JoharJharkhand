@@ -2,6 +2,8 @@ import { PHOTOS, PLACES, WINDOWS, TRAILS, DAK, YEAR, FAR, KINDS, MONTHS, LICENCE
 import { stamp, postmark } from './post.js';
 import { createFilm } from './film.js';
 import { thread } from './beads.js';
+import { sew } from './sew.js';
+import { createTale } from './tale.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -56,8 +58,8 @@ function drawPlaces() {
   kinds.innerHTML = [['', 'All places', HI?.all], ...KINDS].map(([k, en, h]) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${hi() ? h : en}</button>`).join('');
   spots.innerHTML = PLACES.map((raw, i) => {
     const p = P(i);
-    return `<article class="spot"><div class="shot">${pic(raw.img, '(max-width:720px) 82vw, (max-width:1000px) 60vw, 56vw')}</div><p class="cr">${credit(raw.img)}</p>
-<h3>${p.n}</h3><p>${p.d}</p><p class="gm"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(raw.n + ', Jharkhand')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a></p></article>`;
+    return `<article class="spot" id="place-${raw.id}"><div class="shot">${pic(raw.img, '(max-width:720px) 82vw, (max-width:1000px) 60vw, 56vw')}</div><p class="cr">${credit(raw.img)}</p>
+<h3>${p.n}</h3><p>${p.d}</p><p class="gm"><a href="#place-${raw.id}" aria-label="${tx('visitA', 'Plan a visit to {n}', { n: p.n })}">${tx('visit', 'Plan a visit')}</a></p></article>`;
   }).join('');
   $('#crw').innerHTML = `${tx('photos', 'Photos')}: ` + WINDOWS.map(([n, who, lic, file, h]) => `${hi() ? h : n}, ${by(who, lic, file)}`).join('; ');
   showPlaces();
@@ -67,6 +69,7 @@ function drawPlaces() {
 function showPlaces() {
   const all = $$('.spot', spots), on = [];
   all.forEach((s, i) => { s.hidden = !!kind && !PLACES[i].k.includes(kind); s.classList.toggle('on', i === open); $('.shot', s).classList.toggle('kf', i === open); if (!s.hidden) on.push(i); });
+  dress($('.shot', all[open]));
   let left = on.slice(), two = on.length !== 3, wide = true;
   while (left.length) {
     const n = left.length === 1 || left.length === 2 || left.length === 4 ? Math.min(2, left.length) : left.length === 3 ? 3 : two ? 2 : 3, row = left.splice(0, n); two = n === 3;
@@ -75,6 +78,13 @@ function showPlaces() {
   }
   $$('button', kinds).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
 }
+/* the frame is woven on when the gallery is first reached, and again whenever it moves to another place */
+let worn = null, reached = true;
+function dress(el) {
+  const name = PLACES[open].id; if (calm.matches || !reached) { if (!reached) sew(el)(0); return; } if (worn === name) return; worn = name;
+  $$('.sewing', spots).forEach(e => sew(e)(1)); weaveFrame(el, 1.3);
+}
+function weaveFrame(el, seconds, delay = 0) { const set = sew(el), p = { v: 0 }; set(0); return gsap.to(p, { v: 1, duration: seconds, delay, ease: 'power1.inOut', onUpdate: () => set(p.v) }); }
 function setKind(k) { kind = k; if (k && !PLACES[open].k.includes(k)) open = PLACES.findIndex(p => p.k.includes(k)); showPlaces(); spots.scrollLeft = 0; }
 kinds.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setKind(b.dataset.k); found.textContent = ''; pickMonth(0); ScrollTrigger.refresh(); } });
 
@@ -101,6 +111,20 @@ function pickMonth(m) { $$('#cal .m').forEach((e, i) => e.classList.toggle('pick
 when.addEventListener('change', () => { month = +when.value; });
 $('#find').addEventListener('submit', e => { e.preventDefault(); month = +when.value; setKind(see.value); answer(); pickMonth(month); ScrollTrigger.refresh(); goTo($('#places')); });
 
+/* a place opened up */
+const seen = () => $$('.spot', spots).flatMap((s, i) => (s.hidden ? [] : [i]));
+const tale = createTale({
+  gsap, box: $('#tale'), still: () => calm.matches, tx, hi, pic, credit, address, shown: seen, picked: id => picks.includes(id), onPick: pickPlace,
+  onOpen: () => lenis?.stop(),
+  onClose: i => {   // the gallery is left standing at the place you were reading about
+    wakeScroll(); top.classList.remove('away'); const s = $$('.spot', spots)[i]; if (i !== open) { open = i; worn = PLACES[i].id; showPlaces(); }
+    if (phone.matches) spots.scrollLeft = s.offsetLeft - spots.offsetLeft - parseFloat(getComputedStyle(spots).paddingLeft);
+    const r = $('.shot', s).getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight + r.height * 0.4) { const y = scrollY + r.top - 96; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); }
+  },
+  onShut: i => $('.gm a', $$('.spot', spots)[i]).focus({ preventScroll: true }),
+});
+spots.addEventListener('click', e => { const a = e.target.closest('.shot, h3, .gm a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); tale.open($$('.spot', spots).indexOf(a.closest('.spot'))); });
+
 /* the city links go straight to the right photograph and give it the frame */
 $('#cities').addEventListener('click', e => {
   const a = e.target.closest('[data-place]'); if (!a) return;
@@ -110,12 +134,14 @@ $('#cities').addEventListener('click', e => {
   goTo(phone.matches ? spots : s, () => {}); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
 });
 function drawDak() {
-  $('#dak').innerHTML = DAK.map(([k, n, h]) => `<figure>${pic(k, '(max-width:1000px) 50vw, 24vw')}<figcaption><b>${hi() ? h : n}</b><p class="cr">${credit(k)}</p></figcaption></figure>`).join('');
+  $('#dak').innerHTML = DAK.map(([k, n, h]) => `<figure><div class="kf">${pic(k, '(max-width:1000px) 50vw, 24vw')}</div><figcaption><b>${hi() ? h : n}</b><p class="cr">${credit(k)}</p></figcaption></figure>`).join('');
 }
 
 /* ------------------------------------------------------------ travel passes */
 const trailsEl = $('#trails'), mine = $('#mine'), kept = $('#kept');
 let pass = 0, saved = (store.get('trails') || '').split(',').filter(x => x !== '' && TRAILS[x]).map(Number);
+let picks = (store.get('places') || '').split(',').filter(id => PLACES.some(p => p.id === id));   // single places, added from their stories
+function pickPlace(id) { picks = picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]; store.set('places', picks.join(',')); showTrails(); if (!saved.length && !picks.length && kept.open) kept.close(); }
 const T = i => { const t = TRAILS[i], h = hi(); return { n: h ? t.hi : t.n, days: tx('days', '{n} days', { n: t.days }), s: t.s.map(s => ({ n: h ? s[5] : s[0], d: h ? s[6] : s[1], pic: s[2], say: h ? s[7] : s[3], motif: s[4] })) }; };
 const mapsLink = i => { const s = TRAILS[i].s.map(x => `${x[0]}, Jharkhand`); return 'https://www.google.com/maps/dir/?' + new URLSearchParams({ api: 1, origin: s[0], destination: s.at(-1), waypoints: s.slice(1, -1).join('|'), travelmode: 'driving' }); };
 const doing = i => `<p class="do"><a href="${mapsLink(i).replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a><button type="button" data-copy="${i}">${tx('copy', 'Copy this trail')}</button>`;
@@ -133,16 +159,19 @@ function showTrails() {
     const on = i === pass; li.classList.toggle('on', on); $('.fold', li).setAttribute('aria-expanded', on); $('.fold path', li).setAttribute('d', on ? OPEN : SHUT);
     const b = $('.save', li), is = saved.includes(i); b.setAttribute('aria-pressed', is); b.textContent = is ? tx('savedT', 'Saved') : tx('save', 'Save trail');
   });
-  mine.hidden = !saved.length; mine.innerHTML = `${tx('hKept', 'My Johar trail')} (${saved.length})`; mine.redraw?.();
-  $('#keptList').innerHTML = saved.map(i => { const t = T(i); return `<li><h3>${t.n}</h3><p>${t.s.map(s => s.n).join(', ')}. ${t.days}.</p>${doing(i)}<button type="button" data-save="${i}">${tx('drop', 'Remove')}</button></p></li>`; }).join('');
+  const all = saved.length + picks.length, stops = picks.map(id => PLACES.findIndex(p => p.id === id)), names = stops.map(i => `${PLACES[i].n}, Jharkhand`);
+  mine.hidden = !all; mine.innerHTML = `${tx('hKept', 'My Johar trail')} (${all})`; mine.redraw?.();
+  const route = 'https://www.google.com/maps/' + (names.length > 1 ? 'dir/?' + new URLSearchParams({ api: 1, origin: names[0], destination: names.at(-1), waypoints: names.slice(1, -1).join('|'), travelmode: 'driving' }) : 'search/?' + new URLSearchParams({ api: 1, query: names[0] || '' }));
+  $('#keptList').innerHTML = (stops.length ? `<li><h3>${tx('hPicks', 'Places I picked')}</h3><ul class="own">${stops.map(i => `<li>${P(i).n}<button type="button" data-unpick="${PLACES[i].id}" aria-label="${tx('dropA', 'Remove {n}', { n: P(i).n })}">${tx('drop', 'Remove')}</button></li>`).join('')}</ul><p class="do"><a href="${route.replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a></p></li>` : '') + saved.map(i => { const t = T(i); return `<li><h3>${t.n}</h3><p>${t.s.map(s => s.n).join(', ')}. ${t.days}.</p>${doing(i)}<button type="button" data-save="${i}">${tx('drop', 'Remove')}</button></p></li>`; }).join('');
 }
 function keep_(i) {
   saved = saved.includes(i) ? saved.filter(x => x !== i) : [...saved, i].sort(); store.set('trails', saved.join(',')); showTrails();
-  if (!saved.length && kept.open) kept.close();
+  if (!saved.length && !picks.length && kept.open) kept.close();
 }
 document.addEventListener('click', async e => {
-  const s = e.target.closest('[data-save]'), b = e.target.closest('[data-copy]');
+  const s = e.target.closest('[data-save]'), u = e.target.closest('[data-unpick]'), b = e.target.closest('[data-copy]');
   if (s) { const inside = kept.contains(s); $('#top').classList.remove('away'); keep_(+s.dataset.save); if (inside && kept.open) $('.btn', kept).focus(); }
+  if (u) { pickPlace(u.dataset.unpick); if (kept.open) $('.btn', kept).focus(); }
   if (!b) return;
   const i = +b.dataset.copy, t = T(i), text = `${t.n}, ${t.days}\n` + t.s.map((x, k) => `${k + 1}. ${x.n}: ${x.d}`).join('\n') + `\n${mapsLink(i)}`;
   let ok = true; try { await navigator.clipboard.writeText(text); } catch { ok = false; }
@@ -263,6 +292,14 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
 
   /* the postcards are dropped on the page, and the first pass falls open when you reach it */
   gsap.from('.dak figure', { y: -70, rotation: i => (i ? 16 : -14), autoAlpha: 0, duration: 0.8, stagger: 0.18, ease: 'back.out(1.3)', clearProps: 'all', scrollTrigger: { trigger: '.dak', start: 'top 80%', once: true } });
+  const dak = $$('.dak .kf'); dak.forEach(e => sew(e)(0)); undo.push(() => dak.forEach(e => sew(e)(1)));
+  ScrollTrigger.create({ trigger: '.dak', start: 'top 80%', once: true, onEnter: () => dak.forEach((e, i) => weaveFrame(e, 1.5, 0.45 + i * 0.25)) });
+
+  /* the frames round the single photographs follow your scrolling, as the shawl does */
+  $$('.kf[data-pic]').forEach(e => {
+    const set = sew(e), p = { v: 0 }; set(0); undo.push(() => set(1));
+    gsap.to(p, { v: 1, ease: 'none', onUpdate: () => set(p.v), scrollTrigger: { trigger: e, start: 'top 90%', end: 'top 38%', scrub: 0.5 } });
+  });
   trailsEl.classList.add('shut'); const fall = () => trailsEl.classList.remove('shut'); undo.push(fall);
   ScrollTrigger.create({ trigger: trailsEl, start: 'top 62%', once: true, onEnter: fall });
 
@@ -276,6 +313,8 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   }
 
   /* photographs drop like warp threads */
+  reached = false; worn = null; sew($('.shot.kf', spots))(0); const reach = () => { reached = true; dress($('.spot.on .shot', spots)); }; undo.push(reach);
+  ScrollTrigger.create({ trigger: spots, start: 'top 62%', once: true, onEnter: reach });
   gsap.from($$('.shot', spots), { clipPath: phone.matches ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)', duration: 1.1, stagger: 0.08, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: spots, start: 'top 82%', once: true } });
 
   if (tall) {
@@ -314,5 +353,5 @@ when2($('#walls'), async () => {
 });
 
 /* ------------------------------------------------------------ start */
-if (location.hash.length > 1 && location.hash !== '#main') { const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => goTo(t)); }
+if (location.hash.length > 1 && location.hash !== '#main') { const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => { goTo(t); if (t.matches('.spot')) setTimeout(() => tale.open($$('.spot', spots).indexOf(t), false), calm.matches ? 0 : 900); }); }
 document.fonts.ready.then(() => ScrollTrigger.refresh());

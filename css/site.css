@@ -60,7 +60,10 @@ p{text-wrap:pretty}
 .wrap.cr{max-width:calc(58ch + 2*var(--gut))}
 
 /* the woven frame: a Kukhna border turned round the four sides of a picture. --f is its width. */
-.kf{--f:clamp(16px,2.1vw,30px);border:var(--f) solid #0000;border-image:url(../img/frame.svg) 40/var(--f) round;background:var(--yarn)}
+.kf{--f:clamp(16px,2.1vw,30px);position:relative;border:var(--f) solid #0000;background:var(--yarn)}
+.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid #0000;border-image:url(../img/frame.svg) 40/var(--f) round;pointer-events:none}
+/* half made: --sa is how far the two long threads have run, --sb the two that follow them (js/sew.js) */
+.kf.sewing::after{--t:linear-gradient(#000 0 0);-webkit-mask:var(--t) 0 0/var(--sa) var(--f) no-repeat,var(--t) 100% 0/var(--f) var(--sb) no-repeat,var(--t) 100% 100%/var(--sa) var(--f) no-repeat,var(--t) 0 100%/var(--f) var(--sb) no-repeat;mask:var(--t) 0 0/var(--sa) var(--f) no-repeat,var(--t) 100% 0/var(--f) var(--sb) no-repeat,var(--t) 100% 100%/var(--sa) var(--f) no-repeat,var(--t) 0 100%/var(--f) var(--sb) no-repeat}
 .kf img{width:100%;height:100%;object-fit:cover}
 /* and the same border laid straight across the page, between the film and the first words */
 .selv{background:var(--yarn);padding-block:clamp(9px,1vw,14px);overflow:hidden}
@@ -160,7 +163,7 @@ html[lang=hi] :is(.yes,.scenes button){letter-spacing:.02em;font-size:14px}
 .dak figure{width:min(55%,410px);background:var(--yarn);padding:0 0 12px;box-shadow:0 1px 1px #143a1b26,0 14px 26px -10px #143a1b59;rotate:-3.5deg;transition:rotate .5s var(--out),translate .5s var(--out)}
 .dak figure+figure{rotate:4deg;margin:44px 0 -44px -5%}
 .dak figure:hover{rotate:0deg;translate:0 -6px;z-index:1}
-.dak img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:clamp(13px,1.35vw,20px) solid #0000;border-image:url(../img/frame.svg) 40/clamp(13px,1.35vw,20px) round}
+.dak .kf{--f:clamp(13px,1.35vw,20px);aspect-ratio:1/1}
 .dak figcaption{padding:0 clamp(12px,1.3vw,18px)}
 .dak figcaption b{display:block;font-family:var(--name);font-weight:600;font-size:clamp(16px,1.35vw,21px);line-height:1.2;margin-top:4px}
 .dak .cr{margin-top:5px;font-size:12px}
@@ -213,13 +216,15 @@ html[lang=hi] .city h3{line-height:1.3;letter-spacing:0}
 .spot[data-w="7"]{grid-column:span 7}.spot[data-w="5"]{grid-column:span 5}
 .spot[data-w="12"]{grid-column:span 9}.spot[data-w="12"] .shot{height:clamp(360px,46vw,740px)}
 .shot{height:clamp(260px,30vw,480px);overflow:hidden;background:var(--leaf)}
-.shot.kf{background:var(--yarn)}
+.shot.kf{background:var(--yarn);overflow:visible}
 .shot img{width:100%;height:100%;object-fit:cover}
 .spot h3{font-size:clamp(27px,2.5vw,42px);line-height:1.12;letter-spacing:-.012em;margin-top:12px}
 .spot h3:focus{outline:none}
 html[lang=hi] .spot h3{line-height:1.4;letter-spacing:0;font-size:clamp(25px,2.3vw,38px)}
 .spot .cr{margin-top:8px}
 .spot h3+p{margin-top:6px;max-width:36em}
+/* the photograph opens the place too, so it answers the pointer together with the link under it */
+.spot :is(.shot,h3){cursor:pointer}.spot:has(:is(.shot,h3):hover) .gm a{text-decoration-thickness:2.5px}
 .gm a{font-weight:700;color:var(--sal);display:inline-flex;align-items:center;min-height:44px}
 
 /* travel passes: three folded passes. The open one falls out into a strip of postcards, hinged at the edges.
@@ -282,6 +287,50 @@ html[lang=hi] .back p{font-size:calc(var(--w)*.062);line-height:1.5}
 .kept h2{font-size:clamp(30px,3vw,44px)}
 .kept li{padding:18px 0 8px;border-top:1px solid #143a1b2e}.kept ul{margin:18px 0 10px}
 .kept h3+p{margin-top:4px}.kept .do{justify-content:flex-start;padding:0;gap:0 22px}
+
+/* the places you picked one by one */
+.kept .own{margin:6px 0 0}.kept .own li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0;border:0}
+.kept .own button{min-height:44px;border:0;background:none;padding:0;color:var(--sal);font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+
+/* a place opened up: its photograph on the left, the page about it on the right, one woven frame round both (js/tale.js) */
+.tale{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;overflow:visible;color:var(--ink);--f:clamp(15px,1.9vw,28px)}
+.tale::backdrop{background:none}
+.tale .leaf{height:100%;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+.tale .view{display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative}
+.tale .lens{position:relative;overflow:hidden;background-size:cover}
+.tale .lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tale .cr{margin:0;padding:9px 16px 10px;max-width:none}
+.tale .more{position:absolute;left:18px;bottom:58px;display:flex;gap:10px}
+.more button{width:68px;height:68px;padding:3px;border:0;background:var(--yarn);transition:background-color .25s}
+.more button[aria-pressed=true]{background:var(--gold)}
+.more img{display:block;width:100%;height:100%;object-fit:cover}
+.tale .read{overflow:auto;overscroll-behavior:contain;background:var(--sky);display:flex;flex-direction:column;padding:clamp(66px,8vh,120px) clamp(24px,3.6vw,64px) 16px}
+.tale h2{font-size:clamp(42px,4.9vw,86px);line-height:1;letter-spacing:-.018em;outline:none}
+html[lang=hi] .tale h2{line-height:1.25;letter-spacing:0;font-size:clamp(38px,4.2vw,74px)}
+.tale .lede{margin-top:18px;max-width:32em}
+.tale section{margin-top:clamp(16px,2.2vh,34px)}
+.tale h3{font-size:clamp(20px,1.6vw,26px);line-height:1.25}
+.tale h3+p{margin-top:3px;max-width:34em}
+.moons{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:4px;margin-top:10px;max-width:520px;text-align:center;color:var(--soft)}
+.moons span{grid-row:1;font-size:15px}.moons .good{color:var(--ink);font-weight:700}
+.moons .bar{grid-row:2;height:26px;background:#2E8C74;-webkit-mask:url(../img/band-a.svg) 0 50%/auto 26px repeat-x;mask:url(../img/band-a.svg) 0 50%/auto 26px repeat-x}
+.roads{margin:6px 0 0;max-width:520px}
+.roads li{display:flex;gap:16px;align-items:center;padding-block:4px}.roads :is(span:first-child,b){flex:none}
+.roads .way{position:relative;flex:0 1 calc(var(--w)*.6);height:12px}
+.roads .way i{position:absolute;inset:5px 0 auto;height:2px;background:repeating-linear-gradient(90deg,var(--sal) 0 8px,#0000 8px 14px)}
+.roads .way::after{content:"";position:absolute;right:-6px;top:0;width:12px;height:12px;border-radius:50%;background:var(--sal)}
+.roads b{white-space:nowrap}
+.mates{display:flex;gap:16px;margin-top:8px!important}
+.mates button{border:0;background:none;padding:0;text-align:left;color:var(--sal);font-weight:700;width:min(46%,152px)}
+.mates img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.mates span{display:block;margin-top:6px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.mates button:hover span,.turn button:hover{text-decoration-thickness:2.5px}
+.tale .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:clamp(20px,2.7vh,38px)}
+.tale .acts a{font-weight:700;color:var(--sal);min-height:44px;display:inline-flex;align-items:center}
+.tale .btn[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.turn{margin-top:auto;padding-top:10px}
+.turn button{min-height:44px;border:0;background:none;padding:0;color:var(--sal);font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.tale form{position:absolute;right:16px;top:14px;z-index:2}
 
 /* painted walls */
 /* Saranda: the words stand between two layers of the same view (js/climb.js). Without motion it is one still picture. */
@@ -412,6 +461,12 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
   .scenes{order:2;flex-basis:100%;gap:0 clamp(12px,3vw,26px)}
   .foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .cols>:first-child{grid-column:1/-1}
 }
+/* an opened place on phones and upright tablets: the photograph above, the page under it */
+@media(max-width:1000px) and (max-aspect-ratio:11/10){
+  .tale .leaf{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}.tale .view{flex:none;height:min(58svh,92vw)}.tale .cr{background:var(--yarn)}.tale .more{left:14px}.more button{width:58px;height:58px}
+  .tale .read{flex:1 0 auto;overflow:visible;padding:24px clamp(18px,4.6vw,44px) 26px}.turn{margin-top:14px}
+}
+@media(max-width:1000px) and (min-aspect-ratio:11/10){.tale .read{padding-top:76px}.more button{width:52px;height:52px}}
 @media(max-width:1000px) and (max-height:780px){.walls.scrolly .steps{row-gap:12px}}
 @media(max-width:720px){
   /* phones: the title runs edge to edge, and only the scene now showing spells out its name */

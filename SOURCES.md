@@ -9,6 +9,15 @@ Every factual line on the page has a source here. Lines without a good source we
 | --- | --- | --- |
 | Dassam: Kanchi river, about 44 m | "plunges from a height of about 44 meters (144 feet)" | II `/ranchi/dassam-falls` |
 | Dassam and Jonha: about 40 km from Ranchi | "both roughly 40 kilometres away from Ranchi" | II |
+| Hundru: 45 km from Ranchi | "Hundru Falls is about 45 kms away from Ranchi town, located on the Ranchi Purulia Highway"; "Hundru fall is about 45 kms from Ranchi on Ranchi-Purulia Road" (search extracts) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/95), [Ranchi district](https://ranchi.nic.in/tourist-place/hundru-waterfall/) |
+| Jamshedpur area (Dalma, Ghatshila): best October to February | "the best time to visit Jamshedpur is during the winter months from October to February" (search extract). It is said of the city, and the page says "the Jamshedpur area" | II `/jamshedpur` |
+| Betla: best November to March | "The best time to visit Betla National Park is from November to March." | II `/ranchi/betla-national-park` |
+| Betla: 25 km from Daltonganj, 170 km from Ranchi | "From Daltonganj via Dubiakhanr (25 Km.)"; "From Ranchi via Latehar (170 Km.)" (search extracts). II says about 140 km from Ranchi; the page uses the forest department's figure | [Jharkhand forest department](https://forest.jharkhand.gov.in/wings_wildlife_protectedarea_betla.aspx) |
+| Parasnath: best October to March | "the time between October to March is best time to visit the city" (search extract, said of Giridih) | [Giridih district](https://giridih.nic.in/geography/) |
+| Parasnath: 35 km from Giridih | 35 km from Giridih town, as reported by a search of the page, not a checked quotation. Wikivoyage says about 40 km | [Office of the Chief Minister](https://cm.jharkhand.gov.in/parasnath) |
+| Maluti: 55 km from Dumka | "at a distance of 55 Km from Dumka district headquarter" (search extract) | [Dumka district](https://dumka.nic.in/tourist-place/malooti/) |
+| Maithon: best October to February | "The best time to visit Maithon Dam is during the winter months from October to February" (search extract, a travel company and not an official site) | [MakeMyTrip](https://www.makemytrip.com/tripideas/attractions/maithon-dam) |
+| Isko: 32 km from Hazaribagh | "at a distance of about 32 km west from the district town of Hazaribagh" (search extract). Other sites give 38 to 45 km | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
 | Dassam: fullest July to September | "The best time to visit Dassam Falls is during the monsoon season, from July to September" | II `/ranchi/dassam-falls` |
 | Hundru: Subarnarekha, 98 m, one of the tallest | "formed by the Subarnarekha River, plunging from a remarkable height of 98 metres and they stand as one of Jharkhand's tallest waterfalls" | II |
 | Netarhat: Queen of Chotanagpur, 3,500 ft, cool all year, 150 km from Ranchi | "on top of a plateau at a height of 3500 ft and is cold throughout the year"; "150 kms from Ranchi" | II |
@@ -52,7 +61,10 @@ Every factual line on the page has a source here. Lines without a good source we
 
 ## Left out because sources disagree or are missing
 
-- **Distance from Ranchi to Hundru Falls.** An II page gives 11 km. The mapped position of the falls does not fit that, so no distance is shown.
+- **An II page puts Hundru Falls 11 km from Ranchi.** The state tourism site and the Ranchi district site both say about 45 km, so the page uses 45.
+- **Best months for Maluti.** Only a travel blog gives any, so the page shows none.
+- **Distance to Patratu Lake.** The two official figures for Patratu disagree (see below), so the lake shows none.
+- **"Pair it with"** is a suggestion for a trip, not a claim about distance.
 - **Height of Lodh Falls.** II calls it the highest in the state at 143 ft, and also gives Hundru 98 m. Both cannot be right.
 - **Trail lengths in kilometres.** No source found. The day counts on the travel passes come from the first design of this site and are a plan, not a sourced fact.
 - **From the first design:** "0% tourist crowds", "30%+ forest cover" and "468 ft" for Lodh Falls. No source found, or sources disagree.
@@ -71,7 +83,12 @@ Every factual line on the page has a source here. Lines without a good source we
 
 ## Photos
 
-From Wikimedia Commons and Pexels. Some are cropped, and some are lightly brightened. Files ending in `-720` are smaller copies of the same photo.
+From Wikimedia Commons and Pexels. Files ending in `-720` are smaller copies of the same photo.
+
+**Changes made to them.** They are cropped, and their light and colour are matched to each other: exposure, contrast, white balance, the
+hue and strength of greens and blues, and a pale blue tint where a sky was bare white. Nothing was painted in or taken out, and no
+person was changed. The pictures of the Isko wall and of the painter at work are only cropped, so the pigments stay as photographed. The changed versions of the
+CC BY-SA photos are under the same licence as the originals.
 
 | File | Photo | Photographer | Licence |
 | --- | --- | --- | --- |
