@@ -5,9 +5,10 @@ Government of Jharkhand or JTDC.
 
 It opens with a short film of seven places: the Patratu road, the hills of Saranda, a river bend at Betla, Dimna lake,
 Parasnath, Hundru Falls and Dassam Falls. The name of the state sits across it in gold. Then scrolling lifts you over the
-first ridge of Saranda until hill after hill is in view. Further down there are two cities seen through doorways,
-a trip finder, three travel passes that unfold into strips of postcards, a Sohrai wall that is painted as you scroll,
-six crafts, a calendar and the distances from Ranchi. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
+first ridge of Saranda until hill after hill is in view. Below that every picture of a place is a real photograph:
+two cities, twelve places with a trip finder, and the boats on Maithon Lake. There are three travel passes that unfold into strips of postcards, a Sohrai wall that is painted as you scroll,
+six crafts, a calendar and the distances from Ranchi. Borders from the Kukhna shawl run through the page as picture frames
+and as bands between its parts. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
 
 ## Run it
 
@@ -31,7 +32,7 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | Path | What it holds |
 | --- | --- |
 | `index.html` | The page, with the English text |
-| `js/data.js` | Places, trails, festivals, distances and the order of the film, in both languages. **Edit content here.** |
+| `js/data.js` | Photos and their credits, places, trails, festivals, distances and the order of the film, in both languages. **Edit content here.** |
 | `js/hi.js` | Hindi for the buttons, headings and labels |
 | `js/film.js`, `film/` | The film player, its seven clips and their still pictures |
 | `js/main.js` | Language, trip finder, filters, travel passes, saved trails and scroll motion |
@@ -46,7 +47,8 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 
 ## The film
 
-The film is **rendered, not real footage**, and the page says so under it. It was made in Blender from open data:
+The film and the climb over Saranda are **made in Blender, not real footage**. The page does not print this, so keep it in mind
+when you describe them to other people, and do not call them photos or footage. They were made from open data:
 measured ground heights, the mapped Patratu road, rivers and lakes, and satellite images that show where forest stands.
 Each tree, the light and the mist are invented. The elevation data is too coarse for a cliff, so the rock and water of
 the two falls are modelled by hand. `SOURCES.md` lists the data and the satellite scenes.
@@ -62,29 +64,30 @@ No openly licensed footage of these places was found. **To put in real footage**
 The climb uses `film/climb/w00.webp` to `w40.webp` (wide) and `t00.webp` to `t40.webp` (upright). The files with an `m`
 (`wm00.webp`) are masks of the first ridge, so the heading can stand behind it.
 
-Then change the note under the film: `filmNote` in `index.html` and `js/hi.js`. The order, the names and the numbered
+The order, the names and the numbered
 labels are in `FILM` and `SCENES` at the top of `js/data.js`. Clips have no sound.
 
 ## Travel passes
 
 Each trail is a list of stops in `TRAILS` in `js/data.js`. A stop with a picture shows the picture side of its postcard.
-A stop without one (Ranchi, Jonha, Netarhat, Lodh, Jamshedpur, Ghatshila, Amadubi) shows the written side, because there is no
-photo for it yet. When you have one, add the place to `PLACES` and put its id in the stop. "Save trail" keeps the choice in
+A stop without one (Ranchi, Jonha, Lodh, Jamshedpur, Dimna Lake, Amadubi) shows the written side. When you have a photo,
+add it to `PHOTOS` and put its key in the stop. "Save trail" keeps the choice in
 the reader's own browser and nowhere else.
 
-## Swap the two drawings for photos
+## Photos and frames
 
-Two pictures in the craft section, the Seraikela mask and the Dokra pot, are rendered drawings of how each
-is made. The page says so under each one. `SOURCES.md` names two openly licensed photos that could replace them.
-Replace the `<img>`, its `alt` text and the credit line under it:
+Every place photo is one line in `PHOTOS` in `js/data.js`: its size, alt text, caption, photographer, licence and link.
+Save the picture in `img/` as `name.webp` with a 720 px wide copy called `name-720.webp`, add the line, then use its key in
+`PLACES`, `TRAILS`, `DAK`, or as `data-pic="name"` in `index.html`. The credit is printed under the picture by itself.
+
+The woven frame is `img/frame.svg`. Put the class `kf` on the box around a picture to give it one. `--f` sets its width.
+
+Two pictures in the craft section, the Seraikela mask and the Dokra pot, are made pictures of the steps, not photos.
+`SOURCES.md` names two openly licensed photos that could replace them. Replace the `<img>`, its `alt` text and the credit line under it:
 
 ```html
 <img src="img/seraikela-mask.webp" width="1200" height="1500" alt="Describe the mask" loading="lazy">
 ```
-
-To swap a place photo, save it in `img/` as `name.webp` with a 720 px wide copy called `name-720.webp`,
-then change `img`, `w`, `h`, `alt` and the credit for that place in `js/data.js`. Hundru Falls and Dimna Lake show
-rendered views for now. When you add a real photo there, remove `made: true` so the credit line appears.
 
 ## Check before a real launch
 
@@ -115,8 +118,9 @@ GSAP 3.15.1 with ScrollTrigger (GSAP standard licence, free to use) and Lenis 1.
 
 ## Licences and cultural rights
 
-The code is yours to do as you like with. The photos are not: each has its own Creative Commons licence and
-needs its credit, which is printed beside it on the page and listed in `SOURCES.md`.
+The code is yours to do as you like with. The photos are not. The ones from Wikimedia Commons have
+Creative Commons licences and need their credit. The ones from Pexels are free to use under the
+[Pexels licence](https://www.pexels.com/license/). Every credit is printed under its picture and listed in `SOURCES.md`.
 
 The traditions are not either. Sohrai-Khovar is GI-protected, registered to Sohrai Kala Mahila Vikas
 Sahyog Samiti Limited, Hazaribagh. Commercial use of those motifs goes through the rights holder.

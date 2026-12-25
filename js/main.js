@@ -1,4 +1,4 @@
-import { PLACES, WINDOWS, TRAILS, DAK, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
+import { PHOTOS, PLACES, WINDOWS, TRAILS, DAK, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
 import { stamp, postmark } from './post.js';
 import { createFilm } from './film.js';
 import { thread } from './beads.js';
@@ -27,7 +27,7 @@ async function setLang(next, save) {
   $$('[data-talt]').forEach(e => { e.alt = keep(e, 'talt', e.alt); });
   $$('.bead').forEach(b => b.redraw?.());
   $$('[data-lang]').forEach(b => { b.innerHTML = hi() ? '<span lang="en">English</span>' : '<span lang="hi" class="ds">हिन्दी</span>'; });
-  drawPlaces(); drawDak(); drawTrails(); drawYear(); drawFar(); drawFinder(); film?.draw();
+  drawShots(); drawPlaces(); drawDak(); drawTrails(); drawYear(); drawFar(); drawFinder(); film?.draw();
   if (save) { store.set('lang', next); const u = new URL(location); next === 'hi' ? u.searchParams.set('lang', 'hi') : u.searchParams.delete('lang'); address('replaceState', u); }
   ScrollTrigger.refresh();
 }
@@ -41,43 +41,42 @@ film = createFilm({
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sheet.open && sheet.close(); setLang(hi() ? 'en' : 'hi', true); }));
 
 /* ------------------------------------------------------------ places */
-const credit = c => {
-  if (!c) return tx('crHere', 'Photo credit goes here');
-  const [what, who, lic, file] = c;
-  return `${what}${hi() ? '।' : '.'} ${tx('photo', 'Photo')}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}">${who}</a>, <a href="${LICENCES[lic][1]}">${LICENCES[lic][0]}</a>`;
-};
-const strips = $('#strips'), kinds = $('#kinds'), found = $('#found');
+const by = (who, lic, src) => `<a href="${/^https?:/.test(src) ? src : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(src.replace(/ /g, '_'))}">${who}</a>, <a href="${LICENCES[lic][1]}">${LICENCES[lic][0]}</a>`;
+/* one picture and its credit, from PHOTOS. sizes tells the browser how wide it will be shown. */
+const pic = (k, sizes = '(max-width:720px) 80vw, 33vw') => { const p = PHOTOS[k], f = `img/${p.file || k}`; return `<img src="${f}.webp"${p.w > 900 ? ` srcset="${f}-720.webp ${k === 'boats' ? 900 : 720}w, ${f}.webp ${p.w}w" sizes="${sizes}"` : ''} width="${p.w}" height="${p.h}" alt="${hi() ? p.altHi : p.alt}" loading="lazy" style="object-position:${p.pos || '50% 50%'}">`; };
+const credit = (k, short) => { const p = PHOTOS[k]; return `${short ? '' : `${hi() ? p.capHi + '।' : p.cap + '.'} `}${tx('photo', 'Photo')}: ${by(p.by, p.lic, p.src)}`; };
+/* the single pictures in index.html: <div data-pic="key"> with a <p class="cr"> somewhere after it */
+function drawShots() { $$('[data-pic]').forEach(e => { e.innerHTML = pic(e.dataset.pic, e.dataset.pic === 'boats' ? '100vw' : '(max-width:1000px) 92vw, 50vw'); let c = e; while (!c.nextElementSibling?.matches('.cr')) c = c.nextElementSibling || c.parentNode; c.nextElementSibling.innerHTML = credit(e.dataset.pic); }); }
+
+const spots = $('#spots'), kinds = $('#kinds'), found = $('#found');
 let open = 0, kind = '';
 const P = i => (hi() ? { ...PLACES[i], ...PLACES[i].hi } : PLACES[i]);
-const placeCredit = i => PLACES[i].made ? tx('made', '{n}. A rendered view, not a photo', { n: P(i).n }) : credit(PLACES[i].cr && [hi() ? PLACES[i].hi.cap : PLACES[i].cr[0], ...PLACES[i].cr.slice(1)]);
 
 function drawPlaces() {
   kinds.innerHTML = [['', 'All places', HI?.all], ...KINDS].map(([k, en, h]) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${hi() ? h : en}</button>`).join('');
-  strips.innerHTML = PLACES.map((raw, i) => {
-    const p = P(i), set = raw.w > 900 ? ` srcset="img/${raw.img}-720.webp 720w, img/${raw.img}.webp ${raw.w}w" sizes="(max-width:720px) 240px, 60vw"` : '';
-    return `<article class="strip">
-${raw.img ? `<img src="img/${raw.img}.webp"${set} width="${raw.w}" height="${raw.h}" alt="${p.alt}" loading="lazy" style="object-position:${raw.pos || '50% 50%'}">` : `<div class="ph" data-image-slot="${raw.id}"><b>${tx('need', 'Photo needed')}</b>${p.alt}</div>`}
-<button type="button" aria-expanded="false" aria-label="${tx('show', 'Show {n}', { n: p.n })}"><span>${p.n}</span></button>
-<div class="info"><h3>${p.n}</h3><div><p>${p.d}</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(raw.n + ', Jharkhand')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a></p><p class="cr">${placeCredit(i)}</p></div></div></article>`;
+  spots.innerHTML = PLACES.map((raw, i) => {
+    const p = P(i);
+    return `<article class="spot"><div class="shot">${pic(raw.img, '(max-width:720px) 82vw, (max-width:1000px) 60vw, 56vw')}</div><p class="cr">${credit(raw.img)}</p>
+<h3>${p.n}</h3><p>${p.d}</p><p class="gm"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(raw.n + ', Jharkhand')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a></p></article>`;
   }).join('');
-  $('#crw').innerHTML = `${tx('photos', 'Photos')}: ` + WINDOWS.map(([n, who, lic, file, h]) => credit([hi() ? h : n, who, lic, file]).replace(/[.।] [^:]+:/, ',')).join('; ');
+  $('#crw').innerHTML = `${tx('photos', 'Photos')}: ` + WINDOWS.map(([n, who, lic, file, h]) => `${hi() ? h : n}, ${by(who, lic, file)}`).join('; ');
   showPlaces();
 }
+/* rows of two and three in turn, each row one height. In a pair the taller photograph takes the narrow side.
+   The chosen place wears the woven frame. */
 function showPlaces() {
-  $$('.strip', strips).forEach((s, i) => {
-    const on = i === open; s.hidden = !!kind && !PLACES[i].k.includes(kind);
-    s.classList.toggle('on', on); $('button', s).setAttribute('aria-expanded', on);
-    if (on) $('img', s)?.setAttribute('sizes', '(max-width:720px) 780px, 60vw');
-  });
+  const all = $$('.spot', spots), on = [];
+  all.forEach((s, i) => { s.hidden = !!kind && !PLACES[i].k.includes(kind); s.classList.toggle('on', i === open); $('.shot', s).classList.toggle('kf', i === open); if (!s.hidden) on.push(i); });
+  let left = on.slice(), two = on.length !== 3, wide = true;
+  while (left.length) {
+    const n = left.length === 1 || left.length === 2 || left.length === 4 ? Math.min(2, left.length) : left.length === 3 ? 3 : two ? 2 : 3, row = left.splice(0, n); two = n === 3;
+    const tall = row.map(i => PHOTOS[PLACES[i].img]).map(p => p.h > p.w), first = tall[0] !== tall[1] ? !tall[0] : wide;
+    row.forEach((i, k) => { all[i].dataset.w = n === 3 ? 4 : n === 1 ? 12 : (k === 0) === first ? 7 : 5; }); if (n === 2) wide = !first;
+  }
   $$('button', kinds).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
-  $('#crs').innerHTML = placeCredit(open);
 }
-function setKind(k) { kind = k; if (k && !PLACES[open].k.includes(k)) open = PLACES.findIndex(p => p.k.includes(k)); showPlaces(); }
+function setKind(k) { kind = k; if (k && !PLACES[open].k.includes(k)) open = PLACES.findIndex(p => p.k.includes(k)); showPlaces(); spots.scrollLeft = 0; }
 kinds.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setKind(b.dataset.k); found.textContent = ''; pickMonth(0); ScrollTrigger.refresh(); } });
-strips.addEventListener('click', e => {
-  const b = e.target.closest('.strip>button');
-  if (b) { open = $$('.strip', strips).indexOf(b.parentNode); showPlaces(); $('.info a', b.parentNode).focus({ preventScroll: true }); setTimeout(() => ScrollTrigger.refresh(), 750); }
-});
 
 /* ------------------------------------------------------------ trip finder */
 const see = $('#f1'), when = $('#f2');
@@ -102,12 +101,16 @@ function pickMonth(m) { $$('#cal .m').forEach((e, i) => e.classList.toggle('pick
 when.addEventListener('change', () => { month = +when.value; });
 $('#find').addEventListener('submit', e => { e.preventDefault(); month = +when.value; setKind(see.value); answer(); pickMonth(month); ScrollTrigger.refresh(); goTo($('#places')); });
 
-/* the city links open the right photograph before the page moves to it */
-$('#cities').addEventListener('click', e => { const a = e.target.closest('[data-place]'); if (a) { open = PLACES.findIndex(p => p.id === a.dataset.place); setKind(''); } });
-const photo = id => PLACES.find(p => p.id === id), photoAt = id => PLACES.indexOf(photo(id));
-const pic = (id, sizes) => { const p = photo(id), q = P(photoAt(id)); return `<img src="img/${p.img}-720.webp" width="720" height="${Math.round(720 * p.h / p.w)}" alt="${q.alt}" loading="lazy" style="object-position:${p.pos || '50% 50%'}">`.replace(p.w > 900 ? '' : '-720', ''); };
+/* the city links go straight to the right photograph and give it the frame */
+$('#cities').addEventListener('click', e => {
+  const a = e.target.closest('[data-place]'); if (!a) return;
+  e.preventDefault(); e.stopPropagation(); open = PLACES.findIndex(p => p.id === a.dataset.place); setKind(''); found.textContent = ''; pickMonth(0); ScrollTrigger.refresh();
+  const s = $$('.spot', spots)[open], h = $('h3', s); address('pushState', '#places');
+  if (phone.matches) spots.scrollLeft = s.offsetLeft - spots.offsetLeft - parseFloat(getComputedStyle(spots).paddingLeft);
+  goTo(phone.matches ? spots : s, () => {}); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+});
 function drawDak() {
-  $('#dak').innerHTML = DAK.map(([id, n, h]) => `<figure>${pic(id)}<figcaption><b>${hi() ? h : n}</b><p class="cr">${placeCredit(photoAt(id))}</p></figcaption></figure>`).join('');
+  $('#dak').innerHTML = DAK.map(([k, n, h]) => `<figure>${pic(k, '(max-width:1000px) 50vw, 24vw')}<figcaption><b>${hi() ? h : n}</b><p class="cr">${credit(k)}</p></figcaption></figure>`).join('');
 }
 
 /* ------------------------------------------------------------ travel passes */
@@ -120,10 +123,8 @@ function drawTrails() {
   trailsEl.innerHTML = TRAILS.map((_, i) => {
     const t = T(i);
     return `<li class="trail" data-i="${i}"><div class="pass"><button class="fold" type="button" aria-controls="out${i}"><svg viewBox="0 0 26 26" aria-hidden="true"><path/></svg><b>${t.n}</b><span class="via">${t.s.map(s => s.n).join(', ')}</span><span class="days">${t.days}</span></button><button class="save" type="button" data-save="${i}"></button></div>
-<div class="out" id="out${i}"><div><ol class="cards" style="--n:${t.s.length}">${t.s.map((s, k) => `<li><article class="card"><div class="face${s.pic ? '' : ' back'}">${s.pic ? pic(s.pic) : `<p>${s.say}</p>${stamp(s.motif)}${postmark(s.n, `${i}${k}`)}`}</div><div class="say"><h3>${s.n}</h3><p>${s.d}</p></div></article></li>`).join('')}</ol>${doing(i)}</p></div></div></li>`;
+<div class="out" id="out${i}"><div><ol class="cards" style="--n:${t.s.length}">${t.s.map((s, k) => `<li><article class="card"><div class="face${s.pic ? '' : ' back'}">${s.pic ? pic(s.pic, '372px') : `<p>${s.say}</p>${stamp(s.motif)}${postmark(s.n, `${i}${k}`)}`}</div><div class="say"><h3>${s.n}</h3><p>${s.d}</p>${s.pic ? `<p class="cr">${credit(s.pic, true)}</p>` : ''}</div></article></li>`).join('')}</ol>${doing(i)}</p></div></div></li>`;
   }).join('');
-  const used = [...new Set(TRAILS.flatMap(t => t.s.map(s => s[2])).filter(Boolean))];
-  $('#crp').innerHTML = `${tx('photos', 'Photos')}: ` + used.filter(id => !photo(id).made).map(id => placeCredit(photoAt(id)).replace(/[.।] [^:]+:/, ',')).join('; ') + '. ' + tx('madeTwo', '{a} and {b} are rendered views.', { a: P(photoAt('hundru')).n, b: P(photoAt('dimna')).n });
   showTrails();
 }
 const SHUT = 'M5 5h16v16H5zM5 5h16v16H5z', OPEN = 'M3 7l10-3v16L3 23zM13 4l10 3v16l-10-3z';
@@ -184,7 +185,7 @@ sheet.addEventListener('close', wakeScroll);
 let lenis = null;
 function wakeScroll() { if (lenis?.isStopped) lenis.start(); }   // only if stopped, because starting again would cancel a scroll in progress
 function goTo(to, done) {
-  const y = typeof to === 'number' ? to : to.getBoundingClientRect().top + scrollY - (to.id === 'places' || to.id === 'year' || to.id === 'far' ? 40 : 0);
+  const y = typeof to === 'number' ? to : to.getBoundingClientRect().top + scrollY - (to.id === 'places' || to.id === 'far' ? 40 : to === spots || to.matches('.spot') ? 84 : 0);
   if (!lenis) { scrollTo({ top: y, behavior: 'auto' }); done?.(); return; }
   // a long way off: hop close first, so the page does not race past in a blur
   const far = y - scrollY; if (Math.abs(far) > innerHeight * 5) lenis.scrollTo(y - Math.sign(far) * innerHeight * 1.6, { immediate: true, force: true });
@@ -244,14 +245,16 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
     .to('.film', { y: () => $('#hero').offsetHeight * 0.22, ease: 'none' }, 0).to('.title', { yPercent: -16, ease: 'none' }, 0);
 
   /* the ground changes colour through the page, as the light does through the day */
-  const G = $$('[data-g]').map(e => ({ e, c: gsap.utils.splitColor(e.dataset.g) })); let tops = []; const foot = $('#saranda .haze');   // the mist under the climb is made of the same colour
+  const G = $$('[data-g]').map(e => ({ e, c: gsap.utils.splitColor(e.dataset.g) })); let tops = []; const mists = $$('.haze');   // the banks of mist are made of the same colour as the ground
   const paint = () => {
-    const low = scrollY + innerHeight, band = innerHeight * 0.7; let i = 0; while (i < G.length - 1 && low > tops[i + 1] - band) i++;
+    const low = scrollY + innerHeight, band = innerHeight * 0.45; let i = 0; while (i < G.length - 1 && low > tops[i + 1] - band) i++;
     const t = i ? clamp((low - tops[i] + band) / band) : 1, a = G[Math.max(0, i - 1)].c, b = G[i].c;
-    const now = `rgb(${b.map((v, k) => Math.round(a[k] + (v - a[k]) * t))})`; document.body.style.backgroundColor = now; foot.style.setProperty('--g', now);
+    const lift = a.join() === b.join() ? 0 : 40 * t * (1 - t);   // brighter half way, so two pale colours never meet in grey
+    const now = `rgb(${b.map((v, k) => Math.min(255, Math.round(a[k] + (v - a[k]) * t + lift)))})`;
+    document.body.style.backgroundColor = now; mists.forEach(m => m.style.setProperty('--g', now));
   };
   const measure = () => { tops = G.map(g => g.e.getBoundingClientRect().top + scrollY); paint(); };
-  const st0 = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: paint, onRefresh: measure }); undo.push(() => { st0.kill(); document.body.style.backgroundColor = ''; foot.style.removeProperty('--g'); });
+  const st0 = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: paint, onRefresh: measure }); undo.push(() => { st0.kill(); document.body.style.backgroundColor = ''; mists.forEach(m => m.style.removeProperty('--g')); });
 
   $$('[data-weave]').forEach(e => undo.push(weave(e)));
 
@@ -273,7 +276,7 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   }
 
   /* photographs drop like warp threads */
-  gsap.from($$('.strip', strips), { clipPath: phone.matches ? 'inset(0% 100% 0% 0% round 10px)' : 'inset(0% 0% 100% 0% round 10px)', duration: 1.1, stagger: 0.06, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: strips, start: 'top 82%', once: true } });
+  gsap.from($$('.shot', spots), { clipPath: phone.matches ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)', duration: 1.1, stagger: 0.08, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: spots, start: 'top 82%', once: true } });
 
   if (tall) {
     const W = $('#walls'), steps = $$('#steps li');

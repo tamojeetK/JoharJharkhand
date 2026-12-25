@@ -18,6 +18,8 @@ Every factual line on the page has a source here. Lines without a good source we
 | Dalma: since 1975, elephants, 100 km from Ranchi, 30 km from Jamshedpur | "30 kilometres from the city of Jamshedpur" | II `/jamshedpur/dalma-hills` |
 | Dimna lake: man-made, 13 km from Jamshedpur, fog November to February | "Just 13 km away from this city, is Dimna Lake, a man-made oasis covering an area of about two square miles" | II `/jamshedpur/dimna-lake` |
 | Dimna lake: at the foot of the Dalma hills | "nestled at the foothills of the Dalma range" | II |
+| Maithon: reservoir behind the dam, boating, 45 km from Dhanbad | "offers breathtaking views of the expansive reservoir"; "attract visitors for boating, picnicking, and relaxation"; "approximately 45 km from Dhanbad City" | [Dhanbad district](https://dhanbad.nic.in/?p=28409) |
+| Ghatshila: on the Subarnarekha, 45 km from Jamshedpur, waterfalls nearby | "nearly 45 Kms from Jamshedpur"; "located on the banks of river Subarnarekha"; "A waterfall, which is 20 feet high, is located at Dharagiri" | [Maps of India](https://www.mapsofindia.com/jamshedpur/weekend-tours/ghatshila.html) |
 | Parasnath: top at about 1,375 m | highest value in the elevation data for the hill: 1,376 m | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), measured for this page |
 | 32 tribal cultures | 32 Scheduled Tribes in the state (search extracts) | [Tribal Research Institute, Jharkhand](https://www.trijharkhand.in/en/tribes-of-jharkhand), [Wikipedia](https://en.wikipedia.org/wiki/Tribes_of_Jharkhand) |
 | Stamp: "Est. 2000", "Land of forests" | statehood on 15 November 2000; meaning of the name | [jharkhand.gov.in](https://jharkhand.gov.in/home/AboutState), [Wikipedia](https://en.wikipedia.org/wiki/Jharkhand) |
@@ -60,7 +62,7 @@ Every factual line on the page has a source here. Lines without a good source we
 
 - The spelling ᱡᱚᱦᱟᱨ, by a Santali reader.
 - The Hindi wording in `js/hi.js` and `js/data.js`, by a Hindi editor.
-- The two rendered drawings of the mask and Dokra steps, by a Seraikela mask maker and a Malhar metalworker. They show the order of work, not a real mask or a real piece.
+- The two made pictures of the mask and Dokra steps, by a Seraikela mask maker and a Malhar metalworker. They show the order of work, not a real mask or a real piece.
 - Two openly licensed photos could stand in for them. Wikimedia refused this project's automated downloads, so a person has to save them: [Radha Krishna in Seraikella Chhau](https://commons.wikimedia.org/wiki/File:Radha_Khrisna_in_Seraikella_Chhau_Dance.jpg) (Ramesh Lalwani, CC BY 2.0) and [Making of Dokra metal craft](https://commons.wikimedia.org/wiki/File:Making_of_Dokra_Metal_Craft.jpg) (Contact Base, CC BY-SA 4.0; the page does not say where it was taken).
 - The wall-painting steps. They come from the mood board, not from a published source or a Sohrai painter.
 - The meaning of the name Saranda. Jharkhand Tourism's own pages differ: one says "the land of seven hundred hills", another says the name comes from elephants. The page uses the first and names its source. A Ho speaker should confirm it.
@@ -69,7 +71,7 @@ Every factual line on the page has a source here. Lines without a good source we
 
 ## Photos
 
-All from Wikimedia Commons. Some are cropped. Files ending in `-720` are smaller copies of the same photo.
+From Wikimedia Commons and Pexels. Some are cropped, and some are lightly brightened. Files ending in `-720` are smaller copies of the same photo.
 
 | File | Photo | Photographer | Licence |
 | --- | --- | --- | --- |
@@ -83,6 +85,21 @@ All from Wikimedia Commons. Some are cropped. Files ending in `-720` are smaller
 | `w-wall.webp` | [Sohrai wall painting](https://commons.wikimedia.org/wiki/File:Sohrai_wall_painting_jharkhand_India.jpg) | Shreyashprashu | CC BY-SA 4.0 |
 | `dalma.webp` | [Time For Lunch](https://commons.wikimedia.org/wiki/File:Time_For_Lunch.jpg) (Indian giant squirrel, Dalma) | Joydeep 87 | CC BY-SA 4.0 |
 | `netarhat.webp` | [Netarhat sunset](https://commons.wikimedia.org/wiki/File:Sunsetttt.jpg) | Noukayami | CC BY-SA 4.0 |
+| `hundru.webp` | [Scenic waterfall with bamboo raft](https://www.pexels.com/photo/scenic-waterfall-with-bamboo-raft-in-india-41010613/). The page says Jharkhand. The falls match the next photo, which is named. | Ravi Kant | Pexels |
+| `hundru-gorge.webp` | [Picturesque Hundru Falls](https://www.pexels.com/photo/picturesque-hundru-falls-in-jharkhand-india-41010573/) | Ravi Kant | Pexels |
+| `netarhat-pines.webp` | [Pine forest at sunrise in Netarhat](https://www.pexels.com/photo/serene-pine-forest-landscape-at-sunrise-in-netarhat-36068091/) | Ethan Sarkar | Pexels |
+| `netarhat-road.webp` | [Tree-lined road in Netarhat](https://www.pexels.com/photo/scenic-tree-lined-road-in-netarhat-india-36061368/) | Ethan Sarkar | Pexels |
+| `maithon.webp` | [Colorful boats, Maithon](https://www.pexels.com/photo/colorful-boats-on-tranquil-lake-in-maithon-india-35308761/) | Dibakar Roy | Pexels |
+| `maithon-boat.webp` | [Boat ride on Maithon Lake](https://www.pexels.com/photo/scenic-boat-ride-on-maithon-lake-jharkhand-35308778/) | Dibakar Roy | Pexels |
+| `patratu-lake.webp` | [Patratu Lake with colorful boats](https://www.pexels.com/photo/serene-view-of-patratu-lake-with-colorful-boats-41496877/) | Shantum Singh | Pexels |
+| `dalma-road.webp` | [Dalma Wildlife Sanctuary](https://www.pexels.com/photo/dalma-wildlife-sanctuary-jharkhand-india-12601505/) | Suman Boipai | Pexels |
+| `ghatshila.webp` | [Waterfall in dense forest, Ghatshila](https://www.pexels.com/photo/serene-waterfall-in-dense-forest-ghatshila-36606817/) | Swagoto Mondal | Pexels |
+| `ranchi-road.webp` | [Curvy road on the mountain](https://www.pexels.com/photo/a-curvy-road-on-the-mountain-10387035/). The page says Ranchi. The exact spot is not given. | Ayan Roy | Pexels |
+| `harvest.webp` | [Golden rice fields](https://www.pexels.com/photo/golden-rice-fields-in-jh-india-at-sunrise-40965724/). The page says Jharkhand, no village. | Krishna Kumar | Pexels |
+
+Pexels asks for no credit, but the page gives one. Its [licence](https://www.pexels.com/license/) does not allow showing recognisable people in a bad light.
+
+No usable real photo was found for Dimna Lake, Jamshedpur city, Jonha, Lodh or Amadubi. A person can save [Dimna Lake](https://commons.wikimedia.org/wiki/Category:Dimna_Lake) by hand from Wikimedia Commons.
 
 Rejected: "Sunset in netarhatt, jharkhand.jpg". It shows cedar-like trees and what look like patches of snow, which does not fit Netarhat.
 
@@ -93,7 +110,8 @@ Rejected: "Sunset in netarhatt, jharkhand.jpg". It shows cedar-like trees and wh
 
 ## The film
 
-Rendered in Blender 5.3 for this page. It is not footage, and the page says so.
+Rendered in Blender 5.3 for this page, together with the climb over Saranda. They are not footage and not photographs. The page itself no
+longer prints this, at the project owner's request, so this file is the record. The data credits stay in the footer because the licences ask for them.
 
 | What | Where it comes from |
 | --- | --- |
@@ -109,12 +127,12 @@ Sentinel-2 scenes: `S2A_45QUG_20231014_0_L2A` (Patratu), `S2B_45QVG_20251107_0_L
 Saranda is shown twice, in the film and in the climb below it. Both cameras look north from the hills near Kiriburu. The satellite
 picture also shows open mining pits around Kiriburu. Both cameras look away from them.
 
-`img/hundru*.webp` and `img/dimna*.webp` are frames from the same renders.
+Below the climb no picture of a place comes from the film. `img/mask-steps.webp` and `img/dokra-steps.webp` are rendered too.
 
 ## Drawn for this page
 
 - Combed mud behind the footer: a texture computed for this page and coloured in the gold of the title. It is not a photo of a wall.
-- Woven bands and tassels: redrawn as vectors from the Kukhna photos in the mood board. The thread is printed in a softer red than the real cloth, and the page says so.
+- Woven bands, the picture frame `img/frame.svg` and the tassels: redrawn as vectors from the Kukhna photos in the mood board. The thread is printed in a softer red than the real cloth, and the page says so.
 - `img/stamp.svg`: from the project owner's own Figma design "4Redone". Its five smallest lines were set again in Plus Jakarta Sans.
 - Khovar, Paitkar and Jadopatia signs, and the small stamps on the postcards: drawn for this page. They stand for each craft and are not copies of real works.
 - The menu: wavy gold labels on one line, after a picture the project owner found on Pinterest. Nothing was copied from it.

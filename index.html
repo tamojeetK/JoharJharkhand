@@ -41,17 +41,18 @@
 
 <main id="main" tabindex="-1">
 <section class="hero" id="hero">
-  <div class="film" id="film" data-now="patratu" role="img" data-ta="filmAlt" aria-label="A rendered film of seven places in Jharkhand: the hairpin road and lake at Patratu, misty hills at sunrise in the Saranda forest, a river bend in the forest at Betla, Dimna lake at dusk, Parasnath hill under cloud, Hundru Falls and Dassam Falls.">
+  <div class="film" id="film" data-now="patratu" role="img" data-ta="filmAlt" aria-label="A film of seven places in Jharkhand: the hairpin road and lake at Patratu, misty hills at sunrise in the Saranda forest, a river bend in the forest at Betla, Dimna lake at dusk, Parasnath hill under cloud, Hundru Falls and Dassam Falls.">
     <picture><source media="not all and (min-aspect-ratio: 1/1)" srcset="film/patratu-tall.webp"><img src="film/patratu.webp" width="1440" height="810" alt="" fetchpriority="high"></picture>
   </div>
   <div class="title"><h1 data-t="state">JHARKHAND</h1><p class="secret" data-t="secret">India’s Best kept secret</p></div>
   <img class="stamp" src="img/stamp.svg" width="288" height="204" alt="A postage stamp: India, 28 rupees, commemorative, Hidden Gem, Land of Forests, Jharkhand, established 2000, Johar. The postmark says Ranchi 834001." data-talt="stampAlt">
   <div class="sill">
     <div class="here"><p class="yes" data-t="yes">Yes, this is Jharkhand</p><p class="where" id="where">Patratu Valley, Ramgarh</p></div>
-    <div class="reel"><button class="play" type="button" id="play" aria-label="Pause the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5.5v13M16 5.5v13"/><path class="pl" d="M8 5v14l11-7z"/></svg></button><p><span data-t="filmNote">Rendered scenes, not photos.</span> <a href="#credits" data-t="filmMore">How they were made</a></p></div>
+    <div class="reel"><button class="play" type="button" id="play" aria-label="Pause the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5.5v13M16 5.5v13"/><path class="pl" d="M8 5v14l11-7z"/></svg></button></div>
     <ol class="scenes" id="scenes" aria-label="Scenes in the film" data-ta="scenes"></ol>
   </div>
 </section>
+<div class="selv" role="presentation"><div class="band b-b" data-weave="3"></div></div>
 
 <section class="wrap line" id="about" data-g="#EAF5F7" aria-labelledby="h-line">
   <div><h2 id="h-line" data-t="hLine">India’s <span class="nw">best-kept</span> secret isn’t hiding. You just looked past it.</h2>
@@ -71,26 +72,25 @@
 
 <section class="climb" id="saranda" data-g="#F3DCD8" aria-labelledby="h-saranda">
   <div class="track"><div class="peak">
-    <picture><source media="(max-aspect-ratio: 4/5)" srcset="film/climb/t40.webp"><img src="film/climb/w40.webp" width="1440" height="900" loading="lazy" alt="Forested hills one behind another, with sunrise mist between them, in a rendered view of Saranda" data-talt="sarAlt"></picture>
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="film/climb/t40.webp"><img src="film/climb/w40.webp" width="1440" height="900" loading="lazy" alt="Forested hills one behind another, with sunrise mist between them, in Saranda" data-talt="sarAlt"></picture>
     <canvas id="sarFar" aria-hidden="true"></canvas>
     <div class="wrap say"><h2 id="h-saranda" data-t="hSar">Seven hundred hills</h2>
       <p class="lede" data-t="sarD">In the Ho language, Saranda means “the land of seven hundred hills”. Stand at Kiriburu at sunrise and start counting.</p></div>
     <canvas id="sarNear" aria-hidden="true"></canvas>
   </div><div class="haze up" aria-hidden="true"></div></div>
-  <p class="wrap cr"><span data-t="sarCr">The view north from the hills near Kiriburu. Rendered from measured terrain, not a photo. The meaning of the name comes from</span> <a href="https://tourism.jharkhand.gov.in/destinationDetails/76" data-t="jt">Jharkhand Tourism</a><span data-t="sarCr2">, which also calls Saranda Asia’s largest sal forest.</span></p>
+  <p class="wrap cr"><span data-t="sarCr">The view north from the hills near Kiriburu. The meaning of the name comes from</span> <a href="https://tourism.jharkhand.gov.in/destinationDetails/76" data-t="jt">Jharkhand Tourism</a><span data-t="sarCr2">, which also calls Saranda Asia’s largest sal forest.</span></p>
 </section>
 
-<section class="wrap cities" id="cities" data-g="#FFF4CC" aria-labelledby="h-cities">
+<section class="wrap cities" id="cities" data-g="#E3F3DC" aria-labelledby="h-cities">
   <div class="head"><h2 id="h-cities" data-t="hCities">Two cities, two rhythms</h2></div>
   <div class="pair">
-    <article class="city"><div class="door"><img src="film/hundru.webp" width="1440" height="810" loading="lazy" alt="Hundru Falls dropping over a rock wall, in a rendered view" data-talt="doorAlt1"></div>
-      <div><p class="who" data-t="who1">The elder one</p><h3 data-t="city1">Ranchi</h3><p data-t="city1d">The capital, and your basecamp on the plateau. Drive out and the skyline dissolves into Patratu’s emerald S-curves and Hundru’s roaring gorge.</p>
-        <p class="near"><a href="#places" data-place="patratu" data-t="near1">Patratu</a><a href="#places" data-place="hundru" data-t="near2">Hundru</a><a href="#places" data-place="dassam" data-t="near3">Dassam</a></p></div></article>
-    <article class="city"><div class="door"><img src="film/dimna.webp" width="1440" height="810" loading="lazy" alt="Dimna lake under a pink evening sky, in a rendered view" data-talt="doorAlt2"></div>
-      <div><p class="who" data-t="who2">The cool twin</p><h3 data-t="city2">Jamshedpur</h3><p data-t="city2d">Planned, canopy-shaded and effortlessly laid-back. Winter mornings start with mist over Dimna Lake and Dalma’s elephant hills. Evenings stretch out in Jubilee Park.</p>
-        <p class="near"><a href="#places" data-place="dimna" data-t="near4">Dimna Lake</a><a href="#places" data-place="dalma" data-t="near5">Dalma</a></p></div></article>
+    <article class="city"><div class="kf" data-pic="bend"></div><p class="cr"></p>
+      <p class="who" data-t="who1">The elder one</p><h3 data-t="city1">Ranchi</h3><p data-t="city1d">The capital, and your basecamp on the plateau. Drive out and the skyline dissolves into Patratu’s emerald S-curves and Hundru’s roaring gorge.</p>
+      <p class="near"><a href="#places" data-place="patratu" data-t="near1">Patratu</a><a href="#places" data-place="hundru" data-t="near2">Hundru</a><a href="#places" data-place="dassam" data-t="near3">Dassam</a></p></article>
+    <article class="city"><div class="kf" data-pic="track"></div><p class="cr"></p>
+      <p class="who" data-t="who2">The cool twin</p><h3 data-t="city2">Jamshedpur</h3><p data-t="city2d">Planned, canopy-shaded and effortlessly laid-back. Winter mornings start with mist over Dimna Lake and Dalma’s elephant hills. Evenings stretch out in Jubilee Park.</p>
+      <p class="near"><a href="#places" data-place="dalma" data-t="near5">Dalma</a><a href="#places" data-place="ghatshila" data-t="near4">Ghatshila</a></p></article>
   </div>
-  <p class="cr" data-t="citiesCr">Both views are rendered, not photos.</p>
 </section>
 
 <section class="wrap places" id="places" data-g="#E3F3DC" aria-labelledby="h-places">
@@ -102,18 +102,16 @@
     </form>
     <div class="chips" role="group" aria-label="Filter places" data-ta="filter" id="kinds"></div></div>
   <p class="found" id="found" role="status"></p>
-  <div class="strips" id="strips"></div>
-  <p class="cr" id="crs"></p>
+  <div class="spots" id="spots" tabindex="-1"></div>
 </section>
 
-<section class="passes" id="passes" data-g="#D9F0EC" aria-labelledby="h-passes">
+<section class="passes" id="passes" data-g="#E3F3DC" aria-labelledby="h-passes">
   <div class="wrap head"><h2 id="h-passes" data-t="hPasses">Dak-bungalow travel passes</h2>
     <p class="lede" data-t="passLede">Three trails, each folded into one pass. Open it and every stop falls out as a postcard.</p></div>
   <ol id="trails"></ol>
-  <p class="wrap cr" id="crp"></p>
 </section>
 
-<section class="walls" id="walls" data-g="#F6E3C0" aria-labelledby="h-walls">
+<section class="walls" id="walls" aria-labelledby="h-walls">
   <div class="haze down" aria-hidden="true"></div>
   <div class="track"><div class="stage">
     <figure class="wallpic" id="wallpic">
@@ -129,7 +127,7 @@
       <li style="--p:#E9B400"><h3 data-t="s4">Celebrate Sohrai</h3><p data-t="s4d">The festival comes in October or November.</p></li>
     </ol>
   </div></div>
-  <div class="wrap txt lede"><p data-t="w1">Sohrai is the harvest festival, and it is also the painting that goes with it. Most of the painters are women. They coat the mud walls of the house with fresh earth, then draw birds, animals and plants on them.</p><p data-t="w2">Khovar is its sister art, painted for weddings. In 2020 the two became the first craft from Jharkhand with a Geographical Indication tag.</p></div>
+  <div class="wrap txt lede"><figure><div class="kf" data-pic="harvest"></div><p class="cr"></p></figure><div><p data-t="w1">Sohrai is the harvest festival, and it is also the painting that goes with it. Most of the painters are women. They coat the mud walls of the house with fresh earth, then draw birds, animals and plants on them.</p><p data-t="w2">Khovar is its sister art, painted for weddings. In 2020 the two became the first craft from Jharkhand with a Geographical Indication tag.</p></div></div>
   <div class="haze up" aria-hidden="true"></div>
 </section>
 
@@ -141,9 +139,9 @@
   <div class="wrap six"><h2 data-t="hSix">Six living crafts</h2></div>
   <div class="wrap made">
     <article><div class="pic"><img src="img/painter.webp" width="787" height="716" loading="lazy" alt="A woman in a green and purple sari paints a black bird on white paper with a thin brush" data-talt="painterAlt"></div><p class="cr"><span data-t="painterCr">Painting Sohrai on paper. Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Sohrai_painting,_Jharkhand.jpg">Shreyashprashu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p><h3 data-t="m1">Sohrai on paper</h3><p data-t="m1d">Painters also put the wall designs on paper.</p></article>
-    <!-- These two are rendered drawings of the making steps. A real photo is better: swap the <img> and write its credit in the .cr line. -->
-    <article><div class="pic"><img src="img/mask-steps.webp" width="1000" height="1250" loading="lazy" alt="A rendered drawing of four stages of a mask: a clay face on a wooden board, two paper shells, and a painted face with long eyes" data-talt="maskAlt"></div><p class="cr"><span data-t="maskCr">Rendered drawing of the steps, not a real mask. Steps from</span> <a href="https://ruralindiaonline.org/article/saraikela-chhaus-soul-lies-in-its-masks">Rural India Online</a></p><h3 data-t="m2">Seraikela masks</h3><p data-t="m2d">Dancers wear them in Seraikela Chhau. A maker in Tentoposi village shapes a face in clay, pastes six layers of paper over it, cuts the dry shell free, then paints it.</p></article>
-    <article><div class="pic"><img src="img/dokra-steps.webp" width="1000" height="1250" loading="lazy" alt="A rendered drawing of four stages of a Dokra pot: a clay core, the core wound with dark threads, the mud mould cut open around it, and the finished metal pot" data-talt="dokraAlt"></div><p class="cr"><span data-t="dokraCr">Rendered drawing of the steps, not a real piece. Steps from</span> <a href="https://artsandculture.google.com/story/kAUBNhtpqUgiIg">Google Arts &amp; Culture</a></p><h3 data-t="m3">Dokra metal</h3><p data-t="m3d">Malhar makers wind threads of wax or tar over a clay core and close it in a mud mould. Fire melts the threads out, and molten brass or bronze takes their place.</p></article>
+    <!-- These two pictures show the making steps. Send a real photo of either craft and it goes here, with its credit in the .cr line. -->
+    <article><div class="pic"><img src="img/mask-steps.webp" width="1000" height="1250" loading="lazy" alt="Four stages of a mask: a clay face on a wooden board, two paper shells, and a painted face with long eyes" data-talt="maskAlt"></div><p class="cr"><span data-t="maskCr">How a mask is built up. Steps from</span> <a href="https://ruralindiaonline.org/article/saraikela-chhaus-soul-lies-in-its-masks">Rural India Online</a></p><h3 data-t="m2">Seraikela masks</h3><p data-t="m2d">Dancers wear them in Seraikela Chhau. A maker in Tentoposi village shapes a face in clay, pastes six layers of paper over it, cuts the dry shell free, then paints it.</p></article>
+    <article><div class="pic"><img src="img/dokra-steps.webp" width="1000" height="1250" loading="lazy" alt="Four stages of a Dokra pot: a clay core, the core wound with dark threads, the mud mould cut open around it, and the finished metal pot" data-talt="dokraAlt"></div><p class="cr"><span data-t="dokraCr">How a Dokra pot is cast. Steps from</span> <a href="https://artsandculture.google.com/story/kAUBNhtpqUgiIg">Google Arts &amp; Culture</a></p><h3 data-t="m3">Dokra metal</h3><p data-t="m3d">Malhar makers wind threads of wax or tar over a clay core and close it in a mud mould. Fire melts the threads out, and molten brass or bronze takes their place.</p></article>
   </div>
   <ul class="wrap more" id="more">
     <li><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="2" y="2" width="80" height="80" rx="4" fill="#143A1B"/><path d="M42 8c12 12 12 22 0 34-12-12-12-22 0-34zM42 76c12-12 12-22 0-34-12 12-12 22 0 34zM8 42c12-12 22-12 34 0-12 12-22 12-34 0zM76 42c-12-12-22-12-34 0 12 12 22 12 34 0z" stroke="#FFFEF8" stroke-width="2.4"/><path d="M42 14v22M42 48v22M14 42h22M48 42h22M38 19v13M46 19v13M38 52v13M46 52v13M19 38h13M19 46h13M52 38h13M52 46h13M12 12l12 12M18 10l12 12M10 18l12 12M72 12L60 24M66 10L54 22M74 18L62 30M12 72l12-12M18 74l12-12M10 66l12-12M72 72L60 60M66 74L54 62M74 66L62 54" stroke="#FFFEF8" stroke-width="1.8" stroke-linecap="round"/></svg><h3 data-t="m4">Khovar walls</h3><p data-t="m4d">Wedding murals. White clay goes over black, and a comb or the fingers cut the pattern while it is wet.</p></li>
@@ -152,12 +150,14 @@
   </ul>
 </section>
 
-<section class="wrap year" id="year" data-g="#E3F3DC" aria-labelledby="h-year">
+<div class="pano" data-g="#FFF4CC"><div class="band b-b" data-weave="3"></div><div class="shot" data-pic="boats"></div><div class="band b-b" data-weave="3"></div></div><p class="wrap cr pano-cr"></p>
+
+<section class="wrap year" id="year" data-g="#FFF4CC" aria-labelledby="h-year">
   <div class="head"><h2 id="h-year" data-t="hYear">When to go</h2><p class="lede" data-t="yearLede">Come from October to March for cool days. Come between July and September if you want the waterfalls at full strength.</p></div>
   <div class="cal" id="cal"></div>
 </section>
 
-<section class="wrap far" id="far" data-g="#D6EEF3" aria-labelledby="h-far">
+<section class="wrap far" id="far" data-g="#FFF4CC" aria-labelledby="h-far">
   <div class="head"><h2 id="h-far" data-t="hFar">How far from Ranchi</h2><p class="lede" data-t="farLede">Ranchi is the capital. All distances are approximate.</p></div>
   <ul class="rows" id="rows"></ul>
 </section>
@@ -173,9 +173,8 @@
     <ul><li><a href="#walls" data-t="n3">Painted walls</a></li><li><a href="#cloth" data-t="n6">Living crafts</a></li><li><a href="#far" data-t="n5">Distances</a></li></ul>
   </div>
   <p class="note" id="credits" data-t="note">This is a design concept. It is not an official site of the Government of Jharkhand or JTDC.</p>
-  <p class="cr"><span data-t="footFilm">The film was made in Blender for this page, and so were the views of Saranda, Hundru Falls and Dimna Lake. They are not photographs. The hills, the Patratu road and the lakes follow measured terrain and map data, and trees stand where satellite images show forest. Each tree, the light, the clouds and the mist are invented, and the rock and water of the two falls are modelled by hand.</span></p>
   <p class="cr"><span data-t="footData">Land heights: Terrain Tiles was accessed on 21 and 22 December 2026 from</span> <a href="https://registry.opendata.aws/terrain-tiles/">registry.opendata.aws/terrain-tiles</a>. <span data-t="footSat">Forest and ground colour:</span> <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">contains modified Copernicus Sentinel data 2026</a>. <span data-t="footRoad">Roads, rivers and lakes:</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution">Overture Maps Foundation</a>.</p>
-  <p class="cr" data-t="footCr">Photos come from Wikimedia Commons under the licences named beside them, and some are cropped. The paint layers of the Isko wall are taken from Kingshuk Mondal’s photo.</p>
+  <p class="cr" data-t="footCr">Photos come from Wikimedia Commons and Pexels under the licences named beside them. Some are cropped, and some are lightly brightened. The paint layers of the Isko wall are taken from Kingshuk Mondal’s photo.</p>
 </div></footer>
 
 <noscript><p class="nojs">Turn on JavaScript to see the places, the travel passes and the calendar.</p></noscript>

@@ -15,7 +15,8 @@
   --rust:#B84A27;    /* the stamp */
   --cream:#F6F4EE;   /* lettering on green */
   --gut:clamp(18px,3.6vw,56px);
-  --sect:clamp(76px,10vw,156px);
+  --sect:clamp(68px,8vw,128px);
+  --yarn:#FFFDF6;    /* the white thread of the Kukhna cloth */
   --out:cubic-bezier(.16,1,.3,1);
   --head:Gloock,"Rozha Few",Georgia,serif;
   --name:"Playfair Display","Rozha Few",Georgia,serif;
@@ -58,9 +59,18 @@ p{text-wrap:pretty}
 .cr{font-size:12.5px;line-height:1.4;margin-top:10px;max-width:58ch;color:var(--soft);text-wrap:pretty}
 .wrap.cr{max-width:calc(58ch + 2*var(--gut))}
 
+/* the woven frame: a Kukhna border turned round the four sides of a picture. --f is its width. */
+.kf{--f:clamp(16px,2.1vw,30px);border:var(--f) solid #0000;border-image:url(../img/frame.svg) 40/var(--f) round;background:var(--yarn)}
+.kf img{width:100%;height:100%;object-fit:cover}
+/* and the same border laid straight across the page, between the film and the first words */
+.selv{background:var(--yarn);padding-block:clamp(9px,1vw,14px);overflow:hidden}
+.selv .band,.pano .band{--h:clamp(38px,4vw,58px)}
+
 /* a bank of mist softens the edge where one part of the page meets the next.
    The picture is only a mask, so the mist takes whatever colour the ground has there. */
 .haze{position:absolute;left:0;right:0;height:clamp(110px,14vw,220px);z-index:2;pointer-events:none;overflow:hidden}
+/* the mist takes the colour of the ground, which js/main.js keeps up to date */
+.haze{--g:var(--mist)}
 .haze::before{content:"";position:absolute;left:0;top:0;width:200%;height:100%;background:var(--g);-webkit-mask:url(../img/mist.webp) 0 0/auto 100% repeat-x;mask:url(../img/mist.webp) 0 0/auto 100% repeat-x}
 .haze.down{top:-1px;transform:scaleY(-1)}.haze.up{bottom:-1px}
 
@@ -83,7 +93,7 @@ p{text-wrap:pretty}
 .mine[hidden]{display:none}
 
 /* on a phone the same garland hangs down the page */
-.sheet{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:18px var(--gut) 24px;background:linear-gradient(#CDEBF2,#E3F3DC 55%,#B9E39A);color:var(--ink);overflow:auto}
+.sheet{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:18px var(--gut) 96px;background:url(../img/band-b.svg) 50% calc(100% - 14px)/auto 54px repeat-x,linear-gradient(var(--yarn),var(--yarn)) 0 100%/100% 82px no-repeat,linear-gradient(#CDEBF2,#E3F3DC 55%,#B9E39A);color:var(--ink);overflow:auto}
 .sheet[open]{display:flex;flex-direction:column;animation:lift .5s var(--out)}
 @keyframes lift{from{opacity:0}to{opacity:1}}
 .sheet form{align-self:flex-end}
@@ -128,7 +138,6 @@ html[lang=hi] .secret{font-family:var(--head);font-size:4.4vw;margin-top:.4vw;-w
 .yes{font-size:11px;line-height:1.3;letter-spacing:.2em;text-transform:uppercase;color:#FFD55A}
 .where{font-family:var(--name);font-weight:600;font-size:18px;line-height:1.3;margin-top:5px;white-space:nowrap}
 .reel{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:12.5px;line-height:1.45}
-.reel p{max-width:16em}.reel a{white-space:nowrap}
 .play{flex:none;width:44px;height:44px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;display:grid;place-items:center;transition:background-color .25s}
 .play:hover{background:#ffffff26}
 .play svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -144,15 +153,16 @@ html[lang=hi] :is(.yes,.scenes button){letter-spacing:.02em;font-size:14px}
 .js .stamp{animation:press .55s .5s cubic-bezier(.3,.1,.2,1) both}
 
 /* the line, and two postcards dropped beside it */
-.line{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(36px,5vw,90px);align-items:center;padding-block:clamp(64px,8vw,130px) 0}
-.line h2{font-size:clamp(42px,6.3vw,106px);line-height:1.02}
+.line{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(30px,3.4vw,64px);align-items:center;padding-block:clamp(64px,8vw,130px) 0}
+.line h2{font-size:clamp(42px,5.9vw,102px);line-height:1.02}
 .line .lede{margin-top:1.3em;max-width:30em}
 .dak{display:flex;justify-content:center;padding-bottom:40px}
-.dak figure{width:min(54%,330px);background:var(--paper);padding:12px 12px 14px;box-shadow:0 1px 1px #143a1b26,0 14px 26px -10px #143a1b59;rotate:-3.5deg;transition:rotate .5s var(--out),translate .5s var(--out)}
+.dak figure{width:min(55%,410px);background:var(--yarn);padding:0 0 12px;box-shadow:0 1px 1px #143a1b26,0 14px 26px -10px #143a1b59;rotate:-3.5deg;transition:rotate .5s var(--out),translate .5s var(--out)}
 .dak figure+figure{rotate:4deg;margin:44px 0 -44px -5%}
 .dak figure:hover{rotate:0deg;translate:0 -6px;z-index:1}
-.dak img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
-.dak figcaption b{display:block;font-family:var(--name);font-weight:600;font-size:clamp(16px,1.35vw,21px);line-height:1.2;margin-top:12px}
+.dak img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:clamp(13px,1.35vw,20px) solid #0000;border-image:url(../img/frame.svg) 40/clamp(13px,1.35vw,20px) round}
+.dak figcaption{padding:0 clamp(12px,1.3vw,18px)}
+.dak figcaption b{display:block;font-family:var(--name);font-weight:600;font-size:clamp(16px,1.35vw,21px);line-height:1.2;margin-top:4px}
 .dak .cr{margin-top:5px;font-size:12px}
 
 /* greeting: three scripts, one word */
@@ -167,20 +177,19 @@ html[lang=hi] .greet .big{line-height:1.6;letter-spacing:0;font-size:clamp(26px,
 .greet .big img{display:inline-block;height:.94em;width:2.1em;object-fit:cover;vertical-align:-.16em;margin-inline:.06em;border-radius:.47em}
 .greet .lede{margin-top:1.3em}.greet .btn{margin-top:22px}
 
-/* two cities, each seen through a doorway. The elder has the taller door. */
+/* two cities, side by side in woven frames: the elder wide, the younger tall */
 .cities{padding-bottom:var(--sect)}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,96px);align-items:end}
-.city{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,2.2vw,36px);align-items:end}
-.door{position:relative;aspect-ratio:5/8.4;border-radius:999px 999px 6px 6px;overflow:hidden;outline:2px solid var(--gold);outline-offset:7px}
-.city+.city .door{aspect-ratio:5/6.9}
-.door img{width:100%;height:100%;object-fit:cover}
-.city h3{font-family:var(--head);font-weight:400;font-size:clamp(34px,3.7vw,62px);line-height:1;letter-spacing:-.02em}
-.city .who{font-weight:700;color:#A53F1E;margin-bottom:10px}.city+.city .who{color:var(--sal)}
-.city p{line-height:1.55}.city h3+p{margin-top:14px}
-.city .near{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px}
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,72px);align-items:start}
+.city .kf{height:clamp(360px,45vw,700px)}
+.city+.city{margin-top:clamp(0px,7vw,120px)}
+.city h3{font-family:var(--head);font-weight:400;font-size:clamp(38px,4.4vw,74px);line-height:1;letter-spacing:-.02em}
+html[lang=hi] .city h3{line-height:1.3;letter-spacing:0}
+.city .who{font-weight:700;color:#A53F1E;margin:clamp(16px,1.7vw,26px) 0 8px}.city+.city .who{color:var(--sal)}
+.city h3+p{margin-top:12px;max-width:34em}
+.city .near{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
 .city .near a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sal)}
 
-/* places: one photograph opens at a time */
+/* places: every photograph in full view, in rows of two and three. js/main.js deals the widths. */
 .places{padding-bottom:var(--sect)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px;margin-bottom:clamp(26px,3.2vw,48px)}
 .find{display:flex;align-items:stretch;background:var(--paper);border-radius:33px;padding:6px}
@@ -195,24 +204,23 @@ html[lang=hi] .greet .big{line-height:1.6;letter-spacing:0;font-size:clamp(26px,
 .chips button:hover{background:#ffffff8c}
 .chips button[aria-pressed=true]{background:var(--sal);border-color:var(--sal);color:var(--paper)}
 .found:not(:empty){margin:-6px 0 clamp(22px,2.4vw,36px);font-size:clamp(18px,1.4vw,22px);line-height:1.4;max-width:46em}
-.strips{display:flex;gap:8px;height:clamp(500px,46vw,720px)}
-.strip{position:relative;flex:1 1 0;overflow:hidden;background:var(--leaf);color:var(--paper);border-radius:10px;transition:flex-grow .8s cubic-bezier(.2,.7,.1,1)}
-.strip.on{flex-grow:8.4}
-.strip>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.strip>button{position:absolute;inset:0;width:100%;border:0;border-radius:inherit;padding:0 0 22px;background:linear-gradient(#143a1b1a 30%,#0d2e13c4);display:flex;align-items:flex-end;justify-content:center;color:var(--paper);transition:background-color .3s}
-.strip>button:hover{background-color:#143a1b33}
-.strip>button:focus-visible{outline-color:var(--paper);outline-offset:-6px}
-.strip>button span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--name);font-weight:600;font-size:clamp(22px,1.9vw,29px);line-height:1;white-space:nowrap}
-.strip.on>button{display:none}
-.strip .info{display:none}
-.strip[hidden]{display:none}
-.strip.on .info{position:absolute;left:14px;bottom:14px;display:block;width:min(100% - 28px,470px);background:#fffef8f2;color:var(--ink);padding:20px 26px 20px;border-radius:6px;animation:settle .6s .2s var(--out) both}
-@keyframes settle{from{opacity:0}to{opacity:1}}
-.info h3{font-size:clamp(34px,3.3vw,54px);line-height:1.12;letter-spacing:-.015em;margin-bottom:8px}
-html[lang=hi] .info h3{line-height:1.4;font-size:clamp(30px,2.9vw,46px);letter-spacing:0}
-.info p+p{margin-top:8px}
-.info a{font-weight:700;color:var(--sal);display:inline-flex;align-items:center;min-height:44px;margin-block:-4px -10px}
-.info .cr{display:none}.info .cr a{display:inline;font-weight:400;color:inherit}
+.spots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(16px,1.7vw,28px);margin-bottom:calc(clamp(34px,4vw,64px)*-1)}
+.spots:focus{outline:none}
+/* names and notes line up across a row, however long the captions are */
+.spot{grid-column:span 4;grid-row:span 5;display:grid;grid-template-rows:subgrid;row-gap:0;align-items:start;padding-bottom:clamp(34px,4vw,64px)}
+.spot[hidden]{display:none}
+.spot:is([data-w="7"],[data-w="5"]) .shot{height:clamp(320px,39vw,620px)}
+.spot[data-w="7"]{grid-column:span 7}.spot[data-w="5"]{grid-column:span 5}
+.spot[data-w="12"]{grid-column:span 9}.spot[data-w="12"] .shot{height:clamp(360px,46vw,740px)}
+.shot{height:clamp(260px,30vw,480px);overflow:hidden;background:var(--leaf)}
+.shot.kf{background:var(--yarn)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.spot h3{font-size:clamp(27px,2.5vw,42px);line-height:1.12;letter-spacing:-.012em;margin-top:12px}
+.spot h3:focus{outline:none}
+html[lang=hi] .spot h3{line-height:1.4;letter-spacing:0;font-size:clamp(25px,2.3vw,38px)}
+.spot .cr{margin-top:8px}
+.spot h3+p{margin-top:6px;max-width:36em}
+.gm a{font-weight:700;color:var(--sal);display:inline-flex;align-items:center;min-height:44px}
 
 /* travel passes: three folded passes. The open one falls out into a strip of postcards, hinged at the edges.
    --a is the angle of every fold: 88deg is shut, 13deg is laid out on the table. */
@@ -246,14 +254,16 @@ html[lang=hi] .info h3{line-height:1.4;font-size:clamp(30px,2.9vw,46px);letter-s
 .cards li{flex:none;width:calc(var(--w)*cos(var(--a)));transform-style:preserve-3d;display:flex}
 .card{position:relative;flex:none;display:flex;flex-direction:column;width:var(--w);background:var(--paper);transform-origin:0 50%;transform:rotateY(var(--a));backface-visibility:hidden}
 .cards li:nth-child(even) .card{transform-origin:100% 50%;transform:rotateY(calc(var(--a)*-1));margin-left:calc(var(--w)*(cos(var(--a)) - 1))}
+.card::before{content:"";display:block;height:15px;margin:9px 12px 0;background:url(../img/band-a.svg) 0 0/auto 15px repeat-x}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#143a1b00 55%,#143a1b2e)}
 .cards li:nth-child(even) .card::after{background:linear-gradient(90deg,#143a1b2e,#143a1b00 45%)}
 .cards li:last-child:nth-child(odd) .card::after{background:none}
-.face{position:relative;aspect-ratio:1/.94;margin:12px 12px 0;overflow:hidden}
+.face{position:relative;aspect-ratio:1/.94;margin:9px 12px 0;overflow:hidden}
 .face img{width:100%;height:100%;object-fit:cover}
 .card h3{font-size:clamp(20px,1.65vw,26px)}
 .card .say{padding:15px 18px 20px}
 .card .say p{margin-top:5px;font-size:15px;line-height:1.5}
+.card .say .cr{margin-top:8px;font-size:12px;line-height:1.4}
 /* the written side, for stops that have no photo yet: address lines, a stamp and a postmark */
 .back{background:linear-gradient(var(--soft),var(--soft)) 50% 0/1px 100% no-repeat,repeating-linear-gradient(#0000 0 30px,#3b5f4166 30px 31px) 100% calc(100% - 10px)/43% 125px no-repeat}
 .back .st{position:absolute;right:0;top:0;width:33%;fill:none}
@@ -283,11 +293,10 @@ html[lang=hi] .back p{font-size:calc(var(--w)*.062);line-height:1.5}
 .peak .say{position:absolute;inset:clamp(84px,12.5vh,130px) 0 auto}
 .peak h2{font-size:clamp(min(50px,14.2vw),min(9.4vw,17vh),168px);line-height:.98;max-width:none;letter-spacing:-.02em}
 .peak .lede{max-width:33em;margin-top:clamp(10px,1.6vh,20px);color:var(--ink)}
-.climb{padding-bottom:var(--sect)}.climb .track{position:relative}.climb .haze{--g:var(--mist)}
+.climb{padding-bottom:clamp(48px,5.4vw,88px)}.climb .track{position:relative}
 html[lang=hi] .peak h2{font-size:clamp(44px,min(8.4vw,14vh),140px);line-height:1.25;letter-spacing:0}
 
 .walls{position:relative;background:#F6E3C0}
-.walls .haze.down{--g:#D9F0EC}.walls .haze.up{--g:#FFF4CC}
 .wallpic h2{padding-block:calc(var(--sect) + 60px) clamp(28px,3.4vw,52px);max-width:12em}
 .walls .mural{width:100%;height:clamp(420px,52vw,820px);object-fit:cover}
 .walls figcaption{margin:0;padding-top:12px}
@@ -298,8 +307,9 @@ html[lang=hi] .peak h2{font-size:clamp(44px,min(8.4vw,14vh),140px);line-height:1
 .steps li::before{opacity:.25}
 .steps li::after{transform:scaleX(var(--f,1));transform-origin:0 50%}
 .steps p{line-height:1.4;margin-top:3px;text-wrap:balance}
-.walls .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,90px);padding-block:clamp(48px,6vw,96px) calc(var(--sect) + 100px);max-width:none}
-.walls .txt p{max-width:32em}
+.walls .txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);align-items:center;padding-block:clamp(48px,6vw,96px) calc(var(--sect) + 80px);max-width:none}
+.walls .txt .kf{height:clamp(320px,34vw,540px)}
+.walls .txt p{max-width:32em}.walls .txt p+p{margin-top:1.1em}
 .scrolly .track{height:480svh}
 .scrolly .stage{position:sticky;top:0;height:100svh}
 .walls.scrolly .stage{display:grid;grid-template-rows:minmax(0,1fr) auto;padding-bottom:max(calc(var(--bh) + 6px),clamp(18px,3vh,36px));overflow:hidden}
@@ -312,7 +322,7 @@ html[lang=hi] .walls.scrolly .wallpic h2{font-size:clamp(36px,6vw,100px);line-he
 .walls.scrolly .steps{padding-top:44px}
 
 /* cloth: one shawl laid across the page */
-.clothsec{padding-block:clamp(40px,5vw,80px) var(--sect)}
+.clothsec{padding-block:clamp(20px,2.4vw,40px) var(--sect)}
 .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,90px);align-items:end}
 .shawl{margin-top:clamp(44px,5vw,80px);background:linear-gradient(#FFFDF6,#FFFDF6) 0 0/100% calc(100% - 118px) no-repeat;padding-top:30px}
 .band{height:var(--h);background:var(--b) 0 0/auto var(--h) repeat-x}
@@ -327,21 +337,20 @@ html[lang=hi] .walls.scrolly .wallpic h2{font-size:clamp(36px,6vw,100px);line-he
 .shawl{overflow-x:clip}
 .shawl+.cr{margin-bottom:clamp(44px,5vw,80px)}
 .made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px)}
-.made .pic{aspect-ratio:4/5;overflow:hidden;border-radius:10px}
+.made .pic{aspect-ratio:4/5;overflow:hidden}
 .made .pic img{width:100%;height:100%;object-fit:cover}
 .made .cr{margin:8px 0 16px}
 .made h3+p{margin-top:4px}
-.ph{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%;padding:22px;background:linear-gradient(#FFF4CC,#E3F3DC 60%,#D6EEF3);font-size:16px;line-height:1.4;border:1px dashed var(--soft);border-radius:inherit}
-.strip:has(.ph)>button{background:none;color:var(--ink)}
-.strip .ph{position:absolute;inset:0;justify-content:flex-start;padding-top:44px}.strip:not(.on) .ph{font-size:0}.strip:not(.on) .ph b{display:none}
-.ph b{font-size:19px}
-
 .six{margin-block:clamp(56px,6vw,96px) clamp(22px,2.4vw,36px)}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);margin-top:clamp(34px,3.6vw,56px)}
 .more li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-content:start}
 .more svg{grid-row:1/3;width:clamp(58px,5.4vw,84px);height:auto;fill:none}
 
+/* the boats at Maithon run the whole width, sewn in between two borders */
+.pano{background:var(--yarn);padding-block:clamp(9px,1vw,14px)}
+.pano .shot{height:clamp(400px,50vw,860px);margin-block:clamp(9px,1vw,14px)}
 /* year */
+.pano-cr{margin-bottom:var(--sect)}
 .year{padding-block:0 var(--sect)}
 .cal{display:grid;grid-template-columns:minmax(200px,2.8fr) repeat(12,minmax(0,1fr));row-gap:10px;align-items:center}
 .cal .m{white-space:nowrap;text-align:center;padding-bottom:4px;color:var(--soft)}
@@ -378,7 +387,6 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 
 @media(max-width:1699px){
   .scenes{gap:0 clamp(10px,1.2vw,20px)}
-  .reel p{position:absolute;left:5%;bottom:calc(100% + 8px);max-width:none;color:var(--cream);text-shadow:0 1px 2px #0a2a0f,0 1px 7px #0a2a0f}
 }
 @media(max-width:1180px){.bead{padding-inline:13px;font-size:14px}.top .logo{font-size:19px;padding-inline:22px}}
 /* small laptops: only the scene on screen is named, as on phones */
@@ -388,20 +396,19 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 
 @media(max-width:1000px){
   .top nav,.top .lang{display:none}.top .menu{display:inline-flex}
-  .greet,.walls .txt,.two{grid-template-columns:minmax(0,1fr)}
+  .greet,.walls .txt,.two{grid-template-columns:minmax(0,1fr)}.walls .txt figure{max-width:560px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .line{grid-template-columns:minmax(0,1fr)}.dak{justify-content:flex-start}
-  .pair{grid-template-columns:minmax(0,1fr);gap:56px}.city+.city{direction:rtl}.city+.city>*{direction:ltr}.door{aspect-ratio:5/6.4}.city+.city .door{aspect-ratio:5/5.4}
+  .spot[data-w="12"]{grid-column:span 12}
   .more{grid-template-columns:minmax(0,1fr)}
   .fold{grid-template-columns:auto minmax(0,1fr) auto;padding-left:26px}.fold .via{grid-column:2/-1;grid-row:2}
   /* the strip is wider than the screen here, so it slides under a thumb */
   .cards{--w:min(300px,74vw);justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--gut);scrollbar-width:none;perspective:none}
   .cards::-webkit-scrollbar{display:none}.cards li{scroll-snap-align:start;perspective:1400px}.trail.on .cards{--a:9deg}
-  /* the film note fills the corner left of the host's badge */
-  .sill{flex-wrap:wrap;gap:4px 16px;padding:14px 5% 4px}
-  .stamp{bottom:204px}
+  /* the last row of the bar is left free for the host's badge */
+  .sill{flex-wrap:wrap;gap:4px 16px;padding:14px 5% calc(var(--bh) + 8px)}
+  .stamp{bottom:calc(var(--bh) + 140px)}
   .here{margin-right:auto}.reel{display:contents}.play{order:1}
-  .reel p{order:3;position:static;flex:0 1 calc(100% - var(--bw));min-height:calc(var(--bh) + 4px);padding:5px 10px 0 0;text-shadow:none}
   .scenes{order:2;flex-basis:100%;gap:0 clamp(12px,3vw,26px)}
   .foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .cols>:first-child{grid-column:1/-1}
 }
@@ -414,21 +421,19 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
   html[lang=hi] h1{font-size:23vw}html[lang=hi] .secret{font-size:6.6vw}
   html[lang=hi] .title{translate:0 -30vw}
   .sill{padding-inline:16px}
-  .reel p{font-size:12px}
-  .stamp{width:min(44vw,210px,25vh);bottom:202px;right:8px}
+  .stamp{width:min(44vw,210px,25vh);right:8px}
   .scenes{gap:0;justify-content:space-between}
   .scenes button{min-width:44px;font-size:12px;letter-spacing:.12em}
   .scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
   .find{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:20px}.find .btn{grid-column:1/-1;border-radius:16px;margin-top:4px}.find label{padding-inline:16px 10px}
   .head .chips{flex-basis:calc(100% + var(--gut)*2)}
-  .strips{flex-direction:column;height:auto;gap:6px}
-  .strip{flex:none;height:76px;transition:height .7s cubic-bezier(.2,.7,.1,1)}
-  .strip.on{height:560px}
-  .strip>button{justify-content:flex-start;align-items:center;padding:3px 20px 0;background:linear-gradient(90deg,#0d2e13c4,#0d2e1326)}
-  .strip>button span{writing-mode:initial;transform:none;font-size:26px}
-  .strip.on .info{left:8px;bottom:8px;width:calc(100% - 16px);padding:16px 20px}
-  .info .cr{display:block}#crs{display:none}
+  .pair{grid-template-columns:minmax(0,1fr);gap:48px}.city+.city{margin-top:0}.city .kf{height:clamp(300px,92vw,520px)}
+  /* one row of tall photographs, pulled along with a thumb */
+  .spots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);margin:0 calc(var(--gut)*-1);padding:0 var(--gut) 6px;scrollbar-width:none}.spots::-webkit-scrollbar{display:none}
+  .spots .spot{display:block;flex:0 0 min(80vw,340px);scroll-snap-align:start;padding:0}.spots .spot[hidden]{display:none}
+  .spots .spot .shot{height:min(104vw,440px)}
+  .pano .shot{height:min(118vw,560px)}
   .steps{gap:22px 18px}
   .pass{flex-wrap:wrap;padding:4px 20px 16px 0;gap:0}.fold{flex-basis:100%;gap:4px 16px;padding:12px 0 10px 20px}.save{margin-left:62px}
   .dak figure{width:52%}.dak figure+figure{margin-left:-2%;margin-top:60px;margin-bottom:-60px}.dak{padding-bottom:60px}
@@ -438,6 +443,7 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
   .rows li{grid-template-columns:minmax(0,1fr);gap:9px;padding-block:13px}
   .rows .way{width:calc(var(--w)*.72)}
   .fringe{height:112px;background-size:896px 112px}.foot .fringe{height:140px;background-size:1120px 140px}.shawl{background-size:100% calc(100% - 90px)}
+  .sheet{background-size:auto 40px,100% 64px,auto;background-position:50% calc(100% - 12px),0 100%,0 0}
 }
 /* short phones: the title stays up so the stamp has room under it */
 @media(max-width:720px) and (max-height:700px){.hero{--y:0vh!important}.stamp{width:19vh}}
@@ -447,11 +453,10 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
   .title{padding-inline:5%;translate:0 -9.6vw}h1{font-size:15.1vw}.secret{font-size:7.27vw;margin:-1.35vw 1.35% 0 0}
   html[lang=hi] .title{translate:0 -15.6vw}html[lang=hi] h1{font-size:17.5vw}html[lang=hi] .secret{font-size:4.4vw;margin-top:.4vw}
   .sill{flex-wrap:nowrap;min-height:78px;gap:12px 18px;padding:8px max(5%,var(--bw) + 10px) 8px 5%}.here{margin-right:0}.play,.scenes{order:0}.where{font-size:16px}.yes{letter-spacing:.12em}
-  .reel p{position:absolute;left:5%;bottom:calc(100% + 5px);min-height:0;padding:0;font-size:12px;text-shadow:0 1px 2px #0a2a0f,0 1px 7px #0a2a0f}
   .scenes{flex:none;margin-left:auto;gap:0 4px}.scenes button{min-width:26px;font-size:12px;letter-spacing:.06em}.scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .stamp{width:min(18vw,27vh);bottom:62px;right:8px}
 }
 @media(max-width:1000px) and (min-aspect-ratio:17/10){.hero{--y:0vh!important}.title{translate:0 -11.2vw}html[lang=hi] .title{translate:0 -17.2vw}.stamp{width:21vh;bottom:56px}}
 @media(max-width:800px) and (min-aspect-ratio:11/10){.scenes{display:none}}
-@media(max-width:350px){.scenes button{min-width:37px;letter-spacing:.06em}.where{font-size:15px}.yes{letter-spacing:.1em}.reel p{font-size:11px;line-height:1.3;flex-basis:calc(100% - var(--bw) + 12px)}}
+@media(max-width:350px){.scenes button{min-width:37px;letter-spacing:.06em}.where{font-size:15px}.yes{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
