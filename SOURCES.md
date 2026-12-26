@@ -215,7 +215,7 @@ Some words are drawings and not typefaces. Their fonts are not in this repositor
   | झारखंड | AMS Indu | "Copyright (c) 2017 by ArtoMania Studio Pvt. Ltd.. All rights reserved. IndiaFont.com" |
 
   **If this site is used for anything but a personal concept, these three need a licence from their makers first.** The spelling of झारखंड in AMS Indu
-  was checked by eye against Mukta. The Hindi line under it is Kalam.
+  was checked by eye against Mukta. The Hindi line under it is Tillana (Indian Type Foundry, SIL Open Font License), also as outlines.
 - **The credit in the footer** (`img/by*.svg`) is set in Array Semibold by the Indian Type Foundry, from Fontshare. The heart was drawn on the same grid.
   The ITF Free Font License (version 2.0, 17 August 2026) says: "You may use the Font Software to create logos, wordmarks, graphic elements, images,
   vector files, scalable drawings and other creative works." It does not allow the font files to be passed on through a "repository".
