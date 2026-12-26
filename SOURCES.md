@@ -70,6 +70,35 @@ Every factual line on the page has a source here. Lines without a good source we
 | Slow-life tip, Betla: ruined Palamu forts, about 3 km away | "two magnificent ruined forts located around 3 kilometers from Betla National Park" (search extract) | [Latehar district](https://latehar.nic.in/tourist-place/palamu-fort) |
 | Slow-life tip, Isko: Sohrai comes right after Diwali, painted by women | "is celebrated one day after Diwali"; "done only by tribal and traditional women artists"; "celebrated immediately after diwali" (search extracts) | [jbb.jharkhand.gov.in](https://jbb.jharkhand.gov.in/wp-content/uploads/2025/04/423.-Sohrai-and-Khovar-art-of-Hazaribagh-Jharkhand.pdf), [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals) |
 | Slow-life tip, Ghatshila: Burudih Lake, 9 km away, hills, pedal boats | "Flanked by hillocks"; "facilities for motor and pedal boating"; "9 kms from Ghatsila Block" (search extracts) | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/77) |
+| McCluskieganj: "Little England" | "Little England of India"; "once a significant hub for the Anglo-Indian community" | [II](https://www.incredibleindia.gov.in/en/rural-tourism/mccluskieganj) |
+| McCluskieganj: 1933, about 400 families within ten years | founded in 1933 by the Colonization Society of India; "home to 400 Anglo-Indian families within ten years" | [Wikipedia](https://en.wikipedia.org/wiki/McCluskieganj) |
+| McCluskieganj: old bungalows that take guests | "Some such Anglo-Indian houses have now also been converted into guest houses" | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/87/1) |
+| McCluskieganj postcard: butterflies, hibiscus, tiled roof | "sienna-tiled houses seem picked out of a fairy tale, where butterflies spatter their colour with gay abandon"; "where the hibiscus grows wantonly" | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/87/1) |
+| McCluskieganj: rains and winter, river at sunset, bonfires, a church, temple and mosque together, 60 km from Ranchi | "especially beautiful during the monsoons and winters"; "Visit this place for sunset or sunrise"; "houses a church, temple and mosque in the same place, next to each other"; "60 kms away from the city" | II, "Ranchi: overnight bikepacking trip to the Ganj". Jharkhand Tourism says 64 km |
+| Deoghar: one of twelve Jyotirlingas, 72 ft, lotus | "one of the twelve revered Jyotirlingas"; "Towering 72 feet tall"; "resembles a blooming lotus" | II, Baba Baidyanath Dham |
+| Deoghar: pilgrims in Shravan, 108 km | "a line of faithful stretching 108 kilometres, all carrying holy water from the river Ganga in Sultanganj" | II, Baba Baidyanath Dham |
+| Trikut: 15 km from Deoghar, three peaks, two safe to trek, two hours, a guide | "just 15 kilometres from Deoghar"; "three main peaks, each named after"; "only two peaks are considered safe for trekking"; "Reaching the summit takes about two hours"; "consider booking a local guide" | II, Trikuta. Jharkhand Tourism says 20 km |
+| Tiru Falls: best kept secret, roughly 300 ft, forest | "Hidden deep within the forests, Tiru Fall is one of Ranchi's best kept secrets"; "roughly 300-foot waterfall" (video title and text, search extract) | Visit Jharkhand, the state tourism channel |
+| Tiru Falls: July to February, slippery rocks, deep pools | "slippery rocks and deep pools"; "Best season: July–February" (a travel site, not an official one) | touristermap.com |
+| Bhatinda: 14 or 15 km from Dhanbad, winter picnics, slippery rocks | "14–15 km from Dhanbad city"; "popular for picnics during the winter season, especially from November to January"; "avoid climbing slippery rocks" | [Dhanbad district](https://dhanbad.nic.in/tourist-place/bhatinda-fall/) |
+| Bhatinda: rock steps, about 10 m, August to March, 9 to 5, Christmas and New Year | "natural terrain of steps"; "a low height of about 10 metres"; "August To March 9:00am To 5:00pm"; "throng here during Christmas and New Year" | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/103/1) |
+| Hazaribagh: a lake in seven parts, the third the largest, boats, cafeteria | "a series of artificial lakes with seven parts all on different levels so that water spills over to the other lake"; "best view of the sunrise and the sunset is enjoyed at the end of the third lake"; "Boating facility is available" | [Hazaribagh district](https://hazaribag.nic.in/tourist-place/hazaribag-lake/) |
+| Hazaribagh: Canary Hill, 3 km, any season, the whole town in view; 93 km from Ranchi | "about 3 kilometers from Hazaribagh town"; "complete view of Hazaribagh can be seen"; "can be visited in any season" | Hazaribagh district |
+| Hazaribagh Wildlife Sanctuary: 135 km, animals, watchtowers, rest house | "135 kms from Ranchi"; "wild boar, sambara, nilgai, chital, sloth bear"; "watchtowers"; "Forest Rest House" | [Forest department](https://forest.jharkhand.gov.in/places-to-visit.aspx) |
+| Hazaribagh Wildlife Sanctuary: kings of Ramgarh, 1955, 184 sq km, sal | established in 1955, 184 sq km, sal forest, once a hunting reserve of the Ramgarh kings | Wikipedia |
+| Tenughat: Damodar, 166 ft, 30 sq km, 54 km, October to March, boats, morning and evening | "166 feet high, with an expanse of 30 square kilometres"; "Distance from District Headquarters: 54.2 Km"; "view from here in the morning and evening will mesmerize you" | [Bokaro district](https://bokaro.nic.in/tourist-place/tenughat-dam/). Jharkhand Tourism says about 75 km from Bokaro |
+| Jonha: 500 steps, Buddha temple, 40 km | "A walk of 500 steps down below"; "a temple dedicated to Lord Budha" | Forest department; [Ranchi district](https://ranchi.nic.in/), which says about 45 km |
+| Lodh: heard from a distance, forest, about 60 km from Netarhat | "sound of the flowing water can be heard from a distance"; "61 km from Netarhat" | II; Latehar district |
+| Nakta Hill: green hills, old bungalows | "Old bungalows, green hills all around"; "Located near McCluskieganj" | posts by Visit Jharkhand |
+| Suga Bandh: between Netarhat and Betla | "Tucked away on the route from Netarhat to Betla National Park" | [II](https://www.incredibleindia.gov.in/en/jharkhand/ranchi/suga-bandh-waterfall) |
+| Panchghagh: the Banai in five streams, 50 km | "the Banai River branches out in five different streams"; "about 50 kms from the state capital" | Forest department; [Office of the Chief Minister](https://cm.jharkhand.gov.in/panchghagh-falls) |
+| Deori Temple: sixteen arms, stones without cement, 60 km | "sixteen arms"; interlocking stones without cement; about 60 km from Ranchi | II |
+| Dimna Lake: 13 km, fog from November to February, boats | "From November to February"; "fog-covered hills" | II |
+| Topchanchi: hillocks, palash, birds, 37 km | "an avian paradise. Surrounded by green hillocks and plalash forests"; "about 37 kms from Dhanbad" | [Forest department](https://forest.jharkhand.gov.in/places-to-visit.aspx) |
+| Massanjore: Canada Dam, Lester Pearson, 30 km | opened by Lester B. Pearson, "Canada Dam"; "approx 30 Km from Dumka" | II; [Dumka district](https://dumka.nic.in/tourist-place/masanjore-dam/) |
+| Usri: forest, picnics, 13 km, road to Tundi | "Amidst lush green forests, this famous picnic spot"; "13 kilometres (8.1 mi) east of the Giridih town on the road to Tundi" | Forest department; [Giridih district](https://giridih.nic.in/tourist-place/usri-fall/) |
+| Moti Jharna: three cascades, 50 m, Maharajpur | "three cascading waterfalls from a height of 50 m"; "near the town of Maharajpur" | Forest department |
+| Tagore Hill: Jyotirindranath, 1912, Morabadi | "Rabindranath's elder brother Jyotirindranath Tagore who settled here in 1912"; "situated in morabadi" | Jharkhand Tourism e-magazine; [Ranchi district](https://ranchi.nic.in/tourist-place/tagore-hill/) |
 | The other slow-life tips | advice, not facts. The numbers in them are sourced above | |
 | The filters and photo labels, "The cool twin", "Slow-life tip", "Come find what India missed" | wording from the first Johar Jharkhand site | the project owner |
 | Festival months | Sarhul Mar to Apr, Karma Aug to Sep, Sohrai Oct to Nov | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals), [Jharkhand Tourism](https://tourism.jharkhand.gov.in/festivals) |
@@ -95,6 +124,11 @@ Every factual line on the page has a source here. Lines without a good source we
 - **Trail lengths in kilometres.** No source found. The day counts on the travel passes come from the first design of this site and are a plan, not a sourced fact.
 - **From the first design:** "0% tourist crowds", "30%+ forest cover" and "468 ft" for Lodh Falls. No source found, or sources disagree.
 - **From the first Johar Jharkhand site:** "zero mobile signal" and "only Anglo-Indian forest hamlet" for McCluskieganj, "4,000-year-old" for Dokra casting, and Lodh as the "highest waterfall at 143m". No source found, or sources disagree.
+- **Distance to Tiru Falls.** Sources say anything from 40 to 70 km from Ranchi, so the page shows none.
+- **The river at Bhatinda.** The Dhanbad district site says Katri, Jharkhand Tourism says Jamunia. The page names neither.
+- **The ropeway at Trikut.** Whether it runs now could not be checked, so the page does not mention it.
+- **Months for Hazaribagh Wildlife Sanctuary.** No source found, so the page shows none.
+- **Heights of Suga Bandh.** II says about 35 m, the forest department 80 ft. The page gives none.
 - **"One of India's oldest national parks"** for Betla, from the current live page. II says it became a national park in 1989.
 - **The age of the Chitreshwar temple.** One page says about 400 years, one says 10th century, and people nearby say 3000 years. The page gives none.
 - **The village of the Bhooteshwar temple.** The district site says Gada, Hindustan says Bahulia. The page does not mention this temple.
@@ -112,7 +146,7 @@ Every factual line on the page has a source here. Lines without a good source we
 
 ## Photos
 
-From Wikimedia Commons and Pexels. Files ending in `-720` are smaller copies of the same photo.
+From Wikimedia Commons, Pexels and Unsplash. Files ending in `-720` are smaller copies of the same photo.
 
 **Changes made to them.** They are cropped, and their light and colour are matched to each other: exposure, contrast, white balance, the
 hue and strength of greens and blues, and a pale blue tint where a sky was bare white. Nothing was painted in or taken out, and no
@@ -144,14 +178,27 @@ CC BY-SA photos are under the same licence as the originals.
 | `ghatshila.webp` | [Waterfall in dense forest, Ghatshila](https://www.pexels.com/photo/serene-waterfall-in-dense-forest-ghatshila-36606817/) | Swagoto Mondal | Pexels |
 | `ranchi-road.webp` | [Curvy road on the mountain](https://www.pexels.com/photo/a-curvy-road-on-the-mountain-10387035/). The page says Ranchi. The exact spot is not given. | Ayan Roy | Pexels |
 | `harvest.webp` | [Golden rice fields](https://www.pexels.com/photo/golden-rice-fields-in-jh-india-at-sunrise-40965724/). The page says Jharkhand, no village. | Krishna Kumar | Pexels |
+| `deoghar.webp` | [Green field with a mountain](https://unsplash.com/photos/a-green-field-with-a-mountain-in-the-background-aeCC8dG48L0). The page says Deoghar and does not name the hill, so neither does the caption. | Updesh Raj | Unsplash |
+| `trikut.webp` | [Mountain range from a forest](https://unsplash.com/photos/a-view-of-a-mountain-range-from-a-forest-6d8PyQdw-gQ). The page says Trikut Parvat. | Bipin | Unsplash |
+| `tiru.webp` | [Person on a rock next to a river](https://unsplash.com/photos/a-man-standing-on-top-of-a-rock-next-to-a-river-JrXfLH0wg5M). The page says Tiru Fall, "View from the top of waterfall". | Shubham Rana | Unsplash |
+| `bhatinda.webp` | [Bhatinda waterfalls](https://unsplash.com/photos/body-of-water-near-green-trees-under-white-clouds-during-daytime-k0m74KiUN4A) | Bitan Basak | Unsplash |
+| `bhatinda-flow.webp` | [Grass and trees near a river, Bhatinda](https://unsplash.com/photos/green-grass-and-trees-near-river-_mORCo5GMQs) | Bitan Basak | Unsplash |
+| `jamshedpur.webp` | [Tree-lined road, Jamshedpur](https://unsplash.com/photos/two-people-walking-down-a-tree-lined-road-QPWu5nCXWXY). The page does not say which road. The photographer's mark at the bottom edge is cropped off, and the credit is under the photo. | Nikhil Sahu | Unsplash |
+| `hazaribagh.webp` | [Jheel Cafeteria, Hazaribagh](https://unsplash.com/photos/a-body-of-water-surrounded-by-trees-and-grass-KhsVUp3TzIE) | Pranjal Kumar | Unsplash |
+| `hazaribagh-forest.webp` | [Dirt road in a forest](https://unsplash.com/photos/a-dirt-road-in-the-middle-of-a-forest-ErTZgJRoo3c). The page says National Park Hazaribag. | Shubham Kumar | Unsplash |
+| `padma.webp` | [Sky through an arch](https://unsplash.com/photos/a-view-of-the-sky-through-an-arch-in-a-building-9yZLjRwwXH8). The page says Padma fort. | Ishh Kr | Unsplash |
+| `tenughat.webp` | [Dam wall near river](https://www.pexels.com/photo/dam-wall-near-river-6184014/). The page says Tenughat Dam. | MD ARIF | Pexels |
 
-Pexels asks for no credit, but the page gives one. Its [licence](https://www.pexels.com/license/) does not allow showing recognisable people in a bad light.
+Pexels and [Unsplash](https://unsplash.com/license) ask for no credit, but the page gives one. The Pexels [licence](https://www.pexels.com/license/) does not allow showing recognisable people in a bad light.
 
 The cave wall (`js/cave.js`, `cave-rock.webp`, `cave-rock-tall.webp`, `isko-cave.webp`) is drawn for this page. The figures were redrawn by eye from ASI Ranchi Circle's photos of the shelter and rearranged so that each can be seen; they are not to scale and not a record of where each one sits. The rock is made up. No ASI photo is used. Bison, frogs and turtles are named by ASI but could not be made out in its photos, so they are not drawn.
 
 No freely licensed photo of the Isko rock paintings was found. ASI has some; its [terms](https://www.asi.nic.in/pages/Term-&-Conditions/) say material "may be reproduced free of charge after taking proper permission by sending a mail". The pictures in the [Google Arts & Culture story](https://artsandculture.google.com/story/mAVRReelMH9XQg) are by Banglanatak and show no licence.
 
-No usable real photo was found for Dimna Lake, Jamshedpur city, Jonha, Lodh or Amadubi. A person can save [Dimna Lake](https://commons.wikimedia.org/wiki/Category:Dimna_Lake) by hand from Wikimedia Commons.
+No photo of McCluskieganj, Lodh, Jonha or Dimna Lake with an open licence was found on Pexels or Unsplash, and none of Amadubi anywhere. Wikimedia Commons has some, but it refuses this project's automated downloads, so a person has to save them:
+[McCluskieganj](https://commons.wikimedia.org/wiki/File:McCluskieganj.jpg), [its station](https://commons.wikimedia.org/wiki/File:McCluskieganj_station.jpg), [its river](https://commons.wikimedia.org/wiki/File:Dugadugi_river_in_McCluskieganj.jpg), [Lodh](https://commons.wikimedia.org/wiki/File:Lodh_falls.jpg), [Jonha](https://commons.wikimedia.org/wiki/File:Jonha_falls,_Jharkhand.jpg) and [Dimna Lake](https://commons.wikimedia.org/wiki/Category:Dimna_Lake).
+
+Until there is one, McCluskieganj shows a postcard. Its words and the stamp (`img/stamp-ganj.svg`) were made for this page. The bungalow is a drawing of no real house, and 1933 on the stamp is the year the town was founded, not the year of a real stamp.
 
 Rejected: "Sunset in netarhatt, jharkhand.jpg". It shows cedar-like trees and what look like patches of snow, which does not fit Netarhat.
 

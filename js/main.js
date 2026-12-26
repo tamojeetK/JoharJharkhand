@@ -1,5 +1,5 @@
-import { PHOTOS, PLACES, WINDOWS, TRAILS, DAK, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
-import { stamp, postmark } from './post.js';
+import { PHOTOS, PLACES, WINDOWS, TRAILS, MORE, DAK, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
+import { stamp, postmark, postcard } from './post.js';
 import { createFilm } from './film.js';
 import { thread } from './beads.js';
 import { brush } from './brush.js';
@@ -45,12 +45,12 @@ $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sheet.open &&
 /* ------------------------------------------------------------ places */
 const by = (who, lic, src) => `<a href="${/^https?:/.test(src) ? src : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(src.replace(/ /g, '_'))}">${who}</a>, <a href="${LICENCES[lic][1]}">${LICENCES[lic][0]}</a>`;
 /* one picture and its credit, from PHOTOS. sizes tells the browser how wide it will be shown. */
-const pic = (k, sizes = '(max-width:720px) 80vw, 33vw') => { const p = PHOTOS[k], f = `img/${p.file || k}`; return `<img src="${f}.webp"${p.w > 900 ? ` srcset="${f}-720.webp ${k === 'boats' ? 900 : 720}w, ${f}.webp ${p.w}w" sizes="${sizes}"` : ''} width="${p.w}" height="${p.h}" alt="${hi() ? p.altHi : p.alt}" loading="lazy" style="object-position:${p.pos || '50% 50%'}">`; };
-const credit = (k, short) => { const p = PHOTOS[k]; if (p.from) return hi() ? `${p.capHi}। ${p.fromHi} <a href="${p.src}">${p.byHi}</a>` : `${p.cap}. ${p.from} <a href="${p.src}">${p.by}</a>`; return `${short ? '' : `${hi() ? p.capHi + '।' : p.cap + '.'} `}${tx('photo', 'Photo')}: ${by(p.by, p.lic, p.src)}`; };
+const pic = (k, sizes = '(max-width:720px) 80vw, 33vw', bare) => { const p = PHOTOS[k], f = `img/${p.file || k}`, alt = bare ? '' : hi() ? p.altHi : p.alt; if (p.card) return postcard({ ...p.card, ...(hi() ? p.card.hi : {}) }, alt); return `<img src="${f}.webp"${p.w > 900 ? ` srcset="${f}-720.webp ${k === 'boats' ? 900 : 720}w, ${f}.webp ${p.w}w" sizes="${sizes}"` : ''} width="${p.w}" height="${p.h}" alt="${alt}" loading="lazy" style="object-position:${p.pos || '50% 50%'}">`; };
+const credit = (k, short) => { const p = PHOTOS[k]; if (p.card) return hi() ? `${p.capHi}।` : `${p.cap}.`; if (p.from) return hi() ? `${p.capHi}। ${p.fromHi} <a href="${p.src}">${p.byHi}</a>` : `${p.cap}. ${p.from} <a href="${p.src}">${p.by}</a>`; return `${short ? '' : `${hi() ? p.capHi + '।' : p.cap + '.'} `}${tx('photo', 'Photo')}: ${by(p.by, p.lic, p.src)}`; };
 /* the single pictures in index.html: <div data-pic="key"> with a <p class="cr"> somewhere after it */
 function drawShots() { $$('[data-pic]').forEach(e => { e.innerHTML = pic(e.dataset.pic, e.dataset.pic === 'boats' ? '100vw' : '(max-width:1000px) 92vw, 50vw'); let c = e; while (!c.nextElementSibling?.matches('.cr')) c = c.nextElementSibling || c.parentNode; c.nextElementSibling.innerHTML = credit(e.dataset.pic); }); }
 
-const spots = $('#spots'), kinds = $('#kinds'), found = $('#found');
+const spots = $('#spots'), kinds = $('#kinds'), found = $('#found'), extra = $('#extra');
 let open = 0, kind = '';
 const kindOf = k => { const x = KINDS.find(y => y[0] === k); return hi() ? x[2] : x[1]; };
 const P = i => (hi() ? { ...PLACES[i], ...PLACES[i].hi } : PLACES[i]);
@@ -62,6 +62,7 @@ function drawPlaces() {
     return `<article class="spot" id="place-${raw.id}"><div class="shot">${pic(raw.img, '(max-width:720px) 82vw, (max-width:1000px) 60vw, 56vw')}<span class="tag${raw.k[0] === 'must' ? ' must' : ''}">${kindOf(raw.k[0])}</span></div><p class="cr">${credit(raw.img)}</p>
 <h3>${p.n}</h3><p>${p.d}</p><p class="gm"><a href="#place-${raw.id}" aria-label="${tx('visitA', 'Plan a visit to {n}', { n: p.n })}">${tx('visit', 'Plan a visit')}</a></p></article>`;
   }).join('');
+  extra.innerHTML = MORE.map(([n, , d, hn, hd]) => `<li><h4>${hi() ? hn : n}</h4><p>${hi() ? hd : d} <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(n + ', Jharkhand')}" target="_blank" rel="noopener" aria-label="${tx('mapA', '{n} on Google Maps', { n: hi() ? hn : n })}">${tx('map', 'Map')}</a></p></li>`).join('');
   $('#crw').innerHTML = `${tx('photos', 'Photos')}: ` + WINDOWS.map(([n, who, lic, file, h]) => `${hi() ? h : n}, ${by(who, lic, file)}`).join('; ');
   showPlaces();
 }
@@ -77,6 +78,7 @@ function showPlaces() {
     const tall = row.map(i => PHOTOS[PLACES[i].img]).map(p => p.h > p.w), first = tall[0] !== tall[1] ? !tall[0] : wide;
     row.forEach((i, k) => { all[i].dataset.w = n === 3 ? 4 : n === 1 ? 12 : (k === 0) === first ? 7 : 5; }); if (n === 2) wide = !first;
   }
+  [...extra.children].forEach((li, i) => { li.hidden = !!kind && !MORE[i][1].split(' ').includes(kind); }); extra.parentNode.hidden = [...extra.children].every(li => li.hidden); extra.scrollLeft = 0;
   $$('button', kinds).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
 }
 /* the frame is painted on when the gallery is first reached, and again whenever it moves to another place */

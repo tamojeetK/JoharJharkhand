@@ -15,11 +15,11 @@ export function createTale({ gsap, box, still, tx, hi, pic, credit, address, pic
   function drawView(k, turn) {
     view = k; const key = views()[k], old = lens.lastElementChild;
     lens.insertAdjacentHTML('beforeend', photo(key)); const now = lens.lastElementChild; cr.innerHTML = credit(key);
-    more.innerHTML = views().length < 2 ? '' : views().map((v, n) => `<button type="button" data-view="${n}" aria-pressed="${n === k}" aria-label="${hi() ? PHOTOS[v].capHi : PHOTOS[v].cap}">${pic(v, '80px').replace(/alt="[^"]*"/, 'alt=""')}</button>`).join('');
+    more.innerHTML = views().length < 2 ? '' : views().map((v, n) => `<button type="button" data-view="${n}" aria-pressed="${n === k}" aria-label="${hi() ? PHOTOS[v].capHi : PHOTOS[v].cap}">${pic(v, '80px', true)}</button>`).join('');
     if (!old) return; const drop = () => { [...lens.children].forEach(e => e !== lens.lastElementChild && e.remove()); };
     if (!turn || still()) { drop(); return; }
     const go = () => gsap.fromTo(now, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power3.inOut', clearProps: 'clipPath', onComplete: drop });
-    now.style.clipPath = 'inset(0 0 100% 0)'; now.decode().then(go, go);   // the new picture is let down over the old one, like the warp on a loom
+    now.style.clipPath = 'inset(0 0 100% 0)'; now.decode ? now.decode().then(go, go) : go();   // the new picture is let down over the old one, like the warp on a loom
   }
   function drawText() {
     const raw = PLACES[i], p = say(i), n = next(1), M = MONTHS[hi() ? 'hi' : 'en'], first = m => [...new Intl.Segmenter(hi() ? 'hi' : 'en').segment(m)][0].segment;
@@ -27,8 +27,8 @@ export function createTale({ gsap, box, still, tx, hi, pic, credit, address, pic
     read.innerHTML = `<h2 id="h-tale" tabindex="-1">${p.n}</h2><p class="lede">${p.d}</p>
 ${p.tip ? `<section class="tip"><h3>${tx('hTip', 'Slow-life tip')}</h3><p>${p.tip}</p></section>` : ''}
 ${raw.when ? `<section><h3>${tx('hWhen', 'When to go')}</h3><p>${raw.when[hi() ? 3 : 2]}</p><div class="moons" aria-hidden="true">${M.map((m, k) => `<span${inRun(raw.when[0], raw.when[1], k + 1) ? ' class="good"' : ''}>${first(m)}</span>`).join('')}${bars.map(([a, b]) => `<i class="bar s" style="grid-column:${a}/${b + 1}"></i>`).join('')}</div></section>` : ''}
-${raw.far ? `<section><h3>${tx('hHow', 'How far')}</h3><ul class="roads">${raw.far.map(([n, k, h]) => `<li><span>${tx('from', 'From {n}', { n: hi() ? h : n })}</span><span class="way" style="--w:${(14 + k / 170 * 86).toFixed(0)}%"><i></i></span><b>${k} ${tx('km', 'km')}</b></li>`).join('')}</ul></section>` : ''}
-${raw.pair ? `<section><h3>${tx('hPair', 'Pair it with')}</h3><p class="mates">${raw.pair.map(at).map(k => `<button type="button" data-go="${k}">${pic(PLACES[k].img, '150px').replace(/alt="[^"]*"/, 'alt=""')}<span>${say(k).n}</span></button>`).join('')}</p></section>` : ''}
+${raw.far ? `<section><h3>${tx('hHow', 'How far')}</h3><ul class="roads">${raw.far.map(([n, k, h]) => `<li><span>${tx('from', 'From {n}', { n: hi() ? h : n })}</span><span class="way" style="--w:${(14 + k / 240 * 86).toFixed(0)}%"><i></i></span><b>${k} ${tx('km', 'km')}</b></li>`).join('')}</ul></section>` : ''}
+${raw.pair ? `<section><h3>${tx('hPair', 'Pair it with')}</h3><p class="mates">${raw.pair.map(at).map(k => `<button type="button" data-go="${k}">${pic(PLACES[k].img, '150px', true)}<span>${say(k).n}</span></button>`).join('')}</p></section>` : ''}
 <p class="acts"><button class="btn" type="button" data-pick></button><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(raw.n + ', Jharkhand')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a></p>
 ${n === i ? '' : `<p class="turn"><button type="button" data-go="${n}">${tx('nextP', 'Next place: {n}', { n: say(n).n })}</button></p>`}`;
     drawPick();
@@ -36,7 +36,7 @@ ${n === i ? '' : `<p class="turn"><button type="button" data-go="${n}">${tx('nex
   function drawPick() { const b = $('[data-pick]'), is = picked(PLACES[i].id); b.setAttribute('aria-pressed', is); b.textContent = is ? tx('inTrail', 'In my trail') : tx('toTrail', 'Add to my trail'); }
 
   /* the picture in the gallery that this one grows from, if it can be seen */
-  const from = () => { const e = document.querySelector(`#place-${PLACES[i].id} .shot img`), r = e?.getBoundingClientRect(); return r && r.width && r.bottom > 40 && r.top < innerHeight - 40 && r.right > 20 && r.left < innerWidth - 20 ? { e, r } : null; };
+  const from = () => { const e = document.querySelector(`#place-${PLACES[i].id} .shot > :is(img, .pc)`), r = e?.getBoundingClientRect(); return r && r.width && r.bottom > 40 && r.top < innerHeight - 40 && r.right > 20 && r.left < innerWidth - 20 ? { e, r } : null; };
   const boxOf = r => ({ left: r.left, top: r.top, width: r.width, height: r.height });
   const paper = o => `rgba(245,221,184,${o})`;
   const settle = () => { gsap.set(lens, { clearProps: 'all' }); gsap.set([read, more, cr, box, $('form')], { clearProps: 'opacity,clipPath,backgroundColor,visibility' }); };
@@ -47,7 +47,7 @@ ${n === i ? '' : `<p class="turn"><button type="button" data-go="${n}">${tx('nex
     if (push) address('pushState', id(i)); $('h2').focus({ preventScroll: true });
     if (still()) { frame(1); return; }
     const f = from(), end = lens.getBoundingClientRect();
-    if (f) { lens.style.backgroundImage = `url("${f.e.currentSrc}")`; lens.style.backgroundPosition = PHOTOS[PLACES[i].img].pos || '50% 50%'; f.e.style.visibility = 'hidden'; }   // the small copy is already loaded, so the picture never blinks
+    if (f) { if (f.e.currentSrc) lens.style.backgroundImage = `url("${f.e.currentSrc}")`; lens.style.backgroundPosition = PHOTOS[PLACES[i].img].pos || '50% 50%'; f.e.style.visibility = 'hidden'; }   // the small copy is already loaded, so the picture never blinks
     const p = { v: 0 }; frame(0);
     line = gsap.timeline({ onComplete() { settle(); if (f) f.e.style.visibility = ''; } })
       .fromTo(box, { backgroundColor: paper(0) }, { backgroundColor: paper(1), duration: 0.6, ease: 'none' }, 0.1)
