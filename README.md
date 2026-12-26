@@ -38,7 +38,7 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `js/film.js`, `film/` | The film player, its seven clips and their still pictures |
 | `js/main.js` | Language, trip finder, filters, travel passes, saved trails and scroll motion |
 | `js/climb.js`, `film/climb/` | The climb over Saranda: 41 pictures drawn on a canvas as you scroll, and the cut-outs of the first ridge |
-| `js/tale.js` | A place opened to fill the screen: the growing photo, the months, the distances and the way back |
+| `js/tale.js` | A place opened to fill the screen: the growing photo, the slow-life tip, the months, the distances and the way back |
 | `js/brush.js` | Paints the Sohrai frame round a picture: the black line first, the colour behind it |
 | `js/beads.js` | Cuts the wavy edges of the menu |
 | `js/title-hi.js` | The Hindi title as a drawing. The English one is in `index.html`, in `.lock`. Both keep their layout at every size: `--w` in `css/site.css` sets the width |

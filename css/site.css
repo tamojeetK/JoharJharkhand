@@ -233,6 +233,10 @@ html[lang=hi] .city h3{line-height:1.3;letter-spacing:0}
 .spot[data-w="7"]{grid-column:span 7}.spot[data-w="5"]{grid-column:span 5}
 .spot[data-w="12"]{grid-column:span 9}.spot[data-w="12"] .shot{height:clamp(360px,46vw,740px)}
 .shot{height:clamp(260px,30vw,480px);overflow:hidden;background:var(--leaf);border-radius:var(--r)}
+.shot{position:relative}
+/* what kind of place it is, on a paper label. Rust is kept for the ones not to miss. */
+.tag{position:absolute;left:clamp(12px,1.1vw,18px);top:clamp(12px,1.1vw,18px);padding:calc(6px + var(--up)) 13px 6px;border-radius:5px;background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;line-height:1.3}
+.tag.must{background:var(--rust);color:var(--paper)}
 .shot.kf{background:var(--mud);overflow:visible;border-radius:0}
 .shot img{width:100%;height:100%;object-fit:cover}
 .spot h3{font-size:clamp(27px,2.5vw,42px);line-height:1.12;letter-spacing:-.012em;margin-top:12px}
@@ -349,6 +353,9 @@ html[lang=hi] .tale h2{line-height:1.25;letter-spacing:0;font-size:clamp(38px,4.
 .tale .btn[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 .turn{margin-top:auto;padding-top:10px}
 .turn button{min-height:44px;border:0;background:none;padding:0;color:var(--sal);font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+/* on a laptop the button stays in reach while the page beside the photograph scrolls */
+@media(min-width:1001px){.tale .read{scroll-padding-bottom:80px}.tale .acts{position:sticky;bottom:-16px;z-index:1;background:var(--sky);box-shadow:0 -12px 14px var(--sky);padding-block:6px 20px;margin-bottom:-10px}}
+@media(min-width:1001px) and (max-height:1000px){.mates{gap:20px}.mates button{display:flex;align-items:center;gap:10px;width:auto}.mates img{flex:none;width:84px}.mates span{margin-top:0}}
 .tale form{position:absolute;right:16px;top:14px;z-index:2}
 
 /* painted walls */
@@ -495,7 +502,7 @@ html[lang=hi] .sky .river,html[lang=hi] .n-jh .too{display:none}html[lang=hi] .s
 .foot{position:relative;background:#F9BC16 url(../img/wall.webp) 50% 0/cover;color:#0B2710;overflow:clip}
 .foot .fringe{height:210px;background-size:1680px 210px;filter:drop-shadow(-14px 20px 7px #7a4d0066)}
 .foot .in{position:relative;padding:clamp(10px,1.4vw,26px) var(--gut) calc(var(--bh) + 12px)}
-.foot .bye{font-family:var(--head);color:var(--ink);font-size:clamp(50px,9.4vw,160px);line-height:1.02;letter-spacing:-.022em}
+.foot .bye{font-family:var(--head);color:var(--ink);text-wrap:balance;font-size:clamp(50px,9.4vw,160px);line-height:1.02;letter-spacing:-.022em}
 .foot .dawns{margin-top:.7em;max-width:30em}
 html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;letter-spacing:0}
 .foot .cols{display:grid;grid-template-columns:minmax(0,6fr) repeat(2,minmax(0,2fr));gap:32px;margin-top:clamp(28px,3vw,48px)}
@@ -562,7 +569,7 @@ html[lang=hi] .foot .by{font-size:clamp(23px,2.8vw,44px);line-height:1.4;-webkit
   .scenes button{min-width:44px;font-size:12px;letter-spacing:.12em}
   .scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
-  .find{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:20px}.find .btn{grid-column:1/-1;border-radius:16px;margin-top:4px}.find label{padding-inline:16px 10px}
+  .find{display:grid;grid-template-columns:1.16fr 1fr;width:100%;border-radius:20px}.find .btn{grid-column:1/-1;border-radius:16px;margin-top:4px}.find label{padding-inline:16px 10px}
   .head .chips{flex-basis:calc(100% + var(--gut)*2)}
   .pair{grid-template-columns:minmax(0,1fr);gap:48px}.city+.city{margin-top:0}.city .kf{height:clamp(300px,92vw,520px)}
   /* one row of tall photographs, pulled along with a thumb */
@@ -581,6 +588,7 @@ html[lang=hi] .foot .by{font-size:clamp(23px,2.8vw,44px);line-height:1.4;-webkit
   .fringe{height:112px;background-size:896px 112px}.foot .fringe{height:140px;background-size:1120px 140px}.shawl{background-size:100% calc(100% - 90px)}
   .sheet{background-size:auto 40px,100% 64px,auto;background-position:50% calc(100% - 12px),0 100%,0 0}
 }
+@media(max-width:374px){.find{grid-template-columns:1fr}.find label+label{border-left:0}}
 @media(max-width:720px) and (max-height:780px){html[lang=hi] .title{--up2:-.55}}
 @media(max-width:720px) and (max-height:700px){.stamp{width:19vh}.title{--up2:-.29}html[lang=hi] .title{--w:min(86vw,41vh);--up2:-.66}}
 /* phones and tablets held sideways: one low bar, a smaller stamp, and the whole landing in one view */
