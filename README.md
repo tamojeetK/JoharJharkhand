@@ -44,6 +44,7 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `js/post.js` | Draws the stamps and postmarks |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
 | `js/cave.js` | The Isko rock shelter: every figure is outlined, then filled in, and painted again when you point at it |
+| `js/home.js`, `img/baharagora*.webp` | Baharagora from above: the three state borders are sewn in while the view pulls back from the town |
 | `css/site.css` | All styles |
 | `data/` | Brush paths for the painted wall |
 | `img/`, `fonts/`, `vendor/` | Pictures, typefaces, and local copies of the libraries |
