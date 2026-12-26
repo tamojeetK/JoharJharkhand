@@ -149,7 +149,8 @@ Below the climb no picture of a place comes from the film. `img/mask-steps.webp`
 ## Drawn for this page
 
 - Combed mud behind the footer: a texture computed for this page and coloured in the gold of the title. It is not a photo of a wall.
-- Woven bands, the picture frame `img/frame.svg` and the tassels: redrawn as vectors from the Kukhna photos in the mood board. The thread is printed in a softer red than the real cloth, and the page says so.
+- The painted picture frames, `img/sohrai-*.svg`: three borders drawn for this page after a Sohrai painting the project owner supplied, which is marked maatighar.com. The half-moons with sprigs, the birds, leaves and flowers, and the deer’s striped flank with teeth and dots all come from what that painting shows. Nothing was traced or cut out of it. The painter’s name is not known to this project, and a Sohrai painter has not checked the drawings.
+- Woven bands and the tassels: redrawn as vectors from the Kukhna photos in the mood board. The thread is printed in a softer red than the real cloth, and the page says so.
 - `img/stamp.svg`: from the project owner's own Figma design "4Redone". Its five smallest lines were set again in Plus Jakarta Sans.
 - Khovar, Paitkar and Jadopatia signs, and the small stamps on the postcards: drawn for this page. They stand for each craft and are not copies of real works.
 - The menu: wavy gold labels on one line, after a picture the project owner found on Pinterest. Nothing was copied from it.

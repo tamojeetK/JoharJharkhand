@@ -2,7 +2,7 @@ import { PHOTOS, PLACES, WINDOWS, TRAILS, DAK, YEAR, FAR, KINDS, MONTHS, LICENCE
 import { stamp, postmark } from './post.js';
 import { createFilm } from './film.js';
 import { thread } from './beads.js';
-import { sew } from './sew.js';
+import { brush } from './brush.js';
 import { createTale } from './tale.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
@@ -65,7 +65,7 @@ function drawPlaces() {
   showPlaces();
 }
 /* rows of two and three in turn, each row one height. In a pair the taller photograph takes the narrow side.
-   The chosen place wears the woven frame. */
+   The chosen place wears the painted frame. */
 function showPlaces() {
   const all = $$('.spot', spots), on = [];
   all.forEach((s, i) => { s.hidden = !!kind && !PLACES[i].k.includes(kind); s.classList.toggle('on', i === open); $('.shot', s).classList.toggle('kf', i === open); if (!s.hidden) on.push(i); });
@@ -78,13 +78,13 @@ function showPlaces() {
   }
   $$('button', kinds).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
 }
-/* the frame is woven on when the gallery is first reached, and again whenever it moves to another place */
+/* the frame is painted on when the gallery is first reached, and again whenever it moves to another place */
 let worn = null, reached = true;
 function dress(el) {
-  const name = PLACES[open].id; if (calm.matches || !reached) { if (!reached) sew(el)(0); return; } if (worn === name) return; worn = name;
-  $$('.sewing', spots).forEach(e => sew(e)(1)); weaveFrame(el, 1.3);
+  const name = PLACES[open].id; if (calm.matches || !reached) { if (!reached) brush(el)(0); return; } if (worn === name) return; worn = name;
+  $$('.wet', spots).forEach(e => brush(e)(1)); paintFrame(el, 1.3);
 }
-function weaveFrame(el, seconds, delay = 0) { const set = sew(el), p = { v: 0 }; set(0); return gsap.to(p, { v: 1, duration: seconds, delay, ease: 'power1.inOut', onUpdate: () => set(p.v) }); }
+function paintFrame(el, seconds, delay = 0) { const set = brush(el), p = { v: 0 }; set(0); return gsap.to(p, { v: 1, duration: seconds, delay, ease: 'power1.inOut', onUpdate: () => set(p.v) }); }
 function setKind(k) { kind = k; if (k && !PLACES[open].k.includes(k)) open = PLACES.findIndex(p => p.k.includes(k)); showPlaces(); spots.scrollLeft = 0; }
 kinds.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setKind(b.dataset.k); found.textContent = ''; pickMonth(0); ScrollTrigger.refresh(); } });
 
@@ -134,7 +134,7 @@ $('#cities').addEventListener('click', e => {
   goTo(phone.matches ? spots : s, () => {}); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
 });
 function drawDak() {
-  $('#dak').innerHTML = DAK.map(([k, n, h]) => `<figure><div class="kf">${pic(k, '(max-width:1000px) 50vw, 24vw')}</div><figcaption><b>${hi() ? h : n}</b><p class="cr">${credit(k)}</p></figcaption></figure>`).join('');
+  $('#dak').innerHTML = DAK.map(([k, n, h], i) => `<figure><div class="kf${i ? ' flank' : ''}">${pic(k, '(max-width:1000px) 50vw, 24vw')}</div><figcaption><b>${hi() ? h : n}</b><p class="cr">${credit(k)}</p></figcaption></figure>`).join('');
 }
 
 /* ------------------------------------------------------------ travel passes */
@@ -292,12 +292,12 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
 
   /* the postcards are dropped on the page, and the first pass falls open when you reach it */
   gsap.from('.dak figure', { y: -70, rotation: i => (i ? 16 : -14), autoAlpha: 0, duration: 0.8, stagger: 0.18, ease: 'back.out(1.3)', clearProps: 'all', scrollTrigger: { trigger: '.dak', start: 'top 80%', once: true } });
-  const dak = $$('.dak .kf'); dak.forEach(e => sew(e)(0)); undo.push(() => dak.forEach(e => sew(e)(1)));
-  ScrollTrigger.create({ trigger: '.dak', start: 'top 80%', once: true, onEnter: () => dak.forEach((e, i) => weaveFrame(e, 1.5, 0.45 + i * 0.25)) });
+  const dak = $$('.dak .kf'); dak.forEach(e => brush(e)(0)); undo.push(() => dak.forEach(e => brush(e)(1)));
+  ScrollTrigger.create({ trigger: '.dak', start: 'top 80%', once: true, onEnter: () => dak.forEach((e, i) => paintFrame(e, 1.5, 0.45 + i * 0.25)) });
 
   /* the frames round the single photographs follow your scrolling, as the shawl does */
   $$('.kf[data-pic]').forEach(e => {
-    const set = sew(e), p = { v: 0 }; set(0); undo.push(() => set(1));
+    const set = brush(e), p = { v: 0 }; set(0); undo.push(() => set(1));
     gsap.to(p, { v: 1, ease: 'none', onUpdate: () => set(p.v), scrollTrigger: { trigger: e, start: 'top 90%', end: 'top 38%', scrub: 0.5 } });
   });
   trailsEl.classList.add('shut'); const fall = () => trailsEl.classList.remove('shut'); undo.push(fall);
@@ -313,7 +313,7 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   }
 
   /* photographs drop like warp threads */
-  reached = false; worn = null; sew($('.shot.kf', spots))(0); const reach = () => { reached = true; dress($('.spot.on .shot', spots)); }; undo.push(reach);
+  reached = false; worn = null; brush($('.shot.kf', spots))(0); const reach = () => { reached = true; dress($('.spot.on .shot', spots)); }; undo.push(reach);
   ScrollTrigger.create({ trigger: spots, start: 'top 62%', once: true, onEnter: reach });
   gsap.from($$('.shot', spots), { clipPath: phone.matches ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)', duration: 1.1, stagger: 0.08, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: spots, start: 'top 82%', once: true } });
 

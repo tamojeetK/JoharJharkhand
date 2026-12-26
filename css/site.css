@@ -17,6 +17,8 @@
   --gut:clamp(18px,3.6vw,56px);
   --sect:clamp(68px,8vw,128px);
   --yarn:#FFFDF6;    /* the white thread of the Kukhna cloth */
+  --mud:#F5DDB8;     /* the wall a Sohrai border is painted on */
+  --r:clamp(8px,.85vw,14px); /* the corners of a picture that has no frame */
   --out:cubic-bezier(.16,1,.3,1);
   --head:Gloock,"Rozha Few",Georgia,serif;
   --name:"Playfair Display","Rozha Few",Georgia,serif;
@@ -59,15 +61,20 @@ p{text-wrap:pretty}
 .cr{font-size:12.5px;line-height:1.4;margin-top:10px;max-width:58ch;color:var(--soft);text-wrap:pretty}
 .wrap.cr{max-width:calc(58ch + 2*var(--gut))}
 
-/* the woven frame: a Kukhna border turned round the four sides of a picture. --f is its width. */
-.kf{--f:clamp(16px,2.1vw,30px);position:relative;border:var(--f) solid #0000;background:var(--yarn)}
-.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid #0000;border-image:url(../img/frame.svg) 40/var(--f) round;pointer-events:none}
-/* half made: --sa is how far the two long threads have run, --sb the two that follow them (js/sew.js) */
-.kf.sewing::after{--t:linear-gradient(#000 0 0);-webkit-mask:var(--t) 0 0/var(--sa) var(--f) no-repeat,var(--t) 100% 0/var(--f) var(--sb) no-repeat,var(--t) 100% 100%/var(--sa) var(--f) no-repeat,var(--t) 0 100%/var(--f) var(--sb) no-repeat;mask:var(--t) 0 0/var(--sa) var(--f) no-repeat,var(--t) 100% 0/var(--f) var(--sb) no-repeat,var(--t) 100% 100%/var(--sa) var(--f) no-repeat,var(--t) 0 100%/var(--f) var(--sb) no-repeat}
+/* the painted frame: a Sohrai border on mud, round the four sides of a picture. --f is its width.
+   Three designs, each in two layers: the colours, and the black line that goes over them. */
+.kf{--f:clamp(18px,2.4vw,38px);--fc:url(../img/sohrai-moons-colour.svg);--fl:url(../img/sohrai-moons-line.svg);position:relative;border:var(--f) solid #0000;background:var(--mud)}
+.kf.vine{--fc:url(../img/sohrai-vine-colour.svg);--fl:url(../img/sohrai-vine-line.svg)}
+.kf.flank{--fc:url(../img/sohrai-flank-colour.svg);--fl:url(../img/sohrai-flank-line.svg)}
+.kf::before,.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid #0000;border-image:var(--fl) 60/var(--f) round;pointer-events:none}
+.kf::before{border-image-source:var(--fc)}
+/* half painted: --la and --lb are how far the line has run along the first side it meets and the next, --ca and --cb the colour behind it (js/brush.js) */
+.kf.wet::before{--go:var(--ca);--on:var(--cb)}.kf.wet::after{--go:var(--la);--on:var(--lb)}
+.kf.wet::before,.kf.wet::after{--t:#000 calc(100% - 26px),#0000;-webkit-mask:linear-gradient(90deg,var(--t)) 0 0/var(--go) var(--f) no-repeat,linear-gradient(var(--t)) 100% 0/var(--f) var(--on) no-repeat,linear-gradient(270deg,var(--t)) 100% 100%/var(--go) var(--f) no-repeat,linear-gradient(0deg,var(--t)) 0 100%/var(--f) var(--on) no-repeat;mask:linear-gradient(90deg,var(--t)) 0 0/var(--go) var(--f) no-repeat,linear-gradient(var(--t)) 100% 0/var(--f) var(--on) no-repeat,linear-gradient(270deg,var(--t)) 100% 100%/var(--go) var(--f) no-repeat,linear-gradient(0deg,var(--t)) 0 100%/var(--f) var(--on) no-repeat}
 .kf img{width:100%;height:100%;object-fit:cover}
-/* and the same border laid straight across the page, between the film and the first words */
+/* a Kukhna border laid straight across the page, between the film and the first words */
 .selv{background:var(--yarn);padding-block:clamp(9px,1vw,14px);overflow:hidden}
-.selv .band,.pano .band{--h:clamp(38px,4vw,58px)}
+.selv .band{--h:clamp(38px,4vw,58px)}
 
 /* a bank of mist softens the edge where one part of the page meets the next.
    The picture is only a mask, so the mist takes whatever colour the ground has there. */
@@ -164,9 +171,9 @@ html[lang=hi] :is(.yes,.scenes button){letter-spacing:.02em;font-size:14px}
 .dak figure{width:min(55%,410px);background:var(--yarn);padding:0 0 12px;box-shadow:0 1px 1px #143a1b26,0 14px 26px -10px #143a1b59;rotate:-3.5deg;transition:rotate .5s var(--out),translate .5s var(--out)}
 .dak figure+figure{rotate:4deg;margin:44px 0 -44px -5%}
 .dak figure:hover{rotate:0deg;translate:0 -6px;z-index:1}
-.dak .kf{--f:clamp(13px,1.35vw,20px);aspect-ratio:1/1}
+.dak .kf{--f:clamp(15px,1.6vw,24px);aspect-ratio:1/1}
 .dak figcaption{padding:0 clamp(12px,1.3vw,18px)}
-.dak figcaption b{display:block;font-family:var(--name);font-weight:600;font-size:clamp(16px,1.35vw,21px);line-height:1.2;margin-top:4px}
+.dak figcaption b{display:block;font-family:var(--name);font-weight:600;font-size:clamp(16px,1.35vw,21px);line-height:1.2;margin-top:10px}
 .dak .cr{margin-top:5px;font-size:12px}
 
 /* greeting: three scripts, one word */
@@ -181,10 +188,10 @@ html[lang=hi] .greet .big{line-height:1.6;letter-spacing:0;font-size:clamp(26px,
 .greet .big img{display:inline-block;height:.94em;width:2.1em;object-fit:cover;vertical-align:-.16em;margin-inline:.06em;border-radius:.47em}
 .greet .lede{margin-top:1.3em}.greet .btn{margin-top:22px}
 
-/* two cities, side by side in woven frames: the elder wide, the younger tall */
+/* two cities, side by side in painted frames: the elder wide, the younger tall */
 .cities{padding-bottom:var(--sect)}
 .pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,72px);align-items:start}
-.city .kf{height:clamp(360px,45vw,700px)}
+.city .kf{--f:clamp(20px,2.9vw,46px);height:clamp(360px,45vw,700px)}
 .city+.city{margin-top:clamp(0px,7vw,120px)}
 .city h3{font-family:var(--head);font-weight:400;font-size:clamp(38px,4.4vw,74px);line-height:1;letter-spacing:-.02em}
 html[lang=hi] .city h3{line-height:1.3;letter-spacing:0}
@@ -216,8 +223,8 @@ html[lang=hi] .city h3{line-height:1.3;letter-spacing:0}
 .spot:is([data-w="7"],[data-w="5"]) .shot{height:clamp(320px,39vw,620px)}
 .spot[data-w="7"]{grid-column:span 7}.spot[data-w="5"]{grid-column:span 5}
 .spot[data-w="12"]{grid-column:span 9}.spot[data-w="12"] .shot{height:clamp(360px,46vw,740px)}
-.shot{height:clamp(260px,30vw,480px);overflow:hidden;background:var(--leaf)}
-.shot.kf{background:var(--yarn);overflow:visible}
+.shot{height:clamp(260px,30vw,480px);overflow:hidden;background:var(--leaf);border-radius:var(--r)}
+.shot.kf{background:var(--mud);overflow:visible;border-radius:0}
 .shot img{width:100%;height:100%;object-fit:cover}
 .spot h3{font-size:clamp(27px,2.5vw,42px);line-height:1.12;letter-spacing:-.012em;margin-top:12px}
 .spot h3:focus{outline:none}
@@ -266,7 +273,7 @@ html[lang=hi] .spot h3{line-height:1.4;letter-spacing:0;font-size:clamp(25px,2.3
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#143a1b00 55%,#143a1b2e)}
 .cards li:nth-child(even) .card::after{background:linear-gradient(90deg,#143a1b2e,#143a1b00 45%)}
 .cards li:last-child:nth-child(odd) .card::after{background:none}
-.face{position:relative;aspect-ratio:1/.94;margin:9px 12px 0;overflow:hidden}
+.face{position:relative;aspect-ratio:1/.94;margin:9px 12px 0;overflow:hidden;border-radius:calc(var(--r)*.6)}
 .face img{width:100%;height:100%;object-fit:cover}
 .card h3{font-size:clamp(20px,1.65vw,26px)}
 .card .say{padding:15px 18px 20px}
@@ -295,18 +302,18 @@ html[lang=hi] .back p{font-size:calc(var(--w)*.062);line-height:1.5}
 .kept .own{margin:6px 0 0}.kept .own li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0;border:0}
 .kept .own button{min-height:44px;border:0;background:none;padding:0;color:var(--sal);font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 
-/* a place opened up: its photograph on the left, the page about it on the right, one woven frame round both (js/tale.js) */
-.tale{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;overflow:visible;color:var(--ink);--f:clamp(15px,1.9vw,28px)}
+/* a place opened up: its photograph on the left, the page about it on the right, one painted frame round both (js/tale.js) */
+.tale{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;overflow:visible;color:var(--ink);--f:clamp(15px,2.2vw,36px)}
 .tale::backdrop{background:none}
 .tale .leaf{height:100%;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
 .tale .view{display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative}
 .tale .lens{position:relative;overflow:hidden;background-size:cover}
 .tale .lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tale .cr{margin:0;padding:9px 16px 10px;max-width:none}
+.tale .cr{grid-row:2;margin:0;padding:9px 16px 10px;max-width:none}
 .tale .more{position:absolute;left:18px;bottom:58px;display:flex;gap:10px}
-.more button{width:68px;height:68px;padding:3px;border:0;background:var(--yarn);transition:background-color .25s}
+.more button{width:68px;height:68px;padding:3px;border:0;border-radius:11px;background:var(--yarn);transition:background-color .25s}
 .more button[aria-pressed=true]{background:var(--gold)}
-.more img{display:block;width:100%;height:100%;object-fit:cover}
+.more img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
 .tale .read{overflow:auto;overscroll-behavior:contain;background:var(--sky);display:flex;flex-direction:column;padding:clamp(66px,8vh,120px) clamp(24px,3.6vw,64px) 16px}
 .tale h2{font-size:clamp(34px,4.5vw,84px);line-height:1;letter-spacing:-.018em;outline:none}
 html[lang=hi] .tale h2{line-height:1.25;letter-spacing:0;font-size:clamp(38px,4.2vw,74px)}
@@ -325,7 +332,7 @@ html[lang=hi] .tale h2{line-height:1.25;letter-spacing:0;font-size:clamp(38px,4.
 .roads b{white-space:nowrap}
 .mates{display:flex;gap:16px;margin-top:8px!important}
 .mates button{border:0;background:none;padding:0;text-align:left;color:var(--sal);font-weight:700;width:min(46%,152px)}
-.mates img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.mates img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px}
 .mates span{display:block;margin-top:6px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 .mates button:hover span,.turn button:hover{text-decoration-thickness:2.5px}
 .tale .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:clamp(20px,2.7vh,38px)}
@@ -389,7 +396,7 @@ html[lang=hi] .walls.scrolly .wallpic h2{font-size:clamp(36px,6vw,100px);line-he
 .shawl{overflow-x:clip}
 .shawl+.cr{margin-bottom:clamp(44px,5vw,80px)}
 .made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px)}
-.made .pic{aspect-ratio:4/5;overflow:hidden}
+.made .pic{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r)}
 .made .pic img{width:100%;height:100%;object-fit:cover}
 .made .cr{margin:8px 0 16px}
 .made h3+p{margin-top:4px}
@@ -398,9 +405,10 @@ html[lang=hi] .walls.scrolly .wallpic h2{font-size:clamp(36px,6vw,100px);line-he
 .more li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-content:start}
 .more svg{grid-row:1/3;width:clamp(58px,5.4vw,84px);height:auto;fill:none}
 
-/* the boats at Maithon run the whole width, sewn in between two borders */
-.pano{background:var(--yarn);padding-block:clamp(9px,1vw,14px)}
-.pano .shot{height:clamp(400px,50vw,860px);margin-block:clamp(9px,1vw,14px)}
+/* the boats at Maithon run the whole width, between two painted borders */
+.pano{background:var(--mud)}
+.pano .band{--b:url(../img/sohrai-band.svg);--h:clamp(40px,4.4vw,70px)}
+.pano .shot{height:clamp(400px,50vw,860px);border-radius:0}
 /* year */
 .pano-cr{margin-bottom:var(--sect)}
 .year{padding-block:0 var(--sect)}
@@ -473,7 +481,7 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 }
 /* an opened place on phones and upright tablets: the photograph above, the page under it */
 @media(max-width:1000px) and (max-aspect-ratio:11/10){
-  .tale .leaf{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}.tale .view{flex:none;height:min(58svh,92vw)}.tale .cr{background:var(--yarn)}.tale .more{left:14px}.more button{width:58px;height:58px}
+  .tale .leaf{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}.tale .view{flex:none;height:min(58svh,92vw)}.tale .cr{background:var(--mud)}.tale .more{left:14px}.more button{width:58px;height:58px}
   .tale .read{flex:1 0 auto;overflow:visible;padding:24px clamp(18px,4.6vw,44px) 26px}.turn{margin-top:14px}
   /* small enough that the name never runs under Close as the page scrolls */
   .tale h2{font-size:min(9.3vw,max(42px,4.9vw))}html[lang=hi] .tale h2{font-size:min(10.4vw,max(38px,4.2vw))}
