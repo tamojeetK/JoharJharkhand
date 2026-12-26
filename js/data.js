@@ -46,44 +46,57 @@ export const PHOTOS = {
 
 /* The places, in the order they are listed. img is a key from PHOTOS, k the filters it answers to.
    The rest shows when a place is opened, and anything left out is not shown: when is the first and last good month and a
-   sentence, far the distances by road in km, pair the places to go on to, more extra photos. Sources are in SOURCES.md. */
+   sentence, tip the slow-life tip, far the distances by road in km, pair the places to go on to, more extra photos.
+   The first filter in k is also the label on the photograph. Sources are in SOURCES.md. */
 export const PLACES = [
-  { id: 'hundru', n: 'Hundru Falls', img: 'hundru', k: ['falls'], d: 'The Subarnarekha river drops 98\u00a0m here, one of the tallest falls in Jharkhand.',
-    when: [10, 3, 'Ranchi and the country around it are at their best from October to March.', 'राँची और आसपास का इलाक़ा अक्टूबर से मार्च तक सबसे अच्छा रहता है।'], far: [['Ranchi', 45, 'राँची']], pair: ['dassam', 'patratu'], more: ['gorge'],
-    hi: { n: 'हुंडरू जलप्रपात', d: 'यहाँ स्वर्णरेखा नदी 98\u00a0मीटर नीचे गिरती है। यह झारखंड के सबसे ऊँचे झरनों में है।' } },
-  { id: 'netarhat', n: 'Netarhat', img: 'pines', k: ['hills'], d: 'People call it the Queen of Chotanagpur. It sits at about 3,500\u00a0ft and stays cool all year. Be at Magnolia Point for sunset.',
-    when: [1, 12, 'Any month. It stays cool all year up here.', 'किसी भी महीने। यहाँ साल भर ठंडक रहती है।'], far: [['Ranchi', 150, 'राँची']], pair: ['betla'], more: ['sunset', 'avenue'],
-    hi: { n: 'नेतरहाट', d: 'लोग इसे छोटानागपुर की रानी कहते हैं। यह लगभग 3,500\u00a0फ़ीट की ऊँचाई पर है और साल भर ठंडा रहता है। सूर्यास्त के समय मैगनोलिया पॉइंट पर रहिए।' } },
-  { id: 'maithon', n: 'Maithon Lake', img: 'maithon', k: ['hills'], d: 'The wide reservoir behind Maithon Dam, about 45\u00a0km from Dhanbad by road. Go out on a painted boat.',
-    when: [10, 2, 'The winter months, October to February, are the pleasant ones.', 'सर्दियों के महीने, अक्टूबर से फ़रवरी, सबसे सुहाने रहते हैं।'], far: [['Dhanbad', 45, 'धनबाद']], pair: ['parasnath'], more: ['boats'],
-    hi: { n: 'मैथन झील', d: 'मैथन बाँध के पीछे फैला बड़ा जलाशय, धनबाद से सड़क के रास्ते क़रीब 45\u00a0किमी। रंगीन नाव में सैर कीजिए।' } },
-  { id: 'patratu', n: 'Patratu Valley', img: 'patratu', k: ['hills'], d: 'The valley road folds back on itself through the forest, down towards the reservoir. It is about 40\u00a0km from Ranchi.',
-    when: [10, 3, 'Ranchi and the country around it are at their best from October to March.', 'राँची और आसपास का इलाक़ा अक्टूबर से मार्च तक सबसे अच्छा रहता है।'], far: [['Ranchi', 40, 'राँची']], pair: ['lake', 'hundru'],
-    hi: { n: 'पतरातू घाटी', d: 'घाटी की सड़क जंगल में बार-बार मुड़ती हुई जलाशय की ओर उतरती है। यह राँची से लगभग 40\u00a0किमी दूर है।' } },
-  { id: 'lake', n: 'Patratu Lake', img: 'lake', k: ['hills'], d: 'The reservoir at the foot of the valley road. Boats wait along the shore.',
-    when: [10, 3, 'Ranchi and the country around it are at their best from October to March.', 'राँची और आसपास का इलाक़ा अक्टूबर से मार्च तक सबसे अच्छा रहता है।'], pair: ['patratu', 'hundru'],
-    hi: { n: 'पतरातू झील', d: 'घाटी की सड़क के नीचे का जलाशय। किनारे पर नावें खड़ी रहती हैं।' } },
-  { id: 'dassam', n: 'Dassam Falls', img: 'dassam', k: ['falls'], d: 'The Kanchi river drops about 44\u00a0m over broken rock. It is roughly 40\u00a0km from Ranchi, and fullest from July to September.',
-    when: [7, 9, 'It is fullest in the monsoon, from July to September.', 'बरसात में, जुलाई से सितंबर तक, पानी सबसे ज़्यादा रहता है।'], far: [['Ranchi', 40, 'राँची']], pair: ['hundru', 'patratu'],
-    hi: { n: 'दशम जलप्रपात', d: 'काँची नदी यहाँ लगभग 44\u00a0मीटर नीचे टूटी चट्टानों पर गिरती है। यह राँची से क़रीब 40\u00a0किमी दूर है। जुलाई से सितंबर तक पानी सबसे ज़्यादा रहता है।' } },
-  { id: 'dalma', n: 'Dalma', img: 'dalma', k: ['wild', 'hills'], d: 'An elephant sanctuary since 1975, about 30\u00a0km from Jamshedpur. Look up as well, because giant squirrels live in these trees.',
-    when: [10, 2, 'The Jamshedpur area is at its best from October to February.', 'जमशेदपुर का इलाक़ा अक्टूबर से फ़रवरी तक सबसे अच्छा रहता है।'], far: [['Jamshedpur', 30, 'जमशेदपुर'], ['Ranchi', 100, 'राँची']], pair: ['ghatshila'], more: ['track'],
-    hi: { n: 'दलमा', d: '1975 से हाथियों का अभयारण्य, जमशेदपुर से लगभग 30\u00a0किमी दूर। ऊपर भी देखिए, इन पेड़ों पर विशाल गिलहरियाँ रहती हैं।' } },
-  { id: 'maluti', n: 'Maluti', img: 'maluti', k: ['temples'], d: 'This village in Dumka district once had 108 terracotta temples. 72 are still standing.',
+  { id: 'hundru', n: 'Hundru Falls', img: 'hundru', k: ['must', 'falls'], d: 'The Subarnarekha runs out of plateau here. Next stop, 98\u00a0m down. It is one of the tallest falls in Jharkhand.',
+    when: [10, 3, 'October to March, when Ranchi and the country around it are at their best.', 'अक्टूबर से मार्च, जब राँची और आसपास का इलाक़ा सबसे अच्छा रहता है।'], far: [['Ranchi', 45, 'राँची']], pair: ['dassam', 'patratu'], more: ['gorge'],
+    tip: 'Stay longer than the photo takes. Find a flat rock, sit down, and let the river do the talking.',
+    hi: { n: 'हुंडरू जलप्रपात', d: 'यहाँ पठार ख़त्म हो जाता है, स्वर्णरेखा नहीं रुकती। वह सीधे 98\u00a0मीटर नीचे उतरती है। यह झारखंड के सबसे ऊँचे झरनों में है।', tip: 'फ़ोटो खींचकर मत लौटिए। कोई सपाट चट्टान ढूँढिए, बैठिए, और नदी को बोलने दीजिए।' } },
+  { id: 'netarhat', n: 'Netarhat', img: 'pines', k: ['must', 'slow'], d: 'At about 3,500\u00a0ft, the Queen of Chotanagpur keeps her cool all year. Sunset is at Magnolia Point. Don’t be late.',
+    when: [1, 12, 'Any month you like. It stays cool all year up here, so pack a shawl.', 'जिस महीने मन करे। यहाँ साल भर ठंडक रहती है, शॉल साथ रखिए।'], far: [['Ranchi', 150, 'राँची']], pair: ['betla'], more: ['sunset', 'avenue'],
+    tip: 'Set the alarm. Watch the sun come up from Hotel Prabhat Vihar with a hot masala chai, then take a slow walk through the pear orchards.',
+    hi: { n: 'नेतरहाट', d: 'छोटानागपुर की रानी लगभग 3,500\u00a0फ़ीट की ऊँचाई पर बैठी है, और मिज़ाज साल भर ठंडा रहता है। सूर्यास्त मैगनोलिया पॉइंट पर है। देर मत कीजिएगा।', tip: 'अलार्म लगाइए। होटल प्रभात विहार से गरम मसाला चाय के साथ सूरज को निकलते देखिए, फिर नाशपाती के बाग़ों में आराम से टहलिए।' } },
+  { id: 'maithon', n: 'Maithon Lake', img: 'maithon', k: ['slow'], d: 'First came the dam, then the wide lake behind it, then the painted boats. Go out on one. It is about 45\u00a0km from Dhanbad by road.',
+    when: [10, 2, 'October to February. Winter is the pleasant time to be out on the water.', 'अक्टूबर से फ़रवरी। पानी पर निकलने के लिए सर्दियाँ सबसे सुहानी हैं।'], far: [['Dhanbad', 45, 'धनबाद']], pair: ['parasnath'], more: ['boats'],
+    tip: 'Pick the boat with the most flowers on it, and ask to go the long way round.',
+    hi: { n: 'मैथन झील', d: 'पहले बाँध बना, फिर उसके पीछे यह बड़ी झील, और फिर आईं रंगीन नावें। एक में बैठकर देखिए। धनबाद से सड़क के रास्ते क़रीब 45\u00a0किमी।', tip: 'वह नाव चुनिए जिस पर सबसे ज़्यादा फूल हों, और कहिए कि लंबा चक्कर लगाए।' } },
+  { id: 'patratu', n: 'Patratu Valley', img: 'patratu', k: ['falls'], d: 'This road refuses to go straight. It folds back on itself through the forest, all the way down to the reservoir. About 40\u00a0km from Ranchi.',
+    when: [10, 3, 'October to March, windows down. Ranchi and the country around it are at their best then.', 'अक्टूबर से मार्च, गाड़ी की खिड़कियाँ खोलकर। राँची और आसपास का इलाक़ा तब सबसे अच्छा रहता है।'], far: [['Ranchi', 40, 'राँची']], pair: ['lake', 'hundru'],
+    tip: 'Leave Ranchi around four with some hot dhuska, the city’s fried snack of rice and lentils. Then let the evening come down over the reservoir.',
+    hi: { n: 'पतरातू घाटी', d: 'इस सड़क को सीधा चलना पसंद नहीं। जंगल के बीच बार-बार मुड़ती हुई यह जलाशय तक उतरती है। राँची से लगभग 40\u00a0किमी।', tip: 'शाम चार बजे के आसपास राँची से गरम धुस्का साथ लेकर निकलिए। यह चावल और दाल से बना वहाँ का मशहूर तला नाश्ता है। फिर जलाशय पर शाम को उतरते देखिए।' } },
+  { id: 'lake', n: 'Patratu Lake', img: 'lake', k: ['slow'], d: 'This is where all those bends were taking you. The reservoir sits at the foot of the valley road, and boats wait along the shore.',
+    when: [10, 3, 'October to March, like the valley above it.', 'अक्टूबर से मार्च, ऊपर वाली घाटी की तरह।'], pair: ['patratu', 'hundru'],
+    tip: 'Take the bends first and the boat second. The lake is your reward for the driving.',
+    hi: { n: 'पतरातू झील', d: 'वे सारे मोड़ आपको यहीं ला रहे थे। घाटी की सड़क के नीचे यह जलाशय है, और किनारे पर नावें इंतज़ार करती हैं।', tip: 'पहले मोड़, फिर नाव। इतनी ड्राइव के बाद झील आपका इनाम है।' } },
+  { id: 'dassam', n: 'Dassam Falls', img: 'dassam', k: ['falls'], d: 'The Kanchi river takes the rocky way down, about 44\u00a0m of it. It is roughly 40\u00a0km from Ranchi, and at its fullest from July to September.',
+    when: [7, 9, 'July to September. The monsoon fills it up, and loud is the whole point.', 'जुलाई से सितंबर। बरसात इसे भर देती है, और असली मज़ा इसी शोर में है।'], far: [['Ranchi', 40, 'राँची']], pair: ['hundru', 'patratu'],
+    tip: 'Come in the rains, keep well back from the edge, and just listen.',
+    hi: { n: 'दशम जलप्रपात', d: 'काँची नदी ने नीचे जाने के लिए पथरीला रास्ता चुना, लगभग 44\u00a0मीटर का। यह राँची से क़रीब 40\u00a0किमी दूर है, और जुलाई से सितंबर तक सबसे भरा रहता है।', tip: 'बरसात में आइए, किनारे से दूर रहिए, और बस सुनिए।' } },
+  { id: 'dalma', n: 'Dalma', img: 'dalma', k: ['wild'], d: 'You came for the elephants. The giant squirrels upstairs would like a word. A sanctuary since 1975, about 30\u00a0km from Jamshedpur.',
+    when: [10, 2, 'October to February, when the Jamshedpur area is at its best.', 'अक्टूबर से फ़रवरी, जब जमशेदपुर का इलाक़ा सबसे अच्छा रहता है।'], far: [['Jamshedpur', 30, 'जमशेदपुर'], ['Ranchi', 100, 'राँची']], pair: ['ghatshila'], more: ['track'],
+    tip: 'Walk slowly and keep looking up. End the day at Dimna Lake, at the foot of these hills, with nothing planned after it.',
+    hi: { n: 'दलमा', d: 'आप हाथी देखने आए हैं, पर ऊपर पेड़ों पर विशाल गिलहरियाँ भी रहती हैं। उनसे भी मिलिए। 1975 से अभयारण्य, जमशेदपुर से लगभग 30\u00a0किमी।', tip: 'धीरे चलिए और ऊपर देखते रहिए। शाम इन्हीं पहाड़ियों के नीचे डिमना झील पर बिताइए, और उसके बाद का कोई काम मत रखिए।' } },
+  { id: 'maluti', n: 'Maluti', img: 'maluti', k: ['art'], d: 'This one village in Dumka district once had 108 terracotta temples. 72 are still holding on.',
     far: [['Dumka', 55, 'दुमका']],
-    hi: { n: 'मलूटी', d: 'दुमका ज़िले के इस गाँव में कभी टेराकोटा के 108 मंदिर थे। इनमें से 72 आज भी खड़े हैं।' } },
-  { id: 'parasnath', n: 'Parasnath', img: 'parasnath', k: ['hills'], d: 'Cloud drifts over these forested slopes in the rains. Open terrain data puts the top at about 1,375\u00a0m.',
-    when: [10, 3, 'October to March is the best time in this district.', 'इस ज़िले में घूमने का सबसे अच्छा समय अक्टूबर से मार्च है।'], far: [['Giridih', 35, 'गिरिडीह']], pair: ['maithon'],
-    hi: { n: 'पारसनाथ', d: 'बरसात में इन जंगल भरी ढलानों पर बादल तैरते हैं। ऊँचाई के खुले आँकड़ों में चोटी लगभग 1,375\u00a0मीटर है।' } },
-  { id: 'betla', n: 'Betla', img: 'betla', k: ['wild'], d: 'A national park of about 232\u00a0sq km, with elephants, sloth bears and more than 200 species of birds.',
-    when: [11, 3, 'The park is at its best from November to March.', 'उद्यान नवंबर से मार्च तक सबसे अच्छा रहता है।'], far: [['Daltonganj', 25, 'डाल्टनगंज'], ['Ranchi', 170, 'राँची']], pair: ['netarhat'],
-    hi: { n: 'बेतला', d: 'लगभग 232\u00a0वर्ग किमी का राष्ट्रीय उद्यान। यहाँ हाथी, भालू और पक्षियों की 200 से ज़्यादा प्रजातियाँ हैं।' } },
-  { id: 'isko', n: 'Isko', img: 'museum', k: ['painted'], d: 'Ancient paintings cover 30\u00a0m of a rock shelter here: bison, deer, frogs and patterns no one has deciphered. Sohrai wall art is believed to have grown out of them.',
-    when: [10, 11, 'Walls are painted again for Sohrai, in October and November.', 'सोहराई के लिए अक्टूबर और नवंबर में दीवारें फिर से रंगी जाती हैं।'], far: [['Hazaribagh', 32, 'हज़ारीबाग']], more: ['cave', 'isko', 'painting'],
-    hi: { n: 'इस्को', d: 'यहाँ की शैल गुफा में 30\u00a0मीटर तक प्राचीन चित्र बने हैं: बाइसन, हिरण, मेंढक और ऐसी आकृतियाँ जिन्हें कोई पढ़ नहीं पाया। माना जाता है कि सोहराई कला इन्हीं से निकली।' } },
-  { id: 'ghatshila', n: 'Ghatshila', img: 'ghatshila', k: ['falls'], d: 'A riverside town on the Subarnarekha, about 45\u00a0km from Jamshedpur by road. The forest hides small waterfalls like this one.',
-    when: [10, 2, 'The Jamshedpur area is at its best from October to February.', 'जमशेदपुर का इलाक़ा अक्टूबर से फ़रवरी तक सबसे अच्छा रहता है।'], far: [['Jamshedpur', 45, 'जमशेदपुर']], pair: ['dalma'],
-    hi: { n: 'घाटशिला', d: 'स्वर्णरेखा के किनारे बसा शहर, जमशेदपुर से सड़क के रास्ते क़रीब 45\u00a0किमी। यहाँ के जंगल में ऐसे छोटे झरने छिपे हैं।' } },
+    tip: 'Skip the route. With 72 temples in one village, just wander. The next one will find you.',
+    hi: { n: 'मलूटी', d: 'दुमका ज़िले के इस एक गाँव में कभी टेराकोटा के 108 मंदिर थे। 72 आज भी डटे हुए हैं।', tip: 'रास्ता तय मत कीजिए। एक ही गाँव में 72 मंदिर हैं, बस घूमते रहिए। अगला मंदिर ख़ुद मिल जाएगा।' } },
+  { id: 'parasnath', n: 'Parasnath', img: 'parasnath', k: ['art'], d: 'In the rains, the clouds climb this one too. Forest covers the slopes, and open terrain data puts the top at about 1,375\u00a0m.',
+    when: [10, 3, 'October to March is the best time in this district. Come in the rains if it is clouds you want.', 'इस ज़िले में अक्टूबर से मार्च सबसे अच्छा समय है। बादल देखने हों तो बरसात में आइए।'], far: [['Giridih', 35, 'गिरिडीह']], pair: ['maithon'],
+    tip: 'Start early, walk slowly, and dress for cloud if you come in the rains.',
+    hi: { n: 'पारसनाथ', d: 'बरसात में बादल भी इस पहाड़ी पर चढ़ते हैं। ढलानों पर जंगल है, और ऊँचाई के खुले आँकड़ों में चोटी लगभग 1,375\u00a0मीटर है।', tip: 'सुबह जल्दी निकलिए, धीरे चलिए, और बरसात में आएँ तो बादलों की तैयारी रखिए।' } },
+  { id: 'betla', n: 'Betla', img: 'betla', k: ['wild'], d: 'About 232\u00a0sq\u00a0km where the elephants have right of way. Sloth bears and more than 200 species of birds share it with them.',
+    when: [11, 3, 'November to March, when the park is at its best.', 'नवंबर से मार्च, जब उद्यान सबसे अच्छा रहता है।'], far: [['Daltonganj', 25, 'डाल्टनगंज'], ['Ranchi', 170, 'राँची']], pair: ['netarhat'],
+    tip: 'Take the morning jeep safari, then see the ruined Palamu forts, about 3\u00a0km away. Stay the night nearby and listen to the forest after dark.',
+    hi: { n: 'बेतला', d: 'लगभग 232\u00a0वर्ग\u00a0किमी का जंगल, जहाँ रास्ते पर पहला हक़ हाथियों का है। भालू और पक्षियों की 200 से ज़्यादा प्रजातियाँ भी यहीं रहती हैं।', tip: 'सुबह की जीप सफ़ारी लीजिए, फिर क़रीब 3\u00a0किमी दूर पलामू के क़िलों के खंडहर देखिए। रात पास ही रुकिए, और अँधेरे में जंगल को सुनिए।' } },
+  { id: 'isko', n: 'Isko', img: 'museum', k: ['art', 'must'], d: 'People were painting this rock long before they painted these houses. It carries 30\u00a0m of bison, deer, frogs and patterns no one has deciphered. Sohrai wall art is believed to have grown out of them.',
+    when: [10, 11, 'October and November, when the walls are painted again for Sohrai.', 'अक्टूबर और नवंबर, जब सोहराई के लिए दीवारें फिर से रंगी जाती हैं।'], far: [['Hazaribagh', 32, 'हज़ारीबाग']], more: ['cave', 'isko', 'painting'],
+    tip: 'Come right after Diwali, when Sohrai begins and the women of these villages paint their walls. They are people’s homes, so ask before you take a picture.',
+    hi: { n: 'इस्को', d: 'घरों की दीवारों से बहुत पहले लोगों ने इस चट्टान पर चित्र बनाए। 30\u00a0मीटर तक बाइसन, हिरण, मेंढक और ऐसी आकृतियाँ हैं जिन्हें कोई पढ़ नहीं पाया। माना जाता है कि सोहराई कला इन्हीं से निकली।', tip: 'दिवाली के ठीक बाद आइए, जब सोहराई आता है और इन गाँवों की महिलाएँ अपनी दीवारें रंगती हैं। ये लोगों के घर हैं, इसलिए तस्वीर लेने से पहले पूछ लीजिए।' } },
+  { id: 'ghatshila', n: 'Ghatshila', img: 'ghatshila', k: ['slow', 'falls'], d: 'A riverside town on the Subarnarekha, made for doing very little. The forest hides small waterfalls like this one. About 45\u00a0km from Jamshedpur by road.',
+    when: [10, 2, 'October to February, the best months for the Jamshedpur area.', 'अक्टूबर से फ़रवरी, जमशेदपुर के इलाक़े के सबसे अच्छे महीने।'], far: [['Jamshedpur', 45, 'जमशेदपुर']], pair: ['dalma'],
+    tip: 'Save an evening for Burudih Lake, 9\u00a0km away, with hills all round it and pedal boats if you feel like it.',
+    hi: { n: 'घाटशिला', d: 'स्वर्णरेखा के किनारे बसा शहर, जहाँ आराम ही सबसे बड़ा काम है। जंगल में ऐसे छोटे झरने छिपे हैं। जमशेदपुर से सड़क के रास्ते क़रीब 45\u00a0किमी।', tip: 'एक शाम बुरुडीह झील के नाम रखिए। 9\u00a0किमी दूर, चारों ओर पहाड़ियाँ, और मन हो तो पैडल बोट।' } },
 ];
 
 /* The three photo windows in the opening sentence. */
@@ -99,30 +112,30 @@ export const TRAILS = [
   {
     n: 'The Waterfall & Valley Circuit', days: 3, hi: 'झरने और घाटी का चक्कर',
     s: [
-      ['Ranchi', 'Use the city as your base.', null, 'Pack light, start early', 'flower', 'राँची', 'शहर में ठहरिए और यहीं से निकलिए।', 'सामान कम, सुबह जल्दी'],
-      ['Patratu Valley', 'About 40\u00a0km from Ranchi, on a road that folds back on itself again and again.', 'patratu', '', '', 'पतरातू घाटी', 'राँची से लगभग 40\u00a0किमी, बार-बार मुड़ती सड़क पर।', ''],
-      ['Hundru Falls', 'The Subarnarekha drops 98\u00a0m here.', 'gorge', '', '', 'हुंडरू जलप्रपात', 'स्वर्णरेखा नदी यहाँ 98\u00a0मीटर नीचे गिरती है।', ''],
-      ['Dassam Falls', 'On the Kanchi river, and fullest from July to September.', 'dassam', '', '', 'दशम जलप्रपात', 'काँची नदी पर। जुलाई से सितंबर तक सबसे ज़्यादा पानी।', ''],
-      ['Jonha Falls', 'About 40\u00a0km from Ranchi, so end here and be back in town by night.', null, 'One more, before home', 'falls', 'जोन्हा जलप्रपात', 'राँची से लगभग 40\u00a0किमी। यहाँ से रात तक शहर लौट आइए।', 'घर से पहले एक और'],
+      ['Ranchi', 'Your basecamp. Sleep here, wander out, and be back in time for chai.', null, 'Pack light, start early', 'flower', 'राँची', 'आपका ठिकाना। यहीं ठहरिए, घूमने निकलिए और चाय तक लौट आइए।', 'सामान कम, सुबह जल्दी'],
+      ['Patratu Valley', 'About 40\u00a0km from Ranchi, on a road that has never met a straight line.', 'patratu', '', '', 'पतरातू घाटी', 'राँची से लगभग 40\u00a0किमी, ऐसी सड़क पर जो सीधी चलना नहीं जानती।', ''],
+      ['Hundru Falls', 'The Subarnarekha takes a 98\u00a0m leap here.', 'gorge', '', '', 'हुंडरू जलप्रपात', 'यहाँ स्वर्णरेखा 98\u00a0मीटर की छलाँग लगाती है।', ''],
+      ['Dassam Falls', 'The Kanchi river in a hurry. Fullest from July to September.', 'dassam', '', '', 'दशम जलप्रपात', 'यहाँ काँची नदी जल्दी में है। जुलाई से सितंबर तक सबसे ज़्यादा पानी।', ''],
+      ['Jonha Falls', 'About 40\u00a0km from Ranchi. End here and you can still be in town by night.', null, 'One more, before home', 'falls', 'जोन्हा जलप्रपात', 'राँची से लगभग 40\u00a0किमी। आख़िरी झरना देखिए और रात तक शहर लौट आइए।', 'घर से पहले एक और'],
     ],
   },
   {
     n: 'Highlands, Pines & Wild Sal', days: 4, hi: 'ऊँचे पठार, चीड़ और साल के जंगल',
     s: [
-      ['Netarhat', '150\u00a0km from Ranchi and about 3,500\u00a0ft up, so it stays cool all year.', 'avenue', '', '', 'नेतरहाट', 'राँची से 150\u00a0किमी, लगभग 3,500\u00a0फ़ीट ऊपर, इसलिए साल भर ठंडा।', 'शॉल साथ रखिए'],
-      ['Magnolia Point', 'Be here for sunset.', 'sunset', '', '', 'मैगनोलिया पॉइंट', 'सूर्यास्त यहीं से देखिए।', ''],
+      ['Netarhat', 'About 3,500\u00a0ft up and cool all year, so the shawl comes along. 150\u00a0km from Ranchi.', 'avenue', '', '', 'नेतरहाट', 'लगभग 3,500\u00a0फ़ीट ऊपर और साल भर ठंडा, इसलिए शॉल साथ चलेगी। राँची से 150\u00a0किमी।', 'शॉल साथ रखिए'],
+      ['Magnolia Point', 'Front-row seats for the sunset.', 'sunset', '', '', 'मैगनोलिया पॉइंट', 'सूर्यास्त के लिए सबसे आगे की सीट।', ''],
       ['Lodh Falls', '60\u00a0km from Netarhat, in the forest.', null, 'You hear it first', 'falls', 'लोध जलप्रपात', 'नेतरहाट से 60\u00a0किमी, जंगल के बीच।', 'पहले आवाज़ आती है'],
-      ['Betla National Park', 'About 232\u00a0sq\u00a0km of forest. Stop at Suga Bandh on the way.', 'betla', '', '', 'बेतला राष्ट्रीय उद्यान', 'लगभग 232\u00a0वर्ग\u00a0किमी का जंगल। रास्ते में सुगा बाँध पर रुकिए।', ''],
+      ['Betla National Park', 'Elephant country, about 232\u00a0sq\u00a0km of it. Stop at Suga Bandh on the way.', 'betla', '', '', 'बेतला राष्ट्रीय उद्यान', 'हाथियों का इलाक़ा, लगभग 232\u00a0वर्ग\u00a0किमी। रास्ते में सुगा बाँध पर रुकिए।', ''],
     ],
   },
   {
     n: 'The Cool Twin & Scroll Village', days: 3, hi: 'जमशेदपुर और चित्रकथाओं का गाँव',
     s: [
-      ['Jamshedpur', 'The planned city built around a steelworks.', null, 'Meet me at the park', 'wheel', 'जमशेदपुर', 'इस्पात के कारख़ाने के चारों ओर बसा योजनाबद्ध शहर।', 'पार्क में मिलते हैं'],
-      ['Dimna Lake', '13\u00a0km out of town, at the foot of the Dalma hills.', null, 'Fog on the water, tea in hand', 'river', 'डिमना झील', 'शहर से 13\u00a0किमी, दलमा की पहाड़ियों के नीचे।', 'पानी पर कोहरा, हाथ में चाय'],
-      ['Dalma Hills', 'A sanctuary for elephants since 1975.', 'track', '', '', 'दलमा की पहाड़ियाँ', '1975 से हाथियों का अभयारण्य।', ''],
-      ['Ghatshila', 'A riverside town on the Subarnarekha.', 'ghatshila', '', '', 'घाटशिला', 'स्वर्णरेखा के किनारे बसा शहर।', 'यहाँ ज़रा ठहरिए'],
-      ['Amadubi', 'The village of the Paitkar scroll painters.', null, 'Ask for the song', 'scroll', 'अमाडुबी', 'पाइटकर चित्रकथाएँ बनाने वालों का गाँव।', 'गीत भी सुनिए'],
+      ['Jamshedpur', 'The cool twin. A planned city built around a steelworks, and greener than that sounds.', null, 'Meet me at the park', 'wheel', 'जमशेदपुर', 'ज़िंदादिल जुड़वाँ। इस्पात के कारख़ाने के चारों ओर योजना से बसा शहर, और सोच से ज़्यादा हरा।', 'पार्क में मिलते हैं'],
+      ['Dimna Lake', '13\u00a0km out of town, at the foot of the Dalma hills. Nothing to rush for, which is the point.', null, 'Fog on the water, tea in hand', 'river', 'डिमना झील', 'शहर से 13\u00a0किमी, दलमा की पहाड़ियों के नीचे। यहाँ किसी बात की जल्दी नहीं, और यही इसकी ख़ूबी है।', 'पानी पर कोहरा, हाथ में चाय'],
+      ['Dalma Hills', 'A sanctuary for elephants since 1975. Go slowly. They live here.', 'track', '', '', 'दलमा की पहाड़ियाँ', '1975 से हाथियों का अभयारण्य। धीरे चलिए, यह उनका घर है।', ''],
+      ['Ghatshila', 'A riverside town on the Subarnarekha that will not hurry you.', 'ghatshila', '', '', 'घाटशिला', 'स्वर्णरेखा के किनारे बसा शहर, जहाँ किसी को जल्दी नहीं।', 'यहाँ ज़रा ठहरिए'],
+      ['Amadubi', 'The village of the Paitkar scroll painters, where every scroll has a song.', null, 'Ask for the song', 'scroll', 'अमाडुबी', 'पाइटकर चित्रकथाएँ बनाने वालों का गाँव, जहाँ हर चित्रकथा का अपना गीत है।', 'गीत भी सुनिए'],
     ],
   },
 ];
@@ -133,14 +146,14 @@ export const DAK = [['gorge', 'The Hundru cascades', 'हुंडरू के 
 /* The year: [name, note, first month, last month, kind, Hindi name, Hindi note].
    kind 's' is a season, 'f' a festival. A run past December wraps round. */
 export const YEAR = [
-  ['Cool, clear days', 'Best for Ranchi, Deoghar and walking', 10, 3, 's', 'ठंडे, साफ़ दिन', 'राँची, देवघर और पैदल घूमने के लिए सबसे अच्छे'],
-  ['Waterfalls at their fullest', 'Dassam and the falls around Ranchi', 7, 9, 's', 'झरनों में सबसे ज़्यादा पानी', 'दशम और राँची के आसपास के झरने'],
-  ['Fog on the Dalma hills', 'Seen from Dimna lake', 11, 2, 's', 'दलमा की पहाड़ियों पर कोहरा', 'डिमना झील से दिखता है'],
+  ['Cool, clear days', 'Shawl weather. Best for Ranchi, Deoghar and walking', 10, 3, 's', 'ठंडे, साफ़ दिन', 'शॉल का मौसम। राँची, देवघर और पैदल घूमने के लिए सबसे अच्छे'],
+  ['Waterfalls at their fullest', 'Dassam and the falls around Ranchi, showing off', 7, 9, 's', 'झरनों में सबसे ज़्यादा पानी', 'दशम और राँची के आसपास के झरने, पूरे ज़ोर पर'],
+  ['Fog on the Dalma hills', 'Seen from Dimna Lake, tea in hand', 11, 2, 's', 'दलमा की पहाड़ियों पर कोहरा', 'डिमना झील से देखिए, हाथ में चाय लेकर'],
   ['Sarhul', 'The festival of flowers, at the start of spring', 3, 4, 'f', 'सरहुल', 'वसंत की शुरुआत में फूलों का पर्व'],
   ['Chhau at Chaitra Parva', 'Masked dance in Seraikela', 3, 4, 'f', 'चैत्र पर्व का छऊ', 'सरायकेला में मुखौटों का नृत्य'],
   ['Shravani Mela', 'A month of pilgrims at Baidyanath temple, Deoghar', 7, 8, 'f', 'श्रावणी मेला', 'देवघर के बैद्यनाथ मंदिर में महीने भर तीर्थयात्री'],
   ['Karma', 'Late in the monsoon', 8, 9, 'f', 'करमा', 'बरसात के आख़िरी दिनों में'],
-  ['Sohrai', 'After the harvest, when walls are painted', 10, 11, 'f', 'सोहराई', 'फ़सल के बाद, जब दीवारें रंगी जाती हैं'],
+  ['Sohrai', 'After the harvest, when the walls get their colour back', 10, 11, 'f', 'सोहराई', 'फ़सल के बाद, जब दीवारों पर रंग लौटते हैं'],
 ];
 
 /* Distance from Ranchi in km. */
@@ -154,12 +167,14 @@ export const FAR = [
   ['Deoghar', 240, 'देवघर'],
 ];
 
+/* The filters: [key, name, Hindi name, how the trip finder says it, the same in Hindi].
+   The names come from the first version of this site. */
 export const KINDS = [
-  ['falls', 'Waterfalls', 'झरने'],
-  ['hills', 'Hills and lakes', 'पहाड़ और झीलें'],
-  ['wild', 'Wildlife', 'वन्यजीव'],
-  ['temples', 'Temples', 'मंदिर'],
-  ['painted', 'Painted villages', 'चित्रित गाँव'],
+  ['must', 'Not to miss', 'ज़रूर देखें', 'the must-sees', 'सबसे ख़ास'],
+  ['falls', 'Waterfalls & valleys', 'झरने और घाटियाँ', 'falls & valleys'],
+  ['wild', 'Deep wilds', 'घने जंगल'],
+  ['slow', 'Slow life', 'फ़ुर्सत के ठिकाने'],
+  ['art', 'Art & peaks', 'कला और पहाड़'],
 ];
 
 export const MONTHS = {

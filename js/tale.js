@@ -25,6 +25,7 @@ export function createTale({ gsap, box, still, tx, hi, pic, credit, address, pic
     const raw = PLACES[i], p = say(i), n = next(1), M = MONTHS[hi() ? 'hi' : 'en'], first = m => [...new Intl.Segmenter(hi() ? 'hi' : 'en').segment(m)][0].segment;
     const bars = raw.when && (raw.when[0] <= raw.when[1] ? [[raw.when[0], raw.when[1]]] : [[1, raw.when[1]], [raw.when[0], 12]]);
     read.innerHTML = `<h2 id="h-tale" tabindex="-1">${p.n}</h2><p class="lede">${p.d}</p>
+${p.tip ? `<section class="tip"><h3>${tx('hTip', 'Slow-life tip')}</h3><p>${p.tip}</p></section>` : ''}
 ${raw.when ? `<section><h3>${tx('hWhen', 'When to go')}</h3><p>${raw.when[hi() ? 3 : 2]}</p><div class="moons" aria-hidden="true">${M.map((m, k) => `<span${inRun(raw.when[0], raw.when[1], k + 1) ? ' class="good"' : ''}>${first(m)}</span>`).join('')}${bars.map(([a, b]) => `<i class="bar s" style="grid-column:${a}/${b + 1}"></i>`).join('')}</div></section>` : ''}
 ${raw.far ? `<section><h3>${tx('hHow', 'How far')}</h3><ul class="roads">${raw.far.map(([n, k, h]) => `<li><span>${tx('from', 'From {n}', { n: hi() ? h : n })}</span><span class="way" style="--w:${(14 + k / 170 * 86).toFixed(0)}%"><i></i></span><b>${k} ${tx('km', 'km')}</b></li>`).join('')}</ul></section>` : ''}
 ${raw.pair ? `<section><h3>${tx('hPair', 'Pair it with')}</h3><p class="mates">${raw.pair.map(at).map(k => `<button type="button" data-go="${k}">${pic(PLACES[k].img, '150px').replace(/alt="[^"]*"/, 'alt=""')}<span>${say(k).n}</span></button>`).join('')}</p></section>` : ''}

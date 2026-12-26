@@ -52,13 +52,14 @@ function drawShots() { $$('[data-pic]').forEach(e => { e.innerHTML = pic(e.datas
 
 const spots = $('#spots'), kinds = $('#kinds'), found = $('#found');
 let open = 0, kind = '';
+const kindOf = k => { const x = KINDS.find(y => y[0] === k); return hi() ? x[2] : x[1]; };
 const P = i => (hi() ? { ...PLACES[i], ...PLACES[i].hi } : PLACES[i]);
 
 function drawPlaces() {
   kinds.innerHTML = [['', 'All places', HI?.all], ...KINDS].map(([k, en, h]) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${hi() ? h : en}</button>`).join('');
   spots.innerHTML = PLACES.map((raw, i) => {
     const p = P(i);
-    return `<article class="spot" id="place-${raw.id}"><div class="shot">${pic(raw.img, '(max-width:720px) 82vw, (max-width:1000px) 60vw, 56vw')}</div><p class="cr">${credit(raw.img)}</p>
+    return `<article class="spot" id="place-${raw.id}"><div class="shot">${pic(raw.img, '(max-width:720px) 82vw, (max-width:1000px) 60vw, 56vw')}<span class="tag${raw.k[0] === 'must' ? ' must' : ''}">${kindOf(raw.k[0])}</span></div><p class="cr">${credit(raw.img)}</p>
 <h3>${p.n}</h3><p>${p.d}</p><p class="gm"><a href="#place-${raw.id}" aria-label="${tx('visitA', 'Plan a visit to {n}', { n: p.n })}">${tx('visit', 'Plan a visit')}</a></p></article>`;
   }).join('');
   $('#crw').innerHTML = `${tx('photos', 'Photos')}: ` + WINDOWS.map(([n, who, lic, file, h]) => `${hi() ? h : n}, ${by(who, lic, file)}`).join('; ');
@@ -93,7 +94,7 @@ const see = $('#f1'), when = $('#f2');
 let month = new Date().getMonth() + 1;
 function drawFinder() {
   const a = see.value || 'falls';
-  see.innerHTML = KINDS.map(([k, en, h]) => `<option value="${k}">${hi() ? h : en.toLowerCase()}</option>`).join(''); see.value = a;
+  see.innerHTML = KINDS.map(([k, en, h, say, sayHi]) => `<option value="${k}">${hi() ? sayHi || h : say || en.toLowerCase()}</option>`).join(''); see.value = a;
   when.innerHTML = MONTHS[lang].map((m, i) => `<option value="${i + 1}">${m}</option>`).join(''); when.value = month;
   if (found.textContent) answer();
 }
@@ -101,11 +102,11 @@ const runs = (a, b, m) => (a <= b ? m >= a && m <= b : m >= a || m <= b);
 function answer() {
   const m = MONTHS[lang][month - 1], falls = see.value === 'falls', good = falls ? runs(7, 9, month) : runs(10, 3, month);
   const lines = falls
-    ? ['Dassam Falls is fullest from July to September, so {m} is a good time for it.', 'Dassam Falls is fullest from July to September, so expect less water in {m}.']
-    : ['{m} is in the cool season, which runs from October to March.', '{m} is outside the cool season, which runs from October to March.'];
+    ? ['Good timing. Dassam Falls is fullest from July to September, and {m} lands right in it.', 'Expect gentler falls in {m}. Dassam is at its fullest from July to September.']
+    : ['{m} is shawl weather. The cool season runs from October to March.', '{m} is outside the cool season, which runs from October to March. Netarhat stays cool all year, though.'];
   const key = falls ? ['fallsIn', 'fallsOut'] : ['coolIn', 'coolOut'];
   const f = YEAR.filter(y => y[4] === 'f' && runs(y[2], y[3], month)).map(y => (hi() ? y[5] : y[0]));
-  found.textContent = tx(key[+!good], lines[+!good], { m }) + (f.length ? ' ' + tx('fests', 'Festivals around then: {f}.', { f: f.join(', ') }) : '');
+  found.textContent = tx(key[+!good], lines[+!good], { m }) + (f.length ? ' ' + tx('fests', 'It is festival time too: {f}.', { f: f.join(', ') }) : '');
 }
 function pickMonth(m) { $$('#cal .m').forEach((e, i) => e.classList.toggle('pick', i + 1 === m)); }
 when.addEventListener('change', () => { month = +when.value; });
