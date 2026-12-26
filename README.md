@@ -41,6 +41,8 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `js/tale.js` | A place opened to fill the screen: the growing photo, the months, the distances and the way back |
 | `js/brush.js` | Paints the Sohrai frame round a picture: the black line first, the colour behind it |
 | `js/beads.js` | Cuts the wavy edges of the menu |
+| `js/title.js`, `img/jharkhand*.svg` | The name of the state in marigold beads: each point in the drawing is one bead, and the beads swing when a hand passes through them |
+| `img/by*.svg` | The credit in the footer, in beads |
 | `js/post.js` | Draws the stamps and postmarks |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
 | `js/cave.js` | The Isko rock shelter: every figure is outlined, then filled in, and painted again when you point at it |

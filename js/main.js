@@ -4,6 +4,7 @@ import { createFilm } from './film.js';
 import { thread } from './beads.js';
 import { brush } from './brush.js';
 import { createTale } from './tale.js';
+import { createTitle } from './title.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -20,6 +21,8 @@ const tx = (key, en, fill = {}) => ((hi() && HI[key]) || en).replace(/\{(\w)\}/g
 const EN = new Map(), title = document.title;
 const keep = (el, key, now) => { const k = el.dataset[key]; if (!EN.has(el)) EN.set(el, {}); const o = EN.get(el); if (!(key in o)) o[key] = now; return (hi() && HI[k]) || o[key]; };
 
+const garland = createTitle({ title: $('.title'), still: () => calm.matches });
+
 async function setLang(next, save) {
   if (next === 'hi' && !HI) HI = (await import('./hi.js')).default;
   lang = next; document.documentElement.lang = next;
@@ -29,7 +32,7 @@ async function setLang(next, save) {
   $$('[data-talt]').forEach(e => { e.alt = keep(e, 'talt', e.alt); });
   $$('.bead').forEach(b => b.redraw?.());
   $$('[data-lang]').forEach(b => { b.innerHTML = hi() ? '<span lang="en">English</span>' : '<span lang="hi" class="ds">हिन्दी</span>'; });
-  drawShots(); drawPlaces(); drawDak(); drawTrails(); drawYear(); drawFar(); drawFinder(); film?.draw();
+  drawShots(); drawPlaces(); drawDak(); drawTrails(); drawYear(); drawFar(); drawFinder(); film?.draw(); garland.set(hi() ? 'jharkhand-hi' : 'jharkhand').catch(() => {});   // without it, the drawing in the stylesheet stays
   if (save) { store.set('lang', next); const u = new URL(location); next === 'hi' ? u.searchParams.set('lang', 'hi') : u.searchParams.delete('lang'); address('replaceState', u); }
   ScrollTrigger.refresh();
 }

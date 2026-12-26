@@ -196,7 +196,21 @@ Below the climb no picture of a place comes from the film. `img/mask-steps.webp`
 
 ## Typefaces
 
-Gloock, Pinyon Script, Playfair Display and Plus Jakarta Sans for English. Rozha One and Mukta for Hindi. Noto Sans Ol Chiki for
+Gloock, Playfair Display and Plus Jakarta Sans for English. Rozha One and Mukta for Hindi. Yatra One for the line under the title and the notes, in both. Noto Sans Ol Chiki for
 ᱡᱚᱦᱟᱨ. All under the SIL Open Font License (copies in `fonts/`). `rozha-devanagari-few.woff2` holds only the letters the English
 page needs; the full Devanagari files load on the Hindi page. The states' names on the Baharagora picture are in Rozha One, Noto Serif Bengali and
 Noto Serif Oriya, and `states-hindi.woff2`, `states-bengali.woff2` and `states-odia.woff2` hold only the letters of those three names.
+
+Yatra One, in the words of its page on Google Fonts: "a Devanagari and Latin libre font inspired by the hand-painted signage of the Mumbai local railway",
+in which "the Latin adopts a Devanagari brush angle" (https://github.com/google/fonts/tree/main/ofl/yatraone).
+
+Two pieces of lettering are drawings and not a typeface:
+
+- JHARKHAND and झारखंड on the landing page (`img/jharkhand.svg`, `img/jharkhand-hi.svg`) were drawn bead by bead on a square grid for this site.
+  Each point in the drawing is one bead. The Hindi letters were checked against Mukta.
+- The credit in the footer (`img/by*.svg`) is set in Array Semibold by the Indian Type Foundry, from Fontshare. The heart was drawn on the same grid.
+  The ITF Free Font License (version 2.0, 17 August 2026) says: "You may use the Font Software to create logos, wordmarks, graphic elements, images,
+  vector files, scalable drawings and other creative works." It does not allow the font files to be passed on through a "repository", so only the finished drawing is here.
+
+The project owner also pointed to Kihim and Priestacy. JHARKHAND was hard to read in Kihim. The free copy of Priestacy says "This demo font is for PERSONAL USE ONLY!"
+(https://www.dafont.com/priestacy.font), so it was not used.
