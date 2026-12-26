@@ -48,7 +48,11 @@ Every factual line on the page has a source here. Lines without a good source we
 | Ranchi and Deoghar: best October to March | "ideal time to visit Ranchi is from October to March" | II |
 | Patratu: about 40 km from Ranchi | "approx. 40 KMS from Ranchi" | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/how-to-reach/190/3). The [Ramgarh district site](https://ramgarh.nic.in/tourist-place/patratu-dam/) says 28 km. |
 | Maluti: 108 temples, 72 left | "originally had an auspicious number of 108 temples, of which only 72 survives today" | [Jharkhand Tourism](https://tourism.jharkhand.gov.in/destinationDetails/84) |
-| Isko: protected painted rock shelter | listed site | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
+| Isko: protected painted rock shelter | "Declared as Centrally Protected Monument:2025" | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
+| Isko: 30 m of ancient painting | "The painted area of the shelter is 30.5 mts in length"; "the ancient people" | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
+| Isko: bison, deer, frogs, undeciphered patterns | "paintings of animals as bison, buffalo, deer; amphibians as, frog"; "cryptic writings and pictograms that are undeciphered" | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
+| Isko: Sohrai is believed to have grown out of the cave paintings | "It is believed that Sohrai art in its current forms evolved from these cave arts" | [Google Arts & Culture, Banglanatak](https://artsandculture.google.com/story/mAVRReelMH9XQg) |
+| Isko: age of the paintings | left out, because dates differ: "Meso-Chalcolithic period" and "some scholars believe that the site belongs to middle Paleolithic" | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
 | Sohrai is harvest art, Khovar is wedding art, painters mostly women | "Created primarily by women" | [Google Arts & Culture](https://artsandculture.google.com/story/mAVRReelMH9XQg), [imp-art](https://imp-art.org/article/khovar-painting/) |
 | GI tag, 2020, first from Jharkhand | registry entry and news report | [IP India](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/658), [Daily Pioneer](https://www.dailypioneer.com/2020/state-editions/iconic-sohrai-khovar-paintings-get-gi-tag.html) |
 | Steps for painting a wall | text on the Sohrai infographic in the mood board | needs a check by a Sohrai painter |
@@ -87,7 +91,7 @@ From Wikimedia Commons and Pexels. Files ending in `-720` are smaller copies of 
 
 **Changes made to them.** They are cropped, and their light and colour are matched to each other: exposure, contrast, white balance, the
 hue and strength of greens and blues, and a pale blue tint where a sky was bare white. Nothing was painted in or taken out, and no
-person was changed. The pictures of the Isko wall and of the painter at work are only cropped, so the pigments stay as photographed. The changed versions of the
+person was changed. The pictures of the Isko wall, the wall in Seraikela and the painter at work are only cropped or resized, so the pigments stay as photographed. The changed versions of the
 CC BY-SA photos are under the same licence as the originals.
 
 | File | Photo | Photographer | Licence |
@@ -96,6 +100,8 @@ CC BY-SA photos are under the same licence as the originals.
 | `mural.webp`, `mural-tall.webp`, `mural-lines.webp`, `mural-fills.webp`, `isko.webp` | [Munda man and Sohrai wall, Isko](https://commons.wikimedia.org/wiki/File:A_Munda_tribesman_sitting_in_front_of_wall_decorated_with_Munda_style_Sohrai_Painting_at_Isko_Village,_Hazaribagh.jpg) | Kingshuk Mondal | CC BY 4.0 |
 | `dassam.webp`, `w-fall.webp` | [Dassam Falls 02](https://commons.wikimedia.org/wiki/File:Dassam_Falls,_Jharkhand,_India_02.jpg) | Kingshuk Mondal | CC BY 4.0 |
 | `patratu.webp`, `w-hill.webp` | [Patratu valley](https://commons.wikimedia.org/wiki/File:Patratu_valley.jpg) | TribhuwanKumar | CC BY-SA 4.0 |
+| `sanskriti.webp` | [Tribal Art Gallery](https://commons.wikimedia.org/wiki/File:Tribal_Art_Gallery.jpg), 2002. The main picture for Isko. The project owner supplied the file. The Commons page files it under Sanskriti Museum & Art Gallery and under Sohrai and Khovar painting. It does not name the painters. Cropped and brightened. | Gustavimam | CC BY-SA 4.0 |
+| `seraikela-wall.webp` | [Woman painting a wall](https://www.pexels.com/photo/a-woman-wearing-headscarf-painting-on-a-wooden-wall-14382802/). The page says Saraikela, Jharkhand. It is the third picture for Isko, and its caption names Seraikela. The page does not call the pattern Sohrai, so neither does this site. | Kumar Kranti Prasad | Pexels |
 | `betla.webp` | [Wild gaur](https://commons.wikimedia.org/wiki/File:Wild_gaur.jpg) | Marian kispotta | CC BY-SA 4.0 |
 | `maluti.webp` | [Cluster of temples, Maluti](https://commons.wikimedia.org/wiki/File:%221._Cluster_Of_Temples_in_the_village_of_Maluti_in_the_Dumka_district_of_Jharkhand.jpg) | amitabho58 | CC BY-SA 3.0 |
 | `painter.webp` | [Sohrai painting, Jharkhand](https://commons.wikimedia.org/wiki/File:Sohrai_painting,_Jharkhand.jpg) | Shreyashprashu | CC BY-SA 4.0 |
@@ -115,6 +121,8 @@ CC BY-SA photos are under the same licence as the originals.
 | `harvest.webp` | [Golden rice fields](https://www.pexels.com/photo/golden-rice-fields-in-jh-india-at-sunrise-40965724/). The page says Jharkhand, no village. | Krishna Kumar | Pexels |
 
 Pexels asks for no credit, but the page gives one. Its [licence](https://www.pexels.com/license/) does not allow showing recognisable people in a bad light.
+
+No freely licensed photo of the Isko rock paintings was found. ASI has some; its [terms](https://www.asi.nic.in/pages/Term-&-Conditions/) say material "may be reproduced free of charge after taking proper permission by sending a mail". The pictures in the [Google Arts & Culture story](https://artsandculture.google.com/story/mAVRReelMH9XQg) are by Banglanatak and show no licence.
 
 No usable real photo was found for Dimna Lake, Jamshedpur city, Jonha, Lodh or Amadubi. A person can save [Dimna Lake](https://commons.wikimedia.org/wiki/Category:Dimna_Lake) by hand from Wikimedia Commons.
 

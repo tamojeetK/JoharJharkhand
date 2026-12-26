@@ -29,7 +29,7 @@ ${raw.when ? `<section><h3>${tx('hWhen', 'When to go')}</h3><p>${raw.when[hi() ?
 ${raw.far ? `<section><h3>${tx('hHow', 'How far')}</h3><ul class="roads">${raw.far.map(([n, k, h]) => `<li><span>${tx('from', 'From {n}', { n: hi() ? h : n })}</span><span class="way" style="--w:${(14 + k / 170 * 86).toFixed(0)}%"><i></i></span><b>${k} ${tx('km', 'km')}</b></li>`).join('')}</ul></section>` : ''}
 ${raw.pair ? `<section><h3>${tx('hPair', 'Pair it with')}</h3><p class="mates">${raw.pair.map(at).map(k => `<button type="button" data-go="${k}">${pic(PLACES[k].img, '150px').replace(/alt="[^"]*"/, 'alt=""')}<span>${say(k).n}</span></button>`).join('')}</p></section>` : ''}
 <p class="acts"><button class="btn" type="button" data-pick></button><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(raw.n + ', Jharkhand')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a></p>
-<p class="turn"><button type="button" data-go="${n}">${tx('nextP', 'Next place: {n}', { n: say(n).n })}</button></p>`;
+${n === i ? '' : `<p class="turn"><button type="button" data-go="${n}">${tx('nextP', 'Next place: {n}', { n: say(n).n })}</button></p>`}`;
     drawPick();
   }
   function drawPick() { const b = $('[data-pick]'), is = picked(PLACES[i].id); b.setAttribute('aria-pressed', is); b.textContent = is ? tx('inTrail', 'In my trail') : tx('toTrail', 'Add to my trail'); }
@@ -76,7 +76,7 @@ ${raw.pair ? `<section><h3>${tx('hPair', 'Pair it with')}</h3><p class="mates">$
   box.addEventListener('cancel', e => { e.preventDefault(); shut(); });
   box.addEventListener('submit', e => { e.preventDefault(); shut(); });
   box.addEventListener('close', () => { if (!over) { onClose(i); over = true; } });
-  box.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(next(e.key === 'ArrowRight' ? 1 : -1)); } });
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const to = next(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); if (to !== i) go(to); } });
   box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if ('go' in b.dataset) go(+b.dataset.go);
