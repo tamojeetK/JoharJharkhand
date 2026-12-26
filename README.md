@@ -5,8 +5,9 @@ Government of Jharkhand or JTDC.
 
 It opens with a short film of seven places: the Patratu road, the hills of Saranda, a river bend at Betla, Dimna lake,
 Parasnath, Hundru Falls and Dassam Falls. The name of the state sits across it in gold. Then scrolling lifts you over the
-first ridge of Saranda until hill after hill is in view. Below that every picture of a place is a real photograph:
-two cities, twelve places with a trip finder, and the boats on Maithon Lake. Tap a place and its photo grows to fill the screen,
+first ridge of Saranda until hill after hill is in view. Below that every picture of a place is a real photograph,
+except McCluskieganj, which sends a postcard until there is a photo of it: two cities, nineteen places with a trip finder, a short list of twelve more,
+and the boats on Maithon Lake. Tap a place and its photo grows to fill the screen,
 with the best months, the distance and what to pair it with beside it. There are three travel passes that unfold into strips of
 postcards, a Sohrai wall that is painted as you scroll, six crafts, a calendar and the distances from Ranchi. The large photos stand in
 painted Sohrai borders, and bands from the Kukhna shawl run between parts of the page. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
@@ -43,7 +44,7 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `js/beads.js` | Cuts the wavy edges of the menu |
 | `js/title-hi.js` | The Hindi title as a drawing. The English one is in `index.html`, in `.lock`. Both keep their layout at every size: `--w` in `css/site.css` sets the width |
 | `img/by*.svg` | The credit in the footer, in beads |
-| `js/post.js` | Draws the stamps and postmarks |
+| `js/post.js`, `img/stamp-ganj.svg` | Draws the stamps and postmarks, and the postcard from McCluskieganj |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
 | `js/cave.js` | The Isko rock shelter: every figure is outlined, then filled in, and painted again when you point at it |
 | `js/home.js`, `img/baharagora*.webp` | Baharagora from above: the three state borders are sewn in while the view pulls back from the town |
@@ -94,6 +95,8 @@ you leave out is simply not shown:
 | `pair` | ids of places to go on to |
 | `more` | keys of extra photos |
 
+The short list under the gallery is `MORE` in the same file, for places that have no photo here. Once one has a photo, move it up into `PLACES`.
+
 Add a month or a distance only with a source, and write the source in `SOURCES.md`. Every place has its own link, such as
 `#place-hundru`, which opens it directly.
 
@@ -102,6 +105,9 @@ Add a month or a distance only with a source, and write the source in `SOURCES.m
 Every place photo is one line in `PHOTOS` in `js/data.js`: its size, alt text, caption, photographer, licence and link.
 Save the picture in `img/` as `name.webp` with a 720 px wide copy called `name-720.webp`, add the line, then use its key in
 `PLACES`, `TRAILS`, `DAK`, or as `data-pic="name"` in `index.html`. The credit is printed under the picture by itself.
+
+McCluskieganj has no photo with an open licence yet, so its line in `PHOTOS` holds a `card` instead: the words of a postcard and its stamp.
+When you have a photo, give the line `alt`, `cap`, `by`, `lic` and `src` like the others, and delete `card`.
 
 All the photos share one colour treatment, so they look like one set: the same light, the same family of greens and blues, and a pale
 morning sky where the original was bare white. Nothing was painted in or taken out. A new photo will look better if you bring it close

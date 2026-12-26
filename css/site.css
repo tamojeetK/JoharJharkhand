@@ -238,7 +238,7 @@ html[lang=hi] .city h3{line-height:1.3;letter-spacing:0}
 .tag{position:absolute;left:clamp(12px,1.1vw,18px);top:clamp(12px,1.1vw,18px);padding:calc(6px + var(--up)) 13px 6px;border-radius:5px;background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;line-height:1.3}
 .tag.must{background:var(--rust);color:var(--paper)}
 .shot.kf{background:var(--mud);overflow:visible;border-radius:0}
-.shot img{width:100%;height:100%;object-fit:cover}
+.shot>img{width:100%;height:100%;object-fit:cover}
 .spot h3{font-size:clamp(27px,2.5vw,42px);line-height:1.12;letter-spacing:-.012em;margin-top:12px}
 .spot h3:focus{outline:none}
 html[lang=hi] .spot h3{line-height:1.4;letter-spacing:0;font-size:clamp(25px,2.3vw,38px)}
@@ -247,6 +247,44 @@ html[lang=hi] .spot h3{line-height:1.4;letter-spacing:0;font-size:clamp(25px,2.3
 /* the photograph opens the place too, so it answers the pointer together with the link under it */
 .spot :is(.shot,h3){cursor:pointer}.spot:has(:is(.shot,h3):hover) .gm a{text-decoration-thickness:2.5px}
 .gm a{font-weight:700;color:var(--sal);display:inline-flex;align-items:center;min-height:44px}
+
+/* a place with no photo yet sends a postcard. It lays itself out to fit any box: side by side when it is wide,
+   stamp over letter when it is tall, and only the stamp when it is a thumbnail */
+.pc{container-type:size;position:relative;width:100%;height:100%;overflow:hidden;color:var(--sal);background:url(../img/band-a.svg) 0 100%/auto clamp(12px,2.2vw,30px) repeat-x,radial-gradient(120% 90% at 20% 0,#FFFEF8,#FFF6DF)}
+.pc>*{--u:min(1cqw,1.42cqh);--v:min(1cqw,.86cqh);position:absolute}
+.pc .words{left:6cqw;top:calc(50cqh - 18*var(--u));width:42cqw;margin:0;max-width:none;font-family:var(--hand);font-size:calc(2.95*var(--u));line-height:1.68;word-spacing:.1em;text-wrap:pretty}
+.pc .crease{left:51cqw;top:9cqh;bottom:16cqh;width:1px;background:var(--soft);opacity:.55}
+.pc .big{right:4.5cqw;top:6.5cqh;width:calc(25*var(--u));aspect-ratio:220/264;background:0 0/100% 100% no-repeat;rotate:1.5deg;filter:drop-shadow(0 2px 3px #143a1b40)}
+.pc>.pm.pm{left:auto;top:13cqh;right:calc(4.5cqw + 17*var(--u));width:calc(27*var(--u))}
+.pc .to{right:5cqw;bottom:13cqh;width:38cqw;margin:0;font-family:var(--hand);font-size:calc(2.6*var(--u));line-height:1.3}
+.pc .to span{display:block;padding:calc(.5*var(--u)) 0 calc(.2*var(--u));border-bottom:1px solid #3b5f4188}
+html[lang=hi] .pc .words{font-size:calc(3.1*var(--u));line-height:1.6}
+html[lang=hi] .pc .to{font-size:calc(3*var(--u))}
+@container (max-aspect-ratio:12/10){
+  .pc .crease,.pc .to{display:none}
+  .pc .big{right:5cqw;top:5cqh;width:calc(47*var(--v))}
+  .pc>.pm.pm{top:13cqh;right:calc(5cqw + 33*var(--v));width:calc(46*var(--v))}
+  .pc .words{left:7cqw;top:calc(5cqh + 61*var(--v));width:86cqw;font-size:calc(4.5*var(--v));line-height:1.62}
+  html[lang=hi] .pc .words{font-size:calc(5*var(--v));line-height:1.55}
+}
+/* in the story on phones and tablets, the stamp keeps clear of the Close button */
+@media(max-width:1000px){
+  .lens .pc .big{right:10cqw}.lens .pc>.pm.pm{right:calc(10cqw + 17*var(--u));width:calc(24*var(--u))}
+  @container (max-aspect-ratio:12/10){.lens .pc .big{right:25cqw}.lens .pc>.pm.pm{right:calc(25cqw + 33*var(--v));width:calc(46*var(--v))}}
+}
+@container (max-width:200px){
+  .pc>*{display:none}
+  .pc .big{display:block;inset:0;width:auto;aspect-ratio:auto;rotate:none;filter:none;background-size:128% auto;background-position:50% 52%}
+}
+/* the short list: a name, a line, and where it is */
+.also{margin-top:clamp(40px,4.6vw,76px)}
+.also[hidden],.also li[hidden]{display:none}
+.also>h3{font-size:clamp(25px,2.2vw,36px);line-height:1.2;letter-spacing:-.01em}
+.also ul{list-style:none;margin:clamp(16px,1.6vw,26px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,52px)}
+.also li{padding:16px 0 20px;background:repeating-linear-gradient(90deg,var(--rust) 0 11px,#0000 11px 19px) 0 0/100% 2px no-repeat}
+.also h4{margin:0;font-family:var(--name);font-weight:600;font-size:clamp(20px,1.5vw,24px);line-height:1.25}
+.also p{margin:4px 0 0;font-size:16px;line-height:1.5;max-width:44ch}
+.also a{font-weight:700;color:var(--sal);text-underline-offset:.2em;padding:6px 4px;margin:-6px -2px}
 
 /* travel passes: three folded passes. The open one falls out into a strip of postcards, hinged at the edges.
    --a is the angle of every fold: 88deg is shut, 13deg is laid out on the table. */
@@ -295,8 +333,8 @@ html[lang=hi] .spot h3{line-height:1.4;letter-spacing:0;font-size:clamp(25px,2.3
 /* the written side, for stops that have no photo yet: address lines, a stamp and a postmark */
 .back{background:linear-gradient(var(--soft),var(--soft)) 50% 0/1px 100% no-repeat,repeating-linear-gradient(#0000 0 30px,#3b5f4166 30px 31px) 100% calc(100% - 10px)/43% 125px no-repeat}
 .back .st{position:absolute;right:0;top:0;width:33%;fill:none}
-.back .pm{position:absolute;left:47%;top:4%;width:42%;color:#143a1bb8;fill:none;stroke:currentColor;rotate:-14deg;mix-blend-mode:multiply}
-.back .pm text{fill:currentColor;stroke:none;font:700 10.5px var(--text);letter-spacing:.06em}
+:is(.back,.pc) .pm{position:absolute;left:47%;top:4%;width:42%;color:#143a1bb8;fill:none;stroke:currentColor;rotate:-14deg;mix-blend-mode:multiply}
+:is(.back,.pc) .pm text{fill:currentColor;stroke:none;font:700 10.5px var(--text);letter-spacing:.06em}
 .back p{position:absolute;left:5px;top:12%;width:44%;font-family:var(--hand);font-size:calc(var(--w)*.05);line-height:1.62;word-spacing:.14em;color:var(--sal)}
 html[lang=hi] .back p{font-size:calc(var(--w)*.062);line-height:1.5}
 .do{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;padding-bottom:26px;font-weight:700;color:var(--sal)}
@@ -321,7 +359,7 @@ html[lang=hi] .back p{font-size:calc(var(--w)*.062);line-height:1.5}
 .tale .leaf{height:100%;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
 .tale .view{display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative}
 .tale .lens{position:relative;overflow:hidden;background-size:cover}
-.tale .lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tale .lens>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tale .cr{grid-row:2;margin:0;padding:9px 16px 10px;max-width:none}
 .tale .more{position:absolute;left:18px;bottom:58px;display:flex;gap:10px}
 .more button{width:68px;height:68px;padding:3px;border:0;border-radius:11px;background:var(--yarn);transition:background-color .25s}
@@ -345,7 +383,7 @@ html[lang=hi] .tale h2{line-height:1.25;letter-spacing:0;font-size:clamp(38px,4.
 .roads b{white-space:nowrap}
 .mates{display:flex;gap:16px;margin-top:8px!important}
 .mates button{border:0;background:none;padding:0;text-align:left;color:var(--sal);font-weight:700;width:min(46%,152px)}
-.mates img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px}
+.mates :is(img,.pc){display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px}
 .mates span{display:block;margin-top:6px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 .mates button:hover span,.turn button:hover{text-decoration-thickness:2.5px}
 .tale .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:clamp(20px,2.7vh,38px)}
@@ -355,7 +393,7 @@ html[lang=hi] .tale h2{line-height:1.25;letter-spacing:0;font-size:clamp(38px,4.
 .turn button{min-height:44px;border:0;background:none;padding:0;color:var(--sal);font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 /* on a laptop the button stays in reach while the page beside the photograph scrolls */
 @media(min-width:1001px){.tale .read{scroll-padding-bottom:80px}.tale .acts{position:sticky;bottom:-16px;z-index:1;background:var(--sky);box-shadow:0 -12px 14px var(--sky);padding-block:6px 20px;margin-bottom:-10px}}
-@media(min-width:1001px) and (max-height:1000px){.mates{gap:20px}.mates button{display:flex;align-items:center;gap:10px;width:auto}.mates img{flex:none;width:84px}.mates span{margin-top:0}}
+@media(min-width:1001px) and (max-height:1000px){.mates{gap:20px}.mates button{display:flex;align-items:center;gap:10px;width:auto}.mates :is(img,.pc){flex:none;width:84px}.mates span{margin-top:0}}
 .tale form{position:absolute;right:16px;top:14px;z-index:2}
 
 /* painted walls */
@@ -577,6 +615,9 @@ html[lang=hi] .foot .by{font-size:clamp(23px,2.8vw,44px);line-height:1.4;-webkit
   .spots .spot{display:block;flex:0 0 min(80vw,340px);scroll-snap-align:start;padding:0}.spots .spot[hidden]{display:none}
   .spots .spot .shot{height:min(104vw,440px)}
   .pano .shot{height:min(118vw,560px)}
+  .also ul{grid-template:repeat(3,auto)/none;grid-auto-flow:column;grid-auto-columns:min(80vw,340px);gap:0 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);margin-inline:calc(var(--gut)*-1);padding:0 var(--gut) 6px;scrollbar-width:none}
+  .also ul::-webkit-scrollbar{display:none}
+  .also li{scroll-snap-align:start}
   .steps{gap:22px 18px}
   .pass{flex-wrap:wrap;padding:4px 20px 16px 0;gap:0}.fold{flex-basis:100%;gap:4px 16px;padding:12px 0 10px 20px}.save{margin-left:62px}
   .dak figure{width:52%}.dak figure+figure{margin-left:-2%;margin-top:60px;margin-bottom:-60px}.dak{padding-bottom:60px}
