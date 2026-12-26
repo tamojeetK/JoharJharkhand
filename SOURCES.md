@@ -52,7 +52,11 @@ Every factual line on the page has a source here. Lines without a good source we
 | Isko: 30 m of ancient painting | "The painted area of the shelter is 30.5 mts in length"; "the ancient people" | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
 | Isko: bison, deer, frogs, undeciphered patterns | "paintings of animals as bison, buffalo, deer; amphibians as, frog"; "cryptic writings and pictograms that are undeciphered" | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
 | Isko: Sohrai is believed to have grown out of the cave paintings | "It is believed that Sohrai art in its current forms evolved from these cave arts" | [Google Arts & Culture, Banglanatak](https://artsandculture.google.com/story/mAVRReelMH9XQg) |
-| Isko: age of the paintings | left out, because dates differ: "Meso-Chalcolithic period" and "some scholars believe that the site belongs to middle Paleolithic" | [ASI Ranchi Circle](https://asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
+| Cave: painted in ochre, white and black | "The color used for the painting is ochre, white and black" | [ASI Ranchi Circle](https://www.asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
+| Cave: outline first, then colour | "The method and style of painting adopted by the ancient people was to draw the outline first and after that filling of the pigments within the outline" | [ASI Ranchi Circle](https://www.asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
+| Cave: about 9000–5000 BCE, named on the page as Jharkhand Tourism's date | "placing the prominent Isko rock art tradition around 9000–5000 BCE" | [Jharkhand Tourism on Facebook, 28 September 2026](https://www.facebook.com/VisitJharkhand/videos/step-into-the-ancient-world-of-isko-cave-in-hazaribagh-where-history-lives-on-th/1083724830872455/) |
+| Cave: other dates, not on the page | "Meso-Chalcolithic period"; "some scholars believe that the site belongs to middle Paleolithic" | [ASI Ranchi Circle](https://www.asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
+| Cave: called Kohbar | "locally known by them as Kohbar due to similarity of its paintings with those which are made at walls of inner and outer ends of nuptial room (bridal room) where newly married couple meets" | [ASI Ranchi Circle](https://www.asiranchicircle.in/Attractions-Of-ASI/hazaribagh.html) |
 | Sohrai is harvest art, Khovar is wedding art, painters mostly women | "Created primarily by women" | [Google Arts & Culture](https://artsandculture.google.com/story/mAVRReelMH9XQg), [imp-art](https://imp-art.org/article/khovar-painting/) |
 | GI tag, 2020, first from Jharkhand | registry entry and news report | [IP India](https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/658), [Daily Pioneer](https://www.dailypioneer.com/2020/state-editions/iconic-sohrai-khovar-paintings-get-gi-tag.html) |
 | Steps for painting a wall | text on the Sohrai infographic in the mood board | needs a check by a Sohrai painter |
@@ -121,6 +125,8 @@ CC BY-SA photos are under the same licence as the originals.
 | `harvest.webp` | [Golden rice fields](https://www.pexels.com/photo/golden-rice-fields-in-jh-india-at-sunrise-40965724/). The page says Jharkhand, no village. | Krishna Kumar | Pexels |
 
 Pexels asks for no credit, but the page gives one. Its [licence](https://www.pexels.com/license/) does not allow showing recognisable people in a bad light.
+
+The cave wall (`js/cave.js`, `cave-rock.webp`, `cave-rock-tall.webp`, `isko-cave.webp`) is drawn for this page. The figures were redrawn by eye from ASI Ranchi Circle's photos of the shelter and rearranged so that each can be seen; they are not to scale and not a record of where each one sits. The rock is made up. No ASI photo is used. Bison, frogs and turtles are named by ASI but could not be made out in its photos, so they are not drawn.
 
 No freely licensed photo of the Isko rock paintings was found. ASI has some; its [terms](https://www.asi.nic.in/pages/Term-&-Conditions/) say material "may be reproduced free of charge after taking proper permission by sending a mail". The pictures in the [Google Arts & Culture story](https://artsandculture.google.com/story/mAVRReelMH9XQg) are by Banglanatak and show no licence.
 

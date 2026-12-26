@@ -355,6 +355,12 @@ html[lang=hi] .tale h2{line-height:1.25;letter-spacing:0;font-size:clamp(38px,4.
 .climb{padding-bottom:clamp(48px,5.4vw,88px)}.climb .track{position:relative}
 html[lang=hi] .peak h2{font-size:clamp(44px,min(8.4vw,14vh),140px);line-height:1.25;letter-spacing:0}
 
+/* the painted shelter: a face of rock right across the page, and a canvas over it for the paint */
+.cave{padding-bottom:clamp(150px,17vw,280px)}
+.cave .two{align-items:start}.cave>.cr{max-width:none}.cave .lede p+p{margin-top:.8em}
+.rock{--tall:0;position:relative;margin-top:clamp(30px,3.6vw,60px);height:clamp(380px,45vw,1000px)}
+.rock img,.rock canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
 .walls{position:relative;background:#F6E3C0}
 .wallpic h2{padding-block:calc(var(--sect) + 60px) clamp(28px,3.4vw,52px);max-width:12em}
 .walls .mural{width:100%;height:clamp(420px,52vw,820px);object-fit:cover}
@@ -536,3 +542,4 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 @media(max-width:800px) and (min-aspect-ratio:11/10){.scenes{display:none}}
 @media(max-width:350px){.scenes button{min-width:37px;letter-spacing:.06em}.where{font-size:15px}.yes{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
+@media(max-width:720px){.rock{--tall:1;height:130vw}}
