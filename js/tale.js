@@ -61,7 +61,7 @@ ${n === i ? '' : `<p class="turn"><button type="button" data-go="${n}">${tx('nex
     if (!still()) gsap.fromTo(read.children, { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.05, ease: 'none', clearProps: 'opacity' });
   }
   function shut(push = true) {
-    if (!box.open || over) return; over = true; line?.progress(1).kill(); onClose(i); if (push) address('replaceState', '#places');
+    if (!box.open || over) return; over = true; line?.progress(1).kill(); const back = onClose(i) || '#places'; if (push) address('replaceState', back);
     const done = () => { settle(); frame(1); lens.innerHTML = ''; lens.style.backgroundImage = ''; box.close(); onShut(i); };
     const f = from(); if (still()) { done(); return; }
     const p = { v: 1 }, a = lens.getBoundingClientRect(); if (f) f.e.style.visibility = 'hidden';

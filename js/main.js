@@ -46,7 +46,7 @@ $$('[data-lang]').forEach(b => b.addEventListener('click', () => { sheet.open &&
 const by = (who, lic, src) => `<a href="${/^https?:/.test(src) ? src : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(src.replace(/ /g, '_'))}">${who}</a>, <a href="${LICENCES[lic][1]}">${LICENCES[lic][0]}</a>`;
 /* one picture and its credit, from PHOTOS. sizes tells the browser how wide it will be shown. */
 const pic = (k, sizes = '(max-width:720px) 80vw, 33vw') => { const p = PHOTOS[k], f = `img/${p.file || k}`; return `<img src="${f}.webp"${p.w > 900 ? ` srcset="${f}-720.webp ${k === 'boats' ? 900 : 720}w, ${f}.webp ${p.w}w" sizes="${sizes}"` : ''} width="${p.w}" height="${p.h}" alt="${hi() ? p.altHi : p.alt}" loading="lazy" style="object-position:${p.pos || '50% 50%'}">`; };
-const credit = (k, short) => { const p = PHOTOS[k]; return `${short ? '' : `${hi() ? p.capHi + '।' : p.cap + '.'} `}${tx('photo', 'Photo')}: ${by(p.by, p.lic, p.src)}`; };
+const credit = (k, short) => { const p = PHOTOS[k]; if (p.from) return hi() ? `${p.capHi}। ${p.fromHi} <a href="${p.src}">${p.byHi}</a>` : `${p.cap}. ${p.from} <a href="${p.src}">${p.by}</a>`; return `${short ? '' : `${hi() ? p.capHi + '।' : p.cap + '.'} `}${tx('photo', 'Photo')}: ${by(p.by, p.lic, p.src)}`; };
 /* the single pictures in index.html: <div data-pic="key"> with a <p class="cr"> somewhere after it */
 function drawShots() { $$('[data-pic]').forEach(e => { e.innerHTML = pic(e.dataset.pic, e.dataset.pic === 'boats' ? '100vw' : '(max-width:1000px) 92vw, 50vw'); let c = e; while (!c.nextElementSibling?.matches('.cr')) c = c.nextElementSibling || c.parentNode; c.nextElementSibling.innerHTML = credit(e.dataset.pic); }); }
 
@@ -113,17 +113,21 @@ $('#find').addEventListener('submit', e => { e.preventDefault(); month = +when.v
 
 /* a place opened up */
 const seen = () => $$('.spot', spots).flatMap((s, i) => (s.hidden ? [] : [i]));
+let door = null;   // a link elsewhere on the page that opened a place: { a, i }
 const tale = createTale({
   gsap, box: $('#tale'), still: () => calm.matches, tx, hi, pic, credit, address, shown: seen, picked: id => picks.includes(id), onPick: pickPlace,
   onOpen: () => lenis?.stop(),
   onClose: i => {   // the gallery is left standing at the place you were reading about
-    wakeScroll(); top.classList.remove('away'); const s = $$('.spot', spots)[i]; if (i !== open) { open = i; worn = PLACES[i].id; showPlaces(); }
+    wakeScroll(); top.classList.remove('away'); if (door?.i === i) return location.pathname + location.search; door = null; const s = $$('.spot', spots)[i]; if (i !== open) { open = i; worn = PLACES[i].id; showPlaces(); }
     if (phone.matches) spots.scrollLeft = s.offsetLeft - spots.offsetLeft - parseFloat(getComputedStyle(spots).paddingLeft);
     const r = $('.shot', s).getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight + r.height * 0.4) { const y = scrollY + r.top - 96; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); }
   },
-  onShut: i => $('.gm a', $$('.spot', spots)[i]).focus({ preventScroll: true }),
+  onShut: i => { (door ? door.a : $('.gm a', $$('.spot', spots)[i])).focus({ preventScroll: true }); door = null; },
 });
 spots.addEventListener('click', e => { const a = e.target.closest('.shot, h3, .gm a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); tale.open($$('.spot', spots).indexOf(a.closest('.spot'))); });
+
+/* the cave opens Isko where you stand, and closing it brings you back to the cave */
+$('#cave').addEventListener('click', e => { const a = e.target.closest('.gm a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation(); door = { a, i: PLACES.findIndex(p => p.id === a.hash.slice(7)) }; tale.open(door.i); });
 
 /* the city links go straight to the right photograph and give it the frame */
 $('#cities').addEventListener('click', e => {
@@ -351,6 +355,14 @@ when2($('#walls'), async () => {
   try { wall = await m.createWall({ canvas: $('#wall'), small }); } catch (e) { console.warn('Painted wall unavailable, showing the photo.', e); $('#walls').classList.remove('scrolly'); ScrollTrigger.refresh(); return; }
   paintWall(wallAt);
 });
+
+/* the painted shelter: bare rock until the reader reaches it, then every figure is outlined and filled in */
+when2($('#cave'), async () => {
+  const { createCave } = await import('./cave.js'), cave = createCave({ canvas: $('#rock'), gsap, still: () => calm.matches });
+  calm.addEventListener('change', () => cave.full());
+  if (calm.matches || $('.rock').getBoundingClientRect().top < innerHeight * 0.55) return;
+  cave.wipe(); ScrollTrigger.create({ trigger: '.rock', start: 'top 55%', once: true, onEnter: () => cave.play() });
+}, '120%');
 
 /* ------------------------------------------------------------ start */
 if (location.hash.length > 1 && location.hash !== '#main') { const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => { goTo(t); if (t.matches('.spot')) setTimeout(() => tale.open($$('.spot', spots).indexOf(t), false), calm.matches ? 0 : 900); }); }
