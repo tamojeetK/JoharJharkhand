@@ -117,7 +117,8 @@ p{text-wrap:pretty}
 .film .next{opacity:0;transition:opacity .9s linear}.film .next.on{opacity:1}
 .film i{position:absolute;inset:0;z-index:1;mix-blend-mode:multiply;opacity:0;transition:opacity 1.3s linear;pointer-events:none;background:var(--t)}
 .film i.on{opacity:1}
-.title{position:absolute;left:0;right:0;top:calc(50% + var(--y,0vh));padding-inline:5%;translate:0 -8.1vw;white-space:nowrap;transition:top 1.3s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 0 1.6vw rgb(8 52 24/var(--glow,.25)))}
+/* margin-top, not translate, sets its height: GSAP folds translate into fixed pixels, and a new language or window size would then be ignored */
+.title{position:absolute;left:0;right:0;top:calc(50% + var(--y,0vh));padding-inline:5%;margin-top:-8.1vw;white-space:nowrap;transition:top 1.3s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 0 1.6vw rgb(8 52 24/var(--glow,.25)))}
 /* the forest at Patratu carries the title as drawn. The other places need a deeper tint, and two need it lower down. */
 .t-patratu{--t:linear-gradient(#fff 33%,#46afa6 41%,#55b59a 50%,#fff 60%)}
 .t-saranda{--t:linear-gradient(#fff 30%,#7fc0a0 41%,#7cb87a 60%,#e6f2dc 76%,#fff)}
@@ -134,7 +135,7 @@ p{text-wrap:pretty}
 h1{font-size:15.1vw;line-height:.86;letter-spacing:-.022em}
 .secret{font-family:"Pinyon Script",cursive;font-size:7.27vw;line-height:1;margin:-1.35vw 1.35% 0 0;text-align:right;-webkit-text-stroke:.35px currentColor}
 html[lang=hi] h1{letter-spacing:0;line-height:1.1;font-size:17.5vw;text-align:center}
-html[lang=hi] .title{translate:0 -14vw}
+html[lang=hi] .title{margin-top:-14vw}
 html[lang=hi] .secret{font-family:var(--head);font-size:4.4vw;margin-top:.4vw;-webkit-text-stroke:0}
 .stamp{position:absolute;right:5px;bottom:76px;width:clamp(170px,20vw,340px);height:auto;filter:drop-shadow(0 5px 7px #0b2a1059);z-index:2}
 .sill{position:absolute;inset:auto 0 0;z-index:1;display:flex;align-items:center;gap:12px clamp(20px,2.6vw,40px);min-height:99px;padding:14px max(5%,var(--bw) + 14px) 14px 5%;background:#0a2a0f99;color:var(--cream)}
@@ -443,7 +444,14 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 /* small laptops: only the scene on screen is named, as on phones */
 @media(min-width:1001px) and (max-width:1260px){.scenes button{min-width:32px}.scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* laptops with a short window: the title sits higher so the stamp stays clear of it */
-@media(min-width:1001px) and (min-aspect-ratio:17/10){.title{translate:0 -10.4vw}html[lang=hi] .title{translate:0 -17.2vw}.stamp{width:min(20vw,31vh)}}
+@media(min-width:1001px) and (min-aspect-ratio:3/2){.title{margin-top:-10.4vw}html[lang=hi] .title{margin-top:-17.2vw}.stamp{width:min(20vw,31vh)}}
+/* shorter still: a smaller stamp, and the places that lower the title lower it less */
+@media(min-width:1001px) and (min-aspect-ratio:2/1){.stamp{width:27vh}.hero:has([data-now=saranda]){--y:2vh}.hero:has([data-now=betla]){--y:3vh}.hero:has([data-now=parasnath]){--y:1.5vh}}
+/* very wide windows: the lettering stops growing with the width, or it would fill the height */
+@media(min-width:1001px) and (min-aspect-ratio:9/4){
+  .title{width:225vh;margin:-23.4vh auto 0;padding-inline:11.25vh}h1{font-size:34vh}.secret{font-size:16.36vh;margin:-3.04vh 3vh 0 0}
+  html[lang=hi] .title{margin-top:-38.7vh}html[lang=hi] h1{font-size:39.4vh}html[lang=hi] .secret{font-size:9.9vh;margin-top:.9vh}
+}
 
 @media(max-width:1000px){
   .top nav,.top .lang{display:none}.top .menu{display:inline-flex}
@@ -474,11 +482,11 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
 @media(max-width:1000px) and (max-height:780px){.walls.scrolly .steps{row-gap:12px}}
 @media(max-width:720px){
   /* phones: the title runs edge to edge, and only the scene now showing spells out its name */
-  .title{padding-inline:16px;translate:0 -22vw}
+  .title{padding-inline:16px;margin-top:-22vw}
   h1{font-size:15.2vw}
   .secret{font-size:10.7vw;margin:.3vw 0 0}
   html[lang=hi] h1{font-size:23vw}html[lang=hi] .secret{font-size:6.6vw}
-  html[lang=hi] .title{translate:0 -30vw}
+  html[lang=hi] .title{margin-top:-30vw}
   .sill{padding-inline:16px}
   .stamp{width:min(44vw,210px,25vh);right:8px}
   .scenes{gap:0;justify-content:space-between}
@@ -505,17 +513,18 @@ html[lang=hi] .foot .bye{font-size:clamp(44px,8.6vw,146px);line-height:1.3;lette
   .sheet{background-size:auto 40px,100% 64px,auto;background-position:50% calc(100% - 12px),0 100%,0 0}
 }
 /* short phones: the title stays up so the stamp has room under it */
+@media(max-width:720px) and (max-height:780px){.title{margin-top:-24vw}html[lang=hi] .title{margin-top:-34vw}}
 @media(max-width:720px) and (max-height:700px){.hero{--y:0vh!important}.stamp{width:19vh}}
 /* phones and tablets held sideways: one low bar, a smaller stamp, and the whole landing in one view */
 @media(max-width:1000px) and (min-aspect-ratio:11/10){
   .hero{height:max(100svh,330px)}
-  .title{padding-inline:5%;translate:0 -9.6vw}h1{font-size:15.1vw}.secret{font-size:7.27vw;margin:-1.35vw 1.35% 0 0}
-  html[lang=hi] .title{translate:0 -15.6vw}html[lang=hi] h1{font-size:17.5vw}html[lang=hi] .secret{font-size:4.4vw;margin-top:.4vw}
+  .title{padding-inline:5%;margin-top:-9.6vw}h1{font-size:15.1vw}.secret{font-size:7.27vw;margin:-1.35vw 1.35% 0 0}
+  html[lang=hi] .title{margin-top:-15.6vw}html[lang=hi] h1{font-size:17.5vw}html[lang=hi] .secret{font-size:4.4vw;margin-top:.4vw}
   .sill{flex-wrap:nowrap;min-height:78px;gap:12px 18px;padding:8px max(5%,var(--bw) + 10px) 8px 5%}.here{margin-right:0}.play,.scenes{order:0}.where{font-size:16px}.yes{letter-spacing:.12em}
   .scenes{flex:none;margin-left:auto;gap:0 4px}.scenes button{min-width:26px;font-size:12px;letter-spacing:.06em}.scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .stamp{width:min(18vw,27vh);bottom:62px;right:8px}
 }
-@media(max-width:1000px) and (min-aspect-ratio:17/10){.hero{--y:0vh!important}.title{translate:0 -11.2vw}html[lang=hi] .title{translate:0 -17.2vw}.stamp{width:21vh;bottom:56px}}
+@media(max-width:1000px) and (min-aspect-ratio:17/10){.hero{--y:0vh!important}.title{margin-top:-11.2vw}html[lang=hi] .title{margin-top:-17.2vw}.stamp{width:21vh;bottom:56px}}
 @media(max-width:800px) and (min-aspect-ratio:11/10){.scenes{display:none}}
 @media(max-width:350px){.scenes button{min-width:37px;letter-spacing:.06em}.where{font-size:15px}.yes{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
