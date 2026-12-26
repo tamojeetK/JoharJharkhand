@@ -220,6 +220,7 @@ function wakeScroll() { if (lenis?.isStopped) lenis.start(); }   // only if stop
 function goTo(to, done) {
   const y = typeof to === 'number' ? to : to.getBoundingClientRect().top + scrollY - (to.id === 'places' || to.id === 'far' ? 40 : to === spots || to.matches('.spot') ? 84 : 0);
   if (!lenis) { scrollTo({ top: y, behavior: 'auto' }); done?.(); return; }
+  lenis.resize();   // the page may have grown since the scroller last measured it, and it will not go past the height it knows
   // a long way off: hop close first, so the page does not race past in a blur
   const far = y - scrollY; if (Math.abs(far) > innerHeight * 5) lenis.scrollTo(y - Math.sign(far) * innerHeight * 1.6, { immediate: true, force: true });
   lenis.scrollTo(y, { duration: 1.5, force: true, onComplete: () => done?.() });
@@ -362,6 +363,14 @@ when2($('#cave'), async () => {
   calm.addEventListener('change', () => cave.full());
   if (calm.matches || $('.rock').getBoundingClientRect().top < innerHeight * 0.55) return;
   cave.wipe(); ScrollTrigger.create({ trigger: '.rock', start: 'top 55%', once: true, onEnter: () => cave.play() });
+}, '120%');
+
+/* Baharagora: the view pulls back from the town while the three borders are sewn in */
+when2($('#baharagora'), async () => {
+  const { createHome } = await import('./home.js'), home = createHome({ box: $('.sky'), gsap, still: () => calm.matches });
+  calm.addEventListener('change', () => home.full());
+  if (calm.matches || $('.sky').getBoundingClientRect().top < innerHeight * 0.5) return;
+  home.wipe(); ScrollTrigger.create({ trigger: '.sky', start: 'top 50%', once: true, onEnter: () => home.play() });
 }, '120%');
 
 /* ------------------------------------------------------------ start */

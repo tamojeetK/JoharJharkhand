@@ -66,6 +66,15 @@ Every factual line on the page has a source here. Lines without a good source we
 | Festival months | Sarhul Mar to Apr, Karma Aug to Sep, Sohrai Oct to Nov | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals), [Jharkhand Tourism](https://tourism.jharkhand.gov.in/festivals) |
 | Chhau at Chaitra Parva, Mar to Apr | inscribed by UNESCO in 2010 | [UNESCO](https://ich.unesco.org/en/RL/chhau-dance-00337), [Outlook](https://www.outlookindia.com/traveller/jharkhand-chaitra-parva-chhau) |
 | Shravani Mela, Jul to Aug | "31st July- 28th August 2026" | [II](https://www.incredibleindia.gov.in/en/festivals-and-events/jharkhand/shravani-mela-deogarh) |
+| Baharagora: birthplace and hometown | "it is my birthplace and hometown" | the project owner |
+| Baharagora: about 90 km from Jamshedpur | "90km (56mi) from Jamshedpur" | [Wikipedia, Baharagora](https://www.wikiwand.com/en/articles/Baharagora) |
+| Baharagora: where three states meet | "तीन राज्यों के संगम स्थल बहरागोड़ा" | [Dainik Jagran, 27 July 2016](https://www.jagran.com/jharkhand/west-singhbhum-three-thusand-old-temple-chitreshwar-14392065.html) |
+| Baharagora: the three borders touch at one point about 6 km south of town | measured: 6.4 km in a straight line from the town's map point to the point the three state borders share, 22.2180° N 86.7250° E | Overture Maps Foundation, release 2026-12-16.0, divisions theme |
+| Baharagora block: six in ten speak Bengali, most others Santali, Odia or Mundari | 2011 census: Bengali 59.6%, Santali 18.3%, Odia 11.9%, Mundari 8.48% | [Wikipedia, Baharagora block](https://en.wikipedia.org/wiki/Baharagora_block) |
+| Gajan: mid-April 2026, evening bath in the river, walk to the temple | "बाबा चित्रेश्वर शिव मंदिर में शाम को भोक्ताओं ने स्वर्णरखा नदी में स्नान कर पुजारी से पूजा करायी। इसके बाद नगर परिक्रमा करते हुए मंदिर पहुंचे" | [Hindustan, 14 April 2026](https://www.livehindustan.com/jharkhand/ghatsila/story-grand-celebration-of-gajan-festival-at-baba-chitreshwar-and-baba-bhuteshwar-temples-201776109793014.html) |
+| Gajan: Chhau at night | "रात को छऊ नृत्य का आयोजन भी किया गया" | [Hindustan, 14 April 2026](https://www.livehindustan.com/jharkhand/ghatsila/story-grand-celebration-of-gajan-festival-at-baba-chitreshwar-and-baba-bhuteshwar-temples-201776109793014.html) |
+| Subarnarekha means a streak of gold | "Subarnarekha, meaning 'streak of gold' is the lifeline of the tribal and fisher folk communities" (search extract) | [Gold Hunt in the Subarnarekha, a report](https://www.academia.edu/23551849/GOLD_HUNT_IN_THE_SUBARNAREKHA_A_Report) |
+| Wide banks of pale sand south of Baharagora | seen in the satellite picture of 7 November 2026 | Copernicus Sentinel-2, scene `S2C_45QVE_20261107_0_L2A` |
 
 ## Left out because sources disagree or are missing
 
@@ -77,6 +86,8 @@ Every factual line on the page has a source here. Lines without a good source we
 - **Trail lengths in kilometres.** No source found. The day counts on the travel passes come from the first design of this site and are a plan, not a sourced fact.
 - **From the first design:** "0% tourist crowds", "30%+ forest cover" and "468 ft" for Lodh Falls. No source found, or sources disagree.
 - **"One of India's oldest national parks"** for Betla, from the current live page. II says it became a national park in 1989.
+- **The age of the Chitreshwar temple.** One page says about 400 years, one says 10th century, and people nearby say 3000 years. The page gives none.
+- **The village of the Bhooteshwar temple.** The district site says Gada, Hindustan says Bahulia. The page does not mention this temple.
 
 ## Needs a person to check
 
@@ -139,6 +150,19 @@ Rejected: "Sunset in netarhatt, jharkhand.jpg". It shows cedar-like trees and wh
 - `mural-lines.webp` and `mural-fills.webp` are the black lines and the coloured fills lifted from Kingshuk Mondal's Isko photo. The scroll animation lays them down in order, then shows the untouched photo. The man in the photo is never cut out or placed on another wall.
 - `data/mural.json` holds the brush paths traced over that photo.
 
+## Baharagora from above
+
+`img/baharagora.webp` and `img/baharagora-tall.webp` are a real satellite picture taken on 7 November 2026: Copernicus Sentinel-2, scene
+`S2C_45QVE_20261107_0_L2A`, 10 m to a pixel. It was brightened, and a little of the near-infrared band was added to the green so that leaf reads as leaf.
+Contains modified Copernicus Sentinel data 2026.
+
+The threads (`js/home.js`) are the real state borders from Overture Maps Foundation (© OpenStreetMap contributors), simplified to about 30 m. They
+are not a legal survey, and in that data the border loops around Chitreshwar. The thread is left out where that name is written. The states' own names
+in Hindi, Bengali and Odia are the ones in the same Overture release.
+
+There is no photo taken in Baharagora yet. Wikimedia Commons has one named [Chitreshwar Shiv Mandir](https://commons.wikimedia.org/wiki/File:Shivmandir1.jpg);
+its licence was not checked, because Commons refused this project's automated downloads.
+
 ## The film
 
 Rendered in Blender 5.3 for this page, together with the climb over Saranda. They are not footage and not photographs. The page itself no
@@ -174,4 +198,5 @@ Below the climb no picture of a place comes from the film. `img/mask-steps.webp`
 
 Gloock, Pinyon Script, Playfair Display and Plus Jakarta Sans for English. Rozha One and Mukta for Hindi. Noto Sans Ol Chiki for
 ᱡᱚᱦᱟᱨ. All under the SIL Open Font License (copies in `fonts/`). `rozha-devanagari-few.woff2` holds only the letters the English
-page needs; the full Devanagari files load on the Hindi page.
+page needs; the full Devanagari files load on the Hindi page. The states' names on the Baharagora picture are in Rozha One, Noto Serif Bengali and
+Noto Serif Oriya, and `states-hindi.woff2`, `states-bengali.woff2` and `states-odia.woff2` hold only the letters of those three names.
