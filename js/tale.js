@@ -1,11 +1,11 @@
-/* A place opened up: its photograph grows out of the gallery to fill the left of the screen, the Kukhna frame is woven
+/* A place opened up: its photograph grows out of the gallery to fill the left of the screen, a Sohrai border is painted
    round the whole of it, and the page beside it says when to go, how far it is and what to pair it with.
    It is a real dialog, so the keyboard, the Escape key and the Back button all work, and with motion off it simply opens. */
 import { PHOTOS, PLACES, MONTHS } from './data.js';
-import { sew } from './sew.js';
+import { brush } from './brush.js';
 
 export function createTale({ gsap, box, still, tx, hi, pic, credit, address, picked, onPick, shown, onOpen, onClose, onShut }) {
-  const $ = s => box.querySelector(s), lens = $('.lens'), read = $('.read'), more = $('.more'), cr = $('.cr'), leaf = $('.leaf'), frame = sew(box);
+  const $ = s => box.querySelector(s), lens = $('.lens'), read = $('.read'), more = $('.more'), cr = $('.cr'), leaf = $('.leaf'), frame = brush(box);
   let i = 0, view = 0, line = null, over = false;
   const at = id => PLACES.findIndex(p => p.id === id), id = k => `#place-${PLACES[k].id}`, say = k => (hi() ? { ...PLACES[k], ...PLACES[k].hi } : PLACES[k]);
   const views = () => [PLACES[i].img, ...(PLACES[i].more || [])], next = d => { const all = shown(); return all[(all.indexOf(i) + d + all.length) % all.length]; };
@@ -37,7 +37,7 @@ ${raw.pair ? `<section><h3>${tx('hPair', 'Pair it with')}</h3><p class="mates">$
   /* the picture in the gallery that this one grows from, if it can be seen */
   const from = () => { const e = document.querySelector(`#place-${PLACES[i].id} .shot img`), r = e?.getBoundingClientRect(); return r && r.width && r.bottom > 40 && r.top < innerHeight - 40 && r.right > 20 && r.left < innerWidth - 20 ? { e, r } : null; };
   const boxOf = r => ({ left: r.left, top: r.top, width: r.width, height: r.height });
-  const paper = o => `rgba(255,253,246,${o})`;
+  const paper = o => `rgba(245,221,184,${o})`;
   const settle = () => { gsap.set(lens, { clearProps: 'all' }); gsap.set([read, more, cr, box, $('form')], { clearProps: 'opacity,clipPath,backgroundColor,visibility' }); };
 
   function open(k, push = true) {

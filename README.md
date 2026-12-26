@@ -8,8 +8,8 @@ Parasnath, Hundru Falls and Dassam Falls. The name of the state sits across it i
 first ridge of Saranda until hill after hill is in view. Below that every picture of a place is a real photograph:
 two cities, twelve places with a trip finder, and the boats on Maithon Lake. Tap a place and its photo grows to fill the screen,
 with the best months, the distance and what to pair it with beside it. There are three travel passes that unfold into strips of
-postcards, a Sohrai wall that is painted as you scroll, six crafts, a calendar and the distances from Ranchi. Borders from the Kukhna shawl run through the page as picture frames
-and as bands between its parts. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
+postcards, a Sohrai wall that is painted as you scroll, six crafts, a calendar and the distances from Ranchi. The large photos stand in
+painted Sohrai borders, and bands from the Kukhna shawl run between parts of the page. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
 
 ## Run it
 
@@ -39,7 +39,7 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `js/main.js` | Language, trip finder, filters, travel passes, saved trails and scroll motion |
 | `js/climb.js`, `film/climb/` | The climb over Saranda: 41 pictures drawn on a canvas as you scroll, and the cut-outs of the first ridge |
 | `js/tale.js` | A place opened to fill the screen: the growing photo, the months, the distances and the way back |
-| `js/sew.js` | Weaves the Kukhna frame round a picture, stitch by stitch |
+| `js/brush.js` | Paints the Sohrai frame round a picture: the black line first, the colour behind it |
 | `js/beads.js` | Cuts the wavy edges of the menu |
 | `js/post.js` | Draws the stamps and postmarks |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
@@ -102,7 +102,12 @@ All the photos share one colour treatment, so they look like one set: the same l
 morning sky where the original was bare white. Nothing was painted in or taken out. A new photo will look better if you bring it close
 to its neighbours before adding it.
 
-The woven frame is `img/frame.svg`. Put the class `kf` on the box around a picture to give it one. `--f` sets its width.
+The frames are painted Sohrai borders. Put the class `kf` on the box around a picture to give it one, and `--f` sets its width.
+`kf` alone is half-moons and sprigs, `kf vine` is a vine with birds and flowers, and `kf flank` is the striped side of a deer.
+Each design is two files, `img/sohrai-NAME-colour.svg` and `img/sohrai-NAME-line.svg`; `img/sohrai-band.svg` is the vine as a
+straight band. Pictures without a frame have softly rounded corners, set once by `--r` in `css/site.css`.
+
+`js/sew.js` and `img/frame.svg` belong to the earlier woven frame. Nothing uses them any more, so they can be deleted.
 
 Two pictures in the craft section, the Seraikela mask and the Dokra pot, are made pictures of the steps, not photos.
 `SOURCES.md` names two openly licensed photos that could replace them. Replace the `<img>`, its `alt` text and the credit line under it:
