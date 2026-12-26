@@ -1,8 +1,8 @@
-/* Gloock for headlines, Yatra One for the line under the title and for notes in a painter's hand, Playfair Display for the names of places
-   and Plus Jakarta Sans for everything you read. In Hindi, Rozha One and Mukta take over, and Yatra One stays.
-   JHARKHAND on the landing page and the credit in the footer are drawings (img/jharkhand*.svg, img/by*.svg), not a typeface. */
+/* Gloock for headlines, Playfair Display for the names of places, Plus Jakarta Sans for everything you read, and Homemade Apple for words in the
+   creator's own hand. In Hindi: Rozha One, Mukta, and Kalam for the handwriting. The title on the landing page and the credit in the footer are drawings,
+   not typefaces: their fonts may not be passed on, so only the finished letters are here. */
 @font-face{font-family:Gloock;font-weight:400;font-display:swap;src:url(../fonts/gloock-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:'Yatra One';font-weight:400;font-display:swap;src:url(../fonts/yatra-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Homemade Apple';font-weight:400;font-display:swap;src:url(../fonts/homemade-apple-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Playfair Display';font-weight:600;font-display:swap;src:url(../fonts/playfair-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url(../fonts/jakarta-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:'Plus Jakarta Sans';font-weight:500;font-display:swap;src:url(../fonts/jakarta-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
@@ -13,7 +13,7 @@
 @font-face{font-family:'Rozha Hindi';font-weight:400;font-display:swap;src:url(../fonts/rozha-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF}
 @font-face{font-family:'Mukta Hindi';font-weight:300 450;font-display:swap;src:url(../fonts/mukta-devanagari-400.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF}
 @font-face{font-family:'Mukta Hindi';font-weight:451 700;font-display:swap;src:url(../fonts/mukta-devanagari-600.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF}
-@font-face{font-family:'Yatra One';font-weight:400;font-display:swap;src:url(../fonts/yatra-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:'Kalam Hindi';font-weight:400;font-display:swap;src:url(../fonts/kalam-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF}
 /* the three states' own names on the Baharagora picture, and no other letters */
 @font-face{font-family:'State Names';font-weight:400;font-display:swap;src:url(../fonts/states-hindi.woff2) format('woff2');unicode-range:U+0900-097F}
 @font-face{font-family:'State Names';font-weight:400;font-display:swap;src:url(../fonts/states-bengali.woff2) format('woff2');unicode-range:U+0980-09FF}

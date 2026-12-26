@@ -29,8 +29,8 @@ function stitches(text, long, gap) {
 
 export function createHome({ box, gsap, still }) {
   const fly = box.querySelector('.fly'), canvas = box.querySelector('canvas'), svg = box.querySelector('svg'), g = canvas.getContext('2d');
-  const names = [...svg.querySelectorAll('.far-name')], river = svg.querySelector('.river'), tall = matchMedia('(max-aspect-ratio: 4/5)');
-  let V, k = 1, sewn = [], S = [], knot = 0, run = null; const at = { p: 1, k: 1 };
+  const names = [...svg.querySelectorAll('.far-name')], river = svg.querySelector('.river'), pin = svg.querySelector('.drop'), tall = matchMedia('(max-aspect-ratio: 4/5)');
+  let V, k = 1, sewn = [], S = [], knot = 0, run = null; const at = { p: 1, k: 1, y: 0, r: 0 };
 
   function line(pts, w, colour, dx = 0, dy = 0) { g.strokeStyle = colour; g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x + dx, y + dy)); g.stroke(); }
   function sew(pts, colour, w) { line(pts, w + 1, '#0b27107a', w * .28, w * .42); line(pts, w, colour); line(pts, w * .26, '#ffffff8c', -w * .14, -w * .2); }
@@ -53,12 +53,16 @@ export function createHome({ box, gsap, still }) {
     fly.style.transformOrigin = `${ox + (TOWN[0] - V[0]) * k}px ${oy + (TOWN[1] - V[1]) * k}px`;
     const z = tall.matches ? 1.25 : 1; S = BORDERS.map(b => stitches(b, 25 * z, 15 * z)); sewn = S.map(() => 0); knot = 0; draw();
   }
-  function full() { run?.kill(); run = null; at.p = at.k = 1; gsap.set([fly, names, river], { clearProps: 'transform,opacity' }); size(); }
-  function wipe() { at.p = at.k = 0; gsap.set(fly, { scale: tall.matches ? 1.5 : 1.7 }); gsap.set([names, river], { opacity: 0 }); size(); }
+  function stand() { pin.setAttribute('transform', `translate(0 ${at.y}) rotate(${at.r})`); }   // it turns about its own point, which is at 0,0
+  function full() { run?.kill(); run = null; at.p = at.k = 1; at.y = at.r = 0; stand(); gsap.set([fly, names, river, pin], { clearProps: 'transform,opacity' }); size(); }
+  function wipe() { at.p = at.k = 0; at.y = -190; at.r = 9; stand(); gsap.set(fly, { scale: tall.matches ? 1.5 : 1.7 }); gsap.set([names, river, pin], { opacity: 0 }); size(); }
   function play() {
     if (still()) return full();
     run = gsap.timeline({ onComplete: () => gsap.set(fly, { clearProps: 'transform' }) })
       .to(fly, { scale: 1, duration: 4.4, ease: 'power3.inOut' }, 0)
+      .to(pin, { opacity: 1, duration: .2, ease: 'none' }, .15)   // the pin goes in first, then quivers
+      .to(at, { y: 0, r: 0, duration: .5, ease: 'power3.in', onUpdate: stand }, .15)
+      .to(at, { r: -5, duration: .09, yoyo: true, repeat: 3, ease: 'sine.inOut', onUpdate: stand }, .65)
       .to(at, { p: 1, duration: 3.6, ease: 'power1.inOut', onUpdate: draw }, .9)
       .to(at, { k: 1, duration: .9, ease: 'none', onUpdate: draw }, 4.4)
       .to(names, { opacity: 1, duration: 1.1, stagger: .28, ease: 'power1.out' }, 3.3)

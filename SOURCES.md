@@ -196,21 +196,32 @@ Below the climb no picture of a place comes from the film. `img/mask-steps.webp`
 
 ## Typefaces
 
-Gloock, Playfair Display and Plus Jakarta Sans for English. Rozha One and Mukta for Hindi. Yatra One for the line under the title and the notes, in both. Noto Sans Ol Chiki for
+Gloock, Playfair Display and Plus Jakarta Sans for English. Rozha One and Mukta for Hindi. Kalam for Hindi handwriting. Noto Sans Ol Chiki for
 ᱡᱚᱦᱟᱨ. All under the SIL Open Font License (copies in `fonts/`). `rozha-devanagari-few.woff2` holds only the letters the English
 page needs; the full Devanagari files load on the Hindi page. The states' names on the Baharagora picture are in Rozha One, Noto Serif Bengali and
 Noto Serif Oriya, and `states-hindi.woff2`, `states-bengali.woff2` and `states-odia.woff2` hold only the letters of those three names.
 
-Yatra One, in the words of its page on Google Fonts: "a Devanagari and Latin libre font inspired by the hand-painted signage of the Mumbai local railway",
-in which "the Latin adopts a Devanagari brush angle" (https://github.com/google/fonts/tree/main/ofl/yatraone).
+English handwriting, on the note, the Baharagora picture and the travel passes, is Homemade Apple by Font Diner, under the Apache License 2.0
+(`fonts/LICENSE-homemadeapple.txt`).
 
-Two pieces of lettering are drawings and not a typeface:
+Some words are drawings and not typefaces. Their fonts are not in this repository; only the finished letters are:
 
-- JHARKHAND and झारखंड on the landing page (`img/jharkhand.svg`, `img/jharkhand-hi.svg`) were drawn bead by bead on a square grid for this site.
-  Each point in the drawing is one bead. The Hindi letters were checked against Mukta.
-- The credit in the footer (`img/by*.svg`) is set in Array Semibold by the Indian Type Foundry, from Fontshare. The heart was drawn on the same grid.
+- **The title on the landing page.** The project owner chose the fonts and supplied them, with the layout. The notices below are inside the font files.
+
+  | Words | Font | What its file says |
+  | --- | --- | --- |
+  | JHARKHAND | Al Nevrada | "AL_Nevrada_PersonalUseOnly"; "Copyright (c) 2019, Aluyeah https://behance.net/aluyeahstudio" |
+  | India's best kept Secret | Billa Mount | "Copyright © 2020 by Kana Widana. All rights reserved."; "just for personal use"; "www.alitdesign.net/license" |
+  | झारखंड | AMS Indu | "Copyright (c) 2017 by ArtoMania Studio Pvt. Ltd.. All rights reserved. IndiaFont.com" |
+
+  **If this site is used for anything but a personal concept, these three need a licence from their makers first.** The spelling of झारखंड in AMS Indu
+  was checked by eye against Mukta. The Hindi line under it is Kalam.
+- **The credit in the footer** (`img/by*.svg`) is set in Array Semibold by the Indian Type Foundry, from Fontshare. The heart was drawn on the same grid.
   The ITF Free Font License (version 2.0, 17 August 2026) says: "You may use the Font Software to create logos, wordmarks, graphic elements, images,
-  vector files, scalable drawings and other creative works." It does not allow the font files to be passed on through a "repository", so only the finished drawing is here.
+  vector files, scalable drawings and other creative works." It does not allow the font files to be passed on through a "repository".
 
-The project owner also pointed to Kihim and Priestacy. JHARKHAND was hard to read in Kihim. The free copy of Priestacy says "This demo font is for PERSONAL USE ONLY!"
-(https://www.dafont.com/priestacy.font), so it was not used.
+## Supplied by the project owner
+
+- `img/pin.webp` (the red pin on Baharagora) and `img/note.webp`, `img/note-tall.webp` (the torn page) were cut out of two pictures the project owner sent.
+  The pin's shadow was drawn for this site, and the narrow page is the same page with its middle left out. **Who made the two pictures, and under what licence, is not known.**
+- The words on the note are the ones already on the page, with the heading the project owner asked for.

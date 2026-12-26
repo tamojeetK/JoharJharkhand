@@ -41,12 +41,13 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `js/tale.js` | A place opened to fill the screen: the growing photo, the months, the distances and the way back |
 | `js/brush.js` | Paints the Sohrai frame round a picture: the black line first, the colour behind it |
 | `js/beads.js` | Cuts the wavy edges of the menu |
-| `js/title.js`, `img/jharkhand*.svg` | The name of the state in marigold beads: each point in the drawing is one bead, and the beads swing when a hand passes through them |
+| `js/title-hi.js` | The Hindi title as a drawing. The English one is in `index.html`, in `.lock`. Both keep their layout at every size: `--w` in `css/site.css` sets the width |
 | `img/by*.svg` | The credit in the footer, in beads |
 | `js/post.js` | Draws the stamps and postmarks |
 | `js/wall.js` | The wall that paints itself (2D canvas) |
 | `js/cave.js` | The Isko rock shelter: every figure is outlined, then filled in, and painted again when you point at it |
 | `js/home.js`, `img/baharagora*.webp` | Baharagora from above: the three state borders are sewn in while the view pulls back from the town |
+| `img/pin.webp`, `img/note*.webp` | The pin on Baharagora and the torn page of the note. The narrow page is for phones; each line of writing sits on a line of the paper |
 | `css/site.css` | All styles |
 | `data/` | Brush paths for the painted wall |
 | `img/`, `fonts/`, `vendor/` | Pictures, typefaces, and local copies of the libraries |
