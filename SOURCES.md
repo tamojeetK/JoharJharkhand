@@ -87,7 +87,7 @@ From Wikimedia Commons and Pexels. Files ending in `-720` are smaller copies of 
 
 **Changes made to them.** They are cropped, and their light and colour are matched to each other: exposure, contrast, white balance, the
 hue and strength of greens and blues, and a pale blue tint where a sky was bare white. Nothing was painted in or taken out, and no
-person was changed. The pictures of the Isko wall and of the painter at work are only cropped, so the pigments stay as photographed. The changed versions of the
+person was changed. The pictures of the Isko wall, the wall in Seraikela and the painter at work are only cropped or resized, so the pigments stay as photographed. The changed versions of the
 CC BY-SA photos are under the same licence as the originals.
 
 | File | Photo | Photographer | Licence |
@@ -96,6 +96,7 @@ CC BY-SA photos are under the same licence as the originals.
 | `mural.webp`, `mural-tall.webp`, `mural-lines.webp`, `mural-fills.webp`, `isko.webp` | [Munda man and Sohrai wall, Isko](https://commons.wikimedia.org/wiki/File:A_Munda_tribesman_sitting_in_front_of_wall_decorated_with_Munda_style_Sohrai_Painting_at_Isko_Village,_Hazaribagh.jpg) | Kingshuk Mondal | CC BY 4.0 |
 | `dassam.webp`, `w-fall.webp` | [Dassam Falls 02](https://commons.wikimedia.org/wiki/File:Dassam_Falls,_Jharkhand,_India_02.jpg) | Kingshuk Mondal | CC BY 4.0 |
 | `patratu.webp`, `w-hill.webp` | [Patratu valley](https://commons.wikimedia.org/wiki/File:Patratu_valley.jpg) | TribhuwanKumar | CC BY-SA 4.0 |
+| `seraikela-wall.webp` | [Woman painting a wall](https://www.pexels.com/photo/a-woman-wearing-headscarf-painting-on-a-wooden-wall-14382802/). The page says Saraikela, Jharkhand. It is the main picture for Isko, and its caption names Seraikela. The page does not call the pattern Sohrai, so neither does this site. | Kumar Kranti Prasad | Pexels |
 | `betla.webp` | [Wild gaur](https://commons.wikimedia.org/wiki/File:Wild_gaur.jpg) | Marian kispotta | CC BY-SA 4.0 |
 | `maluti.webp` | [Cluster of temples, Maluti](https://commons.wikimedia.org/wiki/File:%221._Cluster_Of_Temples_in_the_village_of_Maluti_in_the_Dumka_district_of_Jharkhand.jpg) | amitabho58 | CC BY-SA 3.0 |
 | `painter.webp` | [Sohrai painting, Jharkhand](https://commons.wikimedia.org/wiki/File:Sohrai_painting,_Jharkhand.jpg) | Shreyashprashu | CC BY-SA 4.0 |
