@@ -47,7 +47,7 @@ export async function startShell({ words, drawn = () => {} }) {
     if (!to.hasAttribute('tabindex')) to.tabIndex = -1; to.focus({ preventScroll: true });
   });
 
-  const want = new URLSearchParams(location.search).get('lang') || store.get('lang') || 'en';
+  const asked = new URLSearchParams(location.search).get('lang'), want = asked || store.get('lang') || 'en'; if (asked) store.set('lang', asked);   // a shared Hindi link stays Hindi on the next page
   await setLang(want === 'hi' ? 'hi' : 'en', false);
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {

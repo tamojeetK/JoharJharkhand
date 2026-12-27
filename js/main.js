@@ -272,7 +272,7 @@ function startLenis() {
 }
 
 /* words first, so the motion below has something to move */
-const want = new URLSearchParams(location.search).get('lang') || store.get('lang') || 'en';
+const asked = new URLSearchParams(location.search).get('lang'), want = asked || store.get('lang') || 'en'; if (asked) store.set('lang', asked);   // a shared Hindi link stays Hindi on the next page
 await setLang(want === 'hi' ? 'hi' : 'en', false);
 
 const mm = gsap.matchMedia();
