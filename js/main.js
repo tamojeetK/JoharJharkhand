@@ -216,7 +216,7 @@ const sheet = $('#sheet'), top = $('#top'), menuBtn = $('#menuBtn');
 menuBtn.addEventListener('click', () => { sheet.showModal(); lenis?.stop(); });
 thread($$('.bead'), gsap, calm.matches);
 /* the bead for the part of the page in view turns green */
-const parts = new Map($$('.top nav a').map(a => [$(a.getAttribute('href')), a]));
+const parts = new Map($$('.top nav a[href^="#"]').map(a => [$(a.getAttribute('href')), a]));
 const inView = new IntersectionObserver(es => es.forEach(e => { const a = parts.get(e.target); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54% 0px' });
 parts.forEach((_, s) => inView.observe(s));
 sheet.addEventListener('close', wakeScroll);
@@ -338,6 +338,9 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   /* the year is woven in, the roads are stitched out */
   gsap.from('#cal .bar', { clipPath: 'inset(0% 100% 0% 0%)', duration: 0.9, stagger: 0.07, ease: 'power2.out', scrollTrigger: { trigger: '#cal', start: 'top 72%', once: true } });
   gsap.fromTo('#rows .way', { clipPath: 'inset(-20px 100% -20px -20px)' }, { clipPath: 'inset(-20px -140px -20px -20px)', duration: 1.1, stagger: 0.08, ease: 'power2.out', clearProps: 'clipPath', scrollTrigger: { trigger: '#rows', start: 'top 78%', once: true } });
+
+  /* the dancers on the way to the festivals page go by as you scroll */
+  gsap.fromTo('.ring', { x: -240 }, { x: 240, ease: 'none', scrollTrigger: { trigger: '.deep', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
 
   /* tassels swing when you scroll and settle on their own */
   $$('.fringe').forEach(fr => {
