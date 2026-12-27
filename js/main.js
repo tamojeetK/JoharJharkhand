@@ -342,6 +342,8 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   /* the dancers on the way to the festivals page go by as you scroll */
   gsap.fromTo('.ring', { x: -240 }, { x: 240, ease: 'none', scrollTrigger: { trigger: '.deep', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
 
+  gsap.fromTo('.thali', { rotation: -50 }, { rotation: 40, ease: 'none', scrollTrigger: { trigger: '.taste', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });   // and the plate rolls by on the way to the food page
+
   /* tassels swing when you scroll and settle on their own */
   $$('.fringe').forEach(fr => {
     let a = 0, v = 0, sees = false;
