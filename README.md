@@ -50,6 +50,7 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `js/home.js`, `img/baharagora*.webp` | Baharagora from above: the three state borders are sewn in while the view pulls back from the town |
 | `img/pin.webp`, `img/note*.webp` | The pin on Baharagora and the torn page of the note. The narrow page is for phones; each line of writing sits on a line of the paper |
 | `css/site.css` | All styles |
+| `css/frames.css` | The three painted Sohrai borders, written into the stylesheet so a frame never waits for a picture. Edit the drawings in `img/sohrai-*.svg`, then put them back here |
 | `data/` | Brush paths for the painted wall |
 | `img/`, `fonts/`, `vendor/` | Pictures, typefaces, and local copies of the libraries |
 | `SOURCES.md` | The source of every fact and photo, and what still needs checking |

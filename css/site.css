@@ -62,13 +62,10 @@ p{text-wrap:pretty}
 .wrap.cr{max-width:calc(58ch + 2*var(--gut))}
 
 /* the painted frame: a Sohrai border on mud, round the four sides of a picture. --f is its width.
-   Three designs, each in two layers: the colours, and the black line that goes over them. */
-.kf{--f:clamp(18px,2.4vw,38px);--fc:url(../img/sohrai-moons-colour.svg);--fl:url(../img/sohrai-moons-line.svg);position:relative;border:var(--f) solid #0000;background:var(--mud)}
-.kf.vine{--fc:url(../img/sohrai-vine-colour.svg);--fl:url(../img/sohrai-vine-line.svg)}
-.kf.flank{--fc:url(../img/sohrai-flank-colour.svg);--fl:url(../img/sohrai-flank-line.svg)}
+   Three designs, each in two layers: the colours, and the black line that goes over them. They are drawn in frames.css. */
+.kf{--f:clamp(18px,2.4vw,38px);position:relative;border:var(--f) solid #0000;background:var(--mud)}
 /* the border colour is never seen, but it must not be transparent: Safari then takes the layer for empty and paints no frame round an opened place */
-.kf::before,.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid var(--mud);border-image:var(--fl) 60/var(--f) round;pointer-events:none}
-.kf::before{border-image-source:var(--fc)}
+.kf::before,.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid var(--mud);border-image-slice:60;border-image-width:var(--f);border-image-repeat:round;pointer-events:none}
 /* half painted: --la and --lb are how far the line has run along the first side it meets and the next, --ca and --cb the colour behind it (js/brush.js) */
 .kf.wet::before{--go:var(--ca);--on:var(--cb)}.kf.wet::after{--go:var(--la);--on:var(--lb)}
 .kf.wet::before,.kf.wet::after{--t:#000 calc(100% - 26px),#0000;-webkit-mask:linear-gradient(90deg,var(--t)) 0 0/var(--go) var(--f) no-repeat,linear-gradient(var(--t)) 100% 0/var(--f) var(--on) no-repeat,linear-gradient(270deg,var(--t)) 100% 100%/var(--go) var(--f) no-repeat,linear-gradient(0deg,var(--t)) 0 100%/var(--f) var(--on) no-repeat;mask:linear-gradient(90deg,var(--t)) 0 0/var(--go) var(--f) no-repeat,linear-gradient(var(--t)) 100% 0/var(--f) var(--on) no-repeat,linear-gradient(270deg,var(--t)) 100% 100%/var(--go) var(--f) no-repeat,linear-gradient(0deg,var(--t)) 0 100%/var(--f) var(--on) no-repeat}
@@ -626,7 +623,7 @@ html[lang=hi] .foot .by{font-size:clamp(23px,2.8vw,44px);line-height:1.4;-webkit
   .side ul{grid-template-columns:minmax(0,1fr)}
   .steps{gap:22px 18px}
   .pass{flex-wrap:wrap;padding:4px 20px 16px 0;gap:0}.fold{flex-basis:100%;gap:4px 16px;padding:12px 0 10px 20px}.save{margin-left:62px}
-  .dak figure{width:52%}.dak figure+figure{margin-left:-2%;margin-top:60px;margin-bottom:-60px}.dak{padding-bottom:60px}
+  .dak figure{width:52%}.dak figure+figure{margin-left:-2%;margin-top:60px;margin-bottom:-60px}.dak figure:first-child figcaption{padding-right:24px}.dak{padding-bottom:60px}
   .walls.scrolly .steps{padding-top:56px}.walls.scrolly .steps p{font-size:16px}
   .made{grid-template-columns:minmax(0,1fr);gap:36px}.made .pic{aspect-ratio:5/4}.made .pic:has([src*=-steps]){aspect-ratio:4/5}
   .cal{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:4px}.cal .m{font-size:15px}.cal .n{grid-column:1/-1;padding:14px 0 2px}.cal .bar{height:30px}.cal .rule{display:none}

@@ -305,12 +305,12 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   /* the postcards are dropped on the page, and the first pass falls open when you reach it */
   gsap.from('.dak figure', { y: -70, rotation: i => (i ? 16 : -14), autoAlpha: 0, duration: 0.8, stagger: 0.18, ease: 'back.out(1.3)', clearProps: 'all', scrollTrigger: { trigger: '.dak', start: 'top 80%', once: true } });
   const dak = $$('.dak .kf'); dak.forEach(e => brush(e)(0)); undo.push(() => dak.forEach(e => brush(e)(1)));
-  ScrollTrigger.create({ trigger: '.dak', start: 'top 80%', once: true, onEnter: () => dak.forEach((e, i) => paintFrame(e, 1.5, 0.45 + i * 0.25)) });
+  ScrollTrigger.create({ trigger: '.dak', start: 'top 80%', once: true, onEnter: () => dak.forEach((e, i) => paintFrame(e, 1.1, 0.3 + i * 0.2)) });
 
-  /* the frames round the single photographs follow your scrolling, as the shawl does */
+  /* the frames round the single photographs follow your scrolling, as the shawl does, and are whole by the time the photograph is all in view */
   $$('.kf[data-pic]').forEach(e => {
     const set = brush(e), p = { v: 0 }; set(0); undo.push(() => set(1));
-    gsap.to(p, { v: 1, ease: 'none', onUpdate: () => set(p.v), scrollTrigger: { trigger: e, start: 'top 90%', end: 'top 38%', scrub: 0.5 } });
+    gsap.to(p, { v: 1, ease: 'none', onUpdate: () => set(p.v), scrollTrigger: { trigger: e, start: 'top 96%', end: 'bottom bottom', scrub: 0.3 } });
   });
   trailsEl.classList.add('shut'); const fall = () => trailsEl.classList.remove('shut'); undo.push(fall);
   ScrollTrigger.create({ trigger: trailsEl, start: 'top 62%', once: true, onEnter: fall });
