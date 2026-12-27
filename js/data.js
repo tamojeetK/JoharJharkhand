@@ -70,10 +70,21 @@ export const PLACES = [
     hi: { n: 'हुंडरू जलप्रपात', d: 'यहाँ पठार ख़त्म हो जाता है, स्वर्णरेखा नहीं रुकती। वह सीधे 98\u00a0मीटर नीचे उतरती है। यह झारखंड के सबसे ऊँचे झरनों में है।', tip: 'फ़ोटो खींचकर मत लौटिए। कोई सपाट चट्टान ढूँढिए, बैठिए, और नदी को बोलने दीजिए।' } },
   { id: 'mccluskieganj', n: 'McCluskieganj', img: 'mccluskieganj', k: ['must', 'slow'], d: 'They call it Little England, though the butterflies are all local. It was founded in 1933 as a home for Anglo-Indians, and about 400 families came within ten years. Some of their old bungalows will put you up for the night.',
     when: [7, 2, 'July to September for the greenest hills, November to February for cold nights and bonfires.', 'हरियाली के लिए जुलाई से सितंबर, ठंडी रातों और अलाव के लिए नवंबर से फ़रवरी।'], far: [['Ranchi', 60, 'राँची']], pair: ['tiru', 'patratu'],
-    tip: 'Stay the night in an old bungalow. Watch the sun go down by the river, and find the spot where a church, a temple and a mosque stand side by side.',
-    hi: { n: 'मैक्लुस्कीगंज', d: 'लोग इसे “लिटिल इंग्लैंड” कहते हैं, पर तितलियाँ पक्की झारखंडी हैं। 1933 में यह एंग्लो-इंडियन परिवारों के घर के रूप में बसा, और दस साल में क़रीब 400 परिवार आ गए। उनके कुछ पुराने बंगलों में आज आप रात बिता सकते हैं।', tip: 'रात किसी पुराने बंगले में बिताइए। नदी किनारे सूरज को डूबते देखिए, और वह जगह ढूँढिए जहाँ गिरजाघर, मंदिर और मस्जिद साथ-साथ खड़े हैं।' } },
+    by: [
+      ['Degadegi River', 'A long sandbank, a small broken bridge and hills behind it. Come at sunrise or sunset.', 'डेगाडेगी नदी', 'दूर तक फैली रेत, एक छोटा टूटा पुल और पीछे पहाड़ियाँ। सूर्योदय या सूर्यास्त के समय आइए।'],
+      ['Sarva Dharma Sthal', 'At Dulli, about 5\u00a0km out, a temple and a mosque share one small plot of land.', 'सर्व धर्म स्थल', 'क़रीब 5\u00a0किमी दूर दुल्ली में, ज़मीन के एक छोटे से टुकड़े पर मंदिर भी है और मस्जिद भी।'],
+      ['Sita Kund', 'A short walk from there. Spring water that never stops, and ponds full of lotuses.', 'सीता कुंड', 'वहाँ से थोड़ी ही दूर। सोते का लगातार बहता पानी, और कमल से भरे तालाब।'],
+      ['Kuwaarpatraa river canyon', 'A Grand Canyon in miniature. The way down is steep, so take a guide.', 'कुवारपतरा नदी की घाटी', 'ग्रैंड कैन्यन का छोटा रूप। नीचे का रास्ता खड़ा है, इसलिए गाइड साथ रखिए।'],
+    ],
+    tip: 'Stay the night in an old bungalow, and order dinner by lunchtime, because the kitchen cooks only what you ask for. If the lanes look familiar, you may have seen A Death in the Gunj.',
+    hi: { n: 'मैक्लुस्कीगंज', d: 'लोग इसे “लिटिल इंग्लैंड” कहते हैं, पर तितलियाँ पक्की झारखंडी हैं। 1933 में यह एंग्लो-इंडियन परिवारों के घर के रूप में बसा, और दस साल में क़रीब 400 परिवार आ गए। उनके कुछ पुराने बंगलों में आज आप रात बिता सकते हैं।', tip: 'रात किसी पुराने बंगले में बिताइए, और रात का खाना दोपहर तक बता दीजिए, क्योंकि रसोई में वही बनता है जो आप कहें। गलियाँ जानी-पहचानी लगें, तो शायद आपने “ए डेथ इन द गंज” देखी है।' } },
   { id: 'netarhat', n: 'Netarhat', img: 'pines', k: ['must', 'slow'], d: 'At about 3,500\u00a0ft, the Queen of Chotanagpur keeps her cool all year. Sunset is at Magnolia Point. Don’t be late.',
     when: [1, 12, 'Any month you like. It stays cool all year up here, so pack a shawl.', 'जिस महीने मन करे। यहाँ साल भर ठंडक रहती है, शॉल साथ रखिए।'], far: [['Ranchi', 150, 'राँची']], pair: ['betla'], more: ['sunset', 'avenue'],
+    by: [
+      ['Koel View Point', 'At dawn the river far below turns gold between the pines. About 3\u00a0km from the bus stand.', 'कोयल व्यू पॉइंट', 'भोर में चीड़ के बीच से दिखती नीचे की नदी सुनहरी हो जाती है। बस स्टैंड से क़रीब 3\u00a0किमी।'],
+      ['Upper Ghaghri Falls', 'A small one, about 4\u00a0km from Netarhat, and an easy first stop.', 'अपर घाघरी जलप्रपात', 'छोटा सा झरना, नेतरहाट से क़रीब 4\u00a0किमी। शुरुआत के लिए आसान पड़ाव।'],
+      ['Lower Ghaghri Falls', 'You come out at the top of this one, with the whole valley laid out in front of you.', 'लोअर घाघरी जलप्रपात', 'यहाँ आप झरने के ऊपर निकलते हैं, और पूरी घाटी सामने बिछी होती है।'],
+    ],
     tip: 'Set the alarm. Watch the sun come up from Hotel Prabhat Vihar with a hot masala chai, then take a slow walk through the pear orchards.',
     hi: { n: 'नेतरहाट', d: 'छोटानागपुर की रानी लगभग 3,500\u00a0फ़ीट की ऊँचाई पर बैठी है, और मिज़ाज साल भर ठंडा रहता है। सूर्यास्त मैगनोलिया पॉइंट पर है। देर मत कीजिएगा।', tip: 'अलार्म लगाइए। होटल प्रभात विहार से गरम मसाला चाय के साथ सूरज को निकलते देखिए, फिर नाशपाती के बाग़ों में आराम से टहलिए।' } },
   { id: 'maithon', n: 'Maithon Lake', img: 'maithon', k: ['slow'], d: 'First came the dam, then the wide lake behind it, then the painted boats. Go out on one. It is about 45\u00a0km from Dhanbad by road.',
@@ -86,6 +97,12 @@ export const PLACES = [
     hi: { n: 'पतरातू घाटी', d: 'इस सड़क को सीधा चलना पसंद नहीं। जंगल के बीच बार-बार मुड़ती हुई यह जलाशय तक उतरती है। राँची से लगभग 40\u00a0किमी।', tip: 'शाम चार बजे के आसपास राँची से गरम धुस्का साथ लेकर निकलिए। यह चावल और दाल से बना वहाँ का मशहूर तला नाश्ता है। फिर जलाशय पर शाम को उतरते देखिए।' } },
   { id: 'deoghar', n: 'Deoghar', img: 'deoghar', k: ['must', 'art'], d: 'One of the twelve Jyotirlingas is here. The Baidyanath temple stands 72\u00a0ft tall, shaped like a lotus in bloom. About 15\u00a0km out of town, the three peaks of Trikut are named after Brahma, Vishnu and Mahesh.',
     when: [10, 3, 'October to March, the easy months for walking. In Shravan, the line of pilgrims carrying Ganga water from Sultanganj is said to stretch 108\u00a0km.', 'अक्टूबर से मार्च, जब पैदल घूमना आसान रहता है। सावन में सुल्तानगंज से गंगाजल लाने वालों की क़तार 108\u00a0किमी लंबी बताई जाती है।'], far: [['Ranchi', 240, 'राँची']], pair: ['maluti', 'parasnath'], more: ['trikut'],
+    by: [
+      ['Naulakha Temple', 'It cost nine lakh rupees, and the name has never let anyone forget. Rani Charushila gave it all, after losing her husband and her son.', 'नौलखा मंदिर', 'नौ लाख रुपये लगे थे, और नाम आज भी यही याद दिलाता है। पति और बेटे को खोने के बाद रानी चारुशीला ने यह सारा धन दिया था।'],
+      ['Nandan Pahar', 'The little hill at the edge of town, for sunrise, sunset and a boat ride with the children.', 'नंदन पहाड़', 'शहर के किनारे की छोटी पहाड़ी। सूर्योदय, सूर्यास्त और बच्चों के साथ नाव की सैर के लिए।'],
+      ['Tapovan', 'Sages are said to have meditated on this hill. Its caves are still there, and so is the temple of Taponath Mahadev.', 'तपोवन', 'कहते हैं इस पहाड़ी पर ऋषि तप करते थे। गुफाएँ आज भी हैं, और तपोनाथ महादेव का मंदिर भी।'],
+      ['Basukinath', 'The pilgrimage is not over at Deoghar. It ends here, 43\u00a0km on.', 'बासुकीनाथ', 'तीर्थयात्रा देवघर में ख़त्म नहीं होती। वह 43\u00a0किमी आगे, यहाँ आकर पूरी होती है।'],
+    ],
     tip: 'Climb Trikut with a local guide, because only two of the three peaks are thought safe to trek. It is about two hours to the top, and nobody is timing you.',
     hi: { n: 'देवघर', d: 'बारह ज्योतिर्लिंगों में से एक यहाँ है। बाबा बैद्यनाथ का मंदिर 72\u00a0फ़ीट ऊँचा है और खिलते कमल जैसा दिखता है। शहर से क़रीब 15\u00a0किमी दूर त्रिकूट की तीन चोटियाँ ब्रह्मा, विष्णु और महेश के नाम पर हैं।', tip: 'त्रिकूट पर किसी स्थानीय गाइड के साथ चढ़िए, क्योंकि तीन में से दो ही चोटियाँ चढ़ने के लिए सुरक्षित मानी जाती हैं। ऊपर तक क़रीब दो घंटे लगते हैं, और कोई घड़ी नहीं देख रहा।' } },
   { id: 'bhatinda', n: 'Bhatinda Falls', img: 'bhatinda', k: ['falls'], d: 'Here the river takes the stairs. They are made of rock, and they come down about 10\u00a0m. Dhanbad is only 14 or 15\u00a0km away, and in winter it brings its picnics here.',
@@ -118,6 +135,10 @@ export const PLACES = [
     hi: { n: 'मलूटी', d: 'दुमका ज़िले के इस एक गाँव में कभी टेराकोटा के 108 मंदिर थे। 72 आज भी डटे हुए हैं।', tip: 'रास्ता तय मत कीजिए। एक ही गाँव में 72 मंदिर हैं, बस घूमते रहिए। अगला मंदिर ख़ुद मिल जाएगा।' } },
   { id: 'parasnath', n: 'Parasnath', img: 'parasnath', k: ['art'], d: 'In the rains, the clouds climb this one too. Forest covers the slopes, and open terrain data puts the top at about 1,375\u00a0m.',
     when: [10, 3, 'October to March is the best time in this district. Come in the rains if it is clouds you want.', 'इस ज़िले में अक्टूबर से मार्च सबसे अच्छा समय है। बादल देखने हों तो बरसात में आइए।'], far: [['Giridih', 35, 'गिरिडीह']], pair: ['maithon'],
+    by: [
+      ['Jain Museum, Madhuban', 'At the foot of the hill. Look for the telescope on the balcony, for finding the temple on the summit.', 'जैन संग्रहालय, मधुबन', 'पहाड़ के नीचे। बालकनी पर दूरबीन ढूँढिए, जिससे चोटी का मंदिर दिखता है।'],
+      ['Surya Mandir, Giridih', 'A temple to the sun, shaped like a lotus, in the middle of a lake.', 'सूर्य मंदिर, गिरिडीह', 'झील के बीचोंबीच, कमल के आकार का सूर्य मंदिर।'],
+    ],
     tip: 'Start early, walk slowly, and dress for cloud if you come in the rains.',
     hi: { n: 'पारसनाथ', d: 'बरसात में बादल भी इस पहाड़ी पर चढ़ते हैं। ढलानों पर जंगल है, और ऊँचाई के खुले आँकड़ों में चोटी लगभग 1,375\u00a0मीटर है।', tip: 'सुबह जल्दी निकलिए, धीरे चलिए, और बरसात में आएँ तो बादलों की तैयारी रखिए।' } },
   { id: 'betla', n: 'Betla', img: 'betla', k: ['wild'], d: 'About 232\u00a0sq\u00a0km where the elephants have right of way. Sloth bears and more than 200 species of birds share it with them.',
@@ -134,6 +155,10 @@ export const PLACES = [
     hi: { n: 'हज़ारीबाग वन्यजीव अभयारण्य', d: 'कभी रामगढ़ के राजा यहाँ शिकार करते थे। 1955 से यह जंगल जानवरों का है: सांभर, भालू, नीलगाय, चीतल और जंगली सूअर, लगभग 184\u00a0वर्ग\u00a0किमी के साल वन में।', tip: 'किसी वॉचटावर पर चढ़िए, चुपचाप बैठिए और इंतज़ार कीजिए। एक शाम कम लगे, तो वन विश्राम गृह के बारे में पूछ लीजिए।' } },
   { id: 'ghatshila', n: 'Ghatshila', img: 'ghatshila', k: ['slow', 'falls'], d: 'A riverside town on the Subarnarekha, made for doing very little. The forest hides small waterfalls like this one. About 45\u00a0km from Jamshedpur by road.',
     when: [10, 2, 'October to February, the best months for the Jamshedpur area.', 'अक्टूबर से फ़रवरी, जमशेदपुर के इलाक़े के सबसे अच्छे महीने।'], far: [['Jamshedpur', 45, 'जमशेदपुर']], pair: ['dalma'],
+    by: [
+      ['Gouri Kunj', 'The red-tiled house of Bibhutibhushan Bandopadhyay, who wrote Pather Panchali. He named it after his wife.', 'गौरी कुंज', '“पथेर पांचाली” के लेखक विभूतिभूषण बंद्योपाध्याय का लाल खपरैल वाला घर। नाम उन्होंने अपनी पत्नी के नाम पर रखा।'],
+      ['Rankini Temple', 'Travellers once stopped here to ask for safe passage through the forest. About 35\u00a0km from Jamshedpur.', 'रंकिणी मंदिर', 'पुराने समय में राहगीर जंगल पार करने से पहले यहाँ अपनी सलामती माँगते थे। जमशेदपुर से क़रीब 35\u00a0किमी।'],
+    ],
     tip: 'Save an evening for Burudih Lake, 9\u00a0km away, with hills all round it and pedal boats if you feel like it.',
     hi: { n: 'घाटशिला', d: 'स्वर्णरेखा के किनारे बसा शहर, जहाँ आराम ही सबसे बड़ा काम है। जंगल में ऐसे छोटे झरने छिपे हैं। जमशेदपुर से सड़क के रास्ते क़रीब 45\u00a0किमी।', tip: 'एक शाम बुरुडीह झील के नाम रखिए। 9\u00a0किमी दूर, चारों ओर पहाड़ियाँ, और मन हो तो पैडल बोट।' } },
   { id: 'tenughat', n: 'Tenughat Dam', img: 'tenughat', k: ['slow'], d: 'The Damodar was in a hurry until it met this wall. The dam is 166\u00a0ft high, and behind it lie 30\u00a0sq\u00a0km of calm water with boats on it.',
@@ -144,6 +169,25 @@ export const PLACES = [
 
 /* The short list under the gallery, for places that have no photo here yet: [name, filters, line, Hindi name, Hindi line].
    The name opens in Google Maps. To give one a photo and a story, move it up into PLACES. */
+/* the top spots inside the two cities: name, line, Hindi name, Hindi line */
+export const TOWN = {
+  ranchi: [
+    ['Pahari Mandir', '468 steps up, and then the whole city at your feet. Ranchi Lake waits below, with boats.', 'पहाड़ी मंदिर', '468 सीढ़ियाँ, और फिर पूरा शहर आपके क़दमों में। नीचे राँची झील है, नावों के साथ।'],
+    ['Jagannath Temple', 'On its hill since 1691. Come for Rath Yatra, when the chariot rolls out and the fair begins.', 'जगन्नाथ मंदिर', '1691 से अपनी पहाड़ी पर। रथ यात्रा में आइए, जब रथ निकलता है और मेला लगता है।'],
+    ['St. Mary’s Cathedral', 'Modelled on a church in Arlon, Belgium. It opened to worshippers on 3 October 1909.', 'सेंट मेरीज़ कैथेड्रल', 'बेल्जियम के आर्लों शहर के एक गिरजाघर की तर्ज़ पर बना। इसके दरवाज़े 3 अक्टूबर 1909 को खुले।'],
+    ['Tribal Research Institute and Museum', 'Start here, with the heritage and traditions of Jharkhand’s tribal communities. The villages will mean more after it.', 'जनजातीय शोध संस्थान और संग्रहालय', 'शुरुआत यहीं से कीजिए। झारखंड के आदिवासी समाजों की विरासत और परंपराएँ यहाँ मिलती हैं।'],
+    ['State Museum', 'Seven galleries, from old sculpture to the everyday life of the state’s tribes.', 'राज्य संग्रहालय', 'सात दीर्घाएँ, पुरानी मूर्तियों से लेकर यहाँ की जनजातियों के रोज़ के जीवन तक।'],
+    ['Rock Garden', 'They took the rocks of Gonda Hill and made a garden out of them. Good for a picnic.', 'रॉक गार्डन', 'गोंडा पहाड़ी की चट्टानों से बना एक पूरा बाग़। पिकनिक के लिए बढ़िया।'],
+  ],
+  jamshedpur: [
+    ['Jubilee Park', 'Tata Steel turned fifty and gave the city a park, modelled on the Vrindavan Gardens of Mysore.', 'जुबिली पार्क', 'टाटा स्टील पचास की हुई, तो उसने शहर को यह पार्क दिया, मैसूर के वृंदावन गार्डन की तर्ज़ पर।'],
+    ['Tata Steel Zoological Park', 'Tigers, lions and leopards on 62 acres beside Jayanti Sarovar lake.', 'टाटा स्टील ज़ूलॉजिकल पार्क', 'जयंती सरोवर के किनारे 62 एकड़ में बाघ, शेर और तेंदुए।'],
+    ['Bhuvaneshwari Temple', 'A South Indian gateway, 64 feet tall, standing over Telco. Stay a minute for the view of the town.', 'भुवनेश्वरी मंदिर', 'टेल्को में खड़ा 64 फ़ीट ऊँचा दक्षिण भारतीय गोपुरम। शहर का नज़ारा देखे बिना मत लौटिए।'],
+    ['Jamshedpur Coin Museum', 'Money made of gold, and money made of stone. Both are in here.', 'जमशेदपुर सिक्का संग्रहालय', 'सोने के सिक्के भी, और पत्थर के सिक्के भी। दोनों यहीं मिलेंगे।'],
+    ['Gopal Maidan flower show', 'In the last days of December, the steel city shows off its roses, dahlias and bonsai.', 'गोपाल मैदान की पुष्प प्रदर्शनी', 'दिसंबर के आख़िरी दिनों में इस्पात का शहर अपने गुलाब, डहेलिया और बोनसाई सजाता है।'],
+    ['Bistupur and Sakchi markets', 'Bistupur for clothes and souvenirs, Sakchi for spices and crafts, and litti chokha for you.', 'बिष्टुपुर और साकची बाज़ार', 'कपड़ों और निशानियों के लिए बिष्टुपुर, मसालों और हस्तशिल्प के लिए साकची, और आपके लिए लिट्टी चोखा।'],
+  ],
+};
 export const MORE = [
   ['Jonha Falls', 'falls', 'Around 500 steps down to the water, with a Buddha temple for company. About 40\u00a0km from Ranchi.', 'जोन्हा जलप्रपात', 'पानी तक क़रीब 500 सीढ़ियाँ, और साथ में बुद्ध का मंदिर। राँची से लगभग 40\u00a0किमी।'],
   ['Lodh Falls', 'falls wild', 'You hear it well before you see it. Deep in the forest, about 60\u00a0km from Netarhat.', 'लोध जलप्रपात', 'दिखने से बहुत पहले इसकी आवाज़ आती है। घने जंगल में, नेतरहाट से लगभग 60\u00a0किमी।'],

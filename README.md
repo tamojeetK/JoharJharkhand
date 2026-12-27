@@ -6,9 +6,9 @@ Government of Jharkhand or JTDC.
 It opens with a short film of seven places: the Patratu road, the hills of Saranda, a river bend at Betla, Dimna lake,
 Parasnath, Hundru Falls and Dassam Falls. The name of the state sits across it in gold. Then scrolling lifts you over the
 first ridge of Saranda until hill after hill is in view. Below that every picture of a place is a real photograph,
-except McCluskieganj, which sends a postcard until there is a photo of it: two cities, nineteen places with a trip finder, a short list of twelve more,
+except McCluskieganj, which sends a postcard until there is a photo of it: two cities with their top spots, nineteen places with a trip finder, a short list of twelve more,
 and the boats on Maithon Lake. Tap a place and its photo grows to fill the screen,
-with the best months, the distance and what to pair it with beside it. There are three travel passes that unfold into strips of
+with the best months, the distance, the small spots nearby and what to pair it with beside it. There are three travel passes that unfold into strips of
 postcards, a Sohrai wall that is painted as you scroll, six crafts, a calendar and the distances from Ranchi. The large photos stand in
 painted Sohrai borders, and bands from the Kukhna shawl run between parts of the page. It ends on the hem of the Kukhna cloth, with tassels that swing as you scroll.
 
@@ -94,8 +94,10 @@ you leave out is simply not shown:
 | `far` | the distances: town, km, town in Hindi |
 | `pair` | ids of places to go on to |
 | `more` | keys of extra photos |
+| `by` | small spots near it, under "While you are there": name, line, Hindi name, Hindi line |
 
 The short list under the gallery is `MORE` in the same file, for places that have no photo here. Once one has a photo, move it up into `PLACES`.
+The top spots inside Ranchi and Jamshedpur are `TOWN`, right above it.
 
 Add a month or a distance only with a source, and write the source in `SOURCES.md`. Every place has its own link, such as
 `#place-hundru`, which opens it directly.
