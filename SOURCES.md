@@ -143,6 +143,38 @@ Every factual line on the page has a source here. Lines without a good source we
 | Subarnarekha means a streak of gold | "Subarnarekha, meaning 'streak of gold' is the lifeline of the tribal and fisher folk communities" (search extract) | [Gold Hunt in the Subarnarekha, a report](https://www.academia.edu/23551849/GOLD_HUNT_IN_THE_SUBARNAREKHA_A_Report) |
 | Wide banks of pale sand south of Baharagora | seen in the satellite picture of 7 November 2026 | Copernicus Sentinel-2, scene `S2C_45QVE_20261107_0_L2A` |
 
+## The festivals page
+
+| What the page says | What the source says | Source |
+| --- | --- | --- |
+| Tusu: when and where | "a harvest festival held during the winter in the last day of Poush month"; "mostly seen in the area between Bundu, Tamar and Raidih area of Jharkhand" | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals) |
+| Tusu: a month of songs by girls at night | "collection of songs sung by the unmarried girls during the nights, throughout the month of Poush" | [Sahapedia, Tusu](http://www.sahapedia.org/festival-of-tusu-introduction) |
+| Tusu: the choudal of bamboo and paper goes to the river | "Girls decorate a wooden/ bamboo frame with coloured paper and then gift it to the nearby hilly river"; "carried in a procession for immersion in the river, pond or any water body" | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals); [Sahapedia, Tusu](http://www.sahapedia.org/festival-of-tusu-introduction) |
+| Tusu: the song | "You are joyful in the water; you are playing in the water, who is yours in the water?" The Hindi line is a translation of this English one, not of the song itself | [Sahapedia, Tusu](http://www.sahapedia.org/festival-of-tusu-introduction) |
+| Tusu: mid-January | "Makar Sankranti or Poush Sankranti, which is the last day of the Bengali month Poush" | [Sahapedia, Tusu](http://www.sahapedia.org/festival-of-tusu-introduction) |
+| Sarhul: spring, the new year, the pahan and the grove | "a spring festival"; "marking the commencement of the new year"; the Pahan "offers a sacrifice of flowers, fruits, vermilion" in the Sarna; "He also distributes Sal flowers among the villagers"; "locals dance while holding Sal flowers" | [Wikipedia, Sarhul](https://en.wikipedia.org/wiki/Sarhul) |
+| Sarhul: no ploughing | "Ploughing is forbidden on this day" | [Wikipedia, Sarhul](https://en.wikipedia.org/wiki/Sarhul) |
+| Sarhul: the water pot | "The Pahan places a water pot in Sarna and, on the following day, predicts the weather for the coming year"; in Ranchi "two earthen, water-filled pots under a sal tree" | [Wikipedia, Sarhul](https://en.wikipedia.org/wiki/Sarhul); [Outlook Traveller](https://www.outlooktraveller.com/explore/culture/sarhul-festival-an-ode-to-the-sal-tree) |
+| Sarhul: its other names, and the processions | "Among the Kurukh, it is known as Khaddi"; "among the Ho and Munda people, it is known as Baa Parab. The Santals call it Baha Parab"; "Since 1961, processions have been organized during the Sarhul festival in Ranchi and Gumla" | [Wikipedia, Sarhul](https://en.wikipedia.org/wiki/Sarhul) |
+| The sarna: cutting its trees is forbidden | "The cutting of trees in a sarna is strictly prohibited" | [Outlook Traveller](https://www.outlooktraveller.com/explore/culture/sarhul-festival-an-ode-to-the-sal-tree) |
+| Chhau: four days, four ages, creation to today | "With the four days of the festival symbolically representing Satya, Treta, Dvapara, and Kali Yuga respectively, the dances depict enactments and episodes of creation, Ramayana, Mahabharata, and contemporary themes" | [Sahapedia, Chaitra Parva](http://www.sahapedia.org/chaitra-parva-and-seraikela-chhau) |
+| Chhau: a spring festival, danced at night in the open, drums and reed pipes | "the spring festival Chaitra Parva"; "at night in an open space"; "reed pipes" (search extracts: the page asks for a human check, so it was not read in full) | [UNESCO](https://ich.unesco.org/en/RL/chhau-dance-00337) |
+| Shravani Mela: the walk | "In Sultanganj, the Ganges flows to the North"; "They walk 109 km up to Baba Baidyanath temple at Babadham reciting Bol Bam on the way"; "lakhs of devotees"; "during the whole of Shravan for 30 days". The same page also gives 105 km as the distance between the two towns | [Deoghar district](https://deoghar.nic.in/shrawani-mela-2/) |
+| Karam: when | "Karam is held on the 11 of moon in Bhadra month" | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals) |
+| Karam: the jawa | "Nine type of seeds planted in basket such as rice, wheat, corn etc which is called Jawa"; "take care these seeds for 7–9 days" | [Wikipedia, Karam](https://en.wikipedia.org/wiki/Karam_festival) |
+| Karam: the branch, the night, the flower, the river | "planted in the center of the ground"; "a yellow bloom tucked behind their ear"; "spend the entire night singing and dancing"; "in the next morning the karam branch immersed in the river" | [Wikipedia, Karam](https://en.wikipedia.org/wiki/Karam_festival) |
+| Sohrai: lamps, then the cattle | "celebrated immediately after diwali, on the new moon day. In the evening, earthen lamps are lighted. The next day the cattle are washed, vermilion mixed with oil is put on the cattle and they are garlanded" | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals) |
+| Sohrai: the walls, and January in Santal Parganas | "Ritualistic art is done on mud walls to welcome the harvest and to celebrate the cattle"; "after the festival is over, the drawings and patterns created during this time are erased"; "In Santal Parganas, it is celebrated in January, between the 10th and 15th" | [Wikipedia, Sohrai](https://en.wikipedia.org/wiki/Sohrai) |
+| Rohini | "Rohini is perhaps the first festival of Jharkhand. It is a festival of sowing seeds in the field"; "no dance or song like other tribal festivals but just a few rituals" | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals) |
+| Bhagta Parab | "comes between the period of spring and summer"; "the worship of Budha Baba. People fast during the day"; "After worship in the evening, devotees take part in dynamic and vigorous Chhau dance with lots of gymnastic actions and masks" | [jharkhand.gov.in](https://www.jharkhand.gov.in/home/AboutFestivals) |
+| Gajan at Chitreshwar | see the three Gajan rows above |  |
+| "Any village with a drum going", "Come as a guest", "Ask before you take someone’s picture" | advice, not facts |  |
+
+Not on the page, because it could not be confirmed: the exact dates for 2027 (the listings found disagree), and whether the walk to Deoghar must be made barefoot.
+
+The drawings in `img/fest/` were made for this page by `tools/festival-art.py`. They are illustrations, not records: nobody from these communities has checked
+the choudal, the mask and its crown, the dancers, the painted cattle or the temple yet. The one photograph is `painter.webp`, listed below.
+
 ## Left out because sources disagree or are missing
 
 - **An II page puts Hundru Falls 11 km from Ranchi.** The state tourism site and the Ranchi district site both say about 45 km, so the page uses 45.

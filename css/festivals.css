@@ -1,0 +1,103 @@
+/* The festivals page. Each festival is one painted scene: flat drawings (img/fest/) in layers that only slide, turn or grow,
+   so nothing is drawn again while the page scrolls. The drawings come from tools/festival-art.py. */
+.fpage{background:#FFE79A}
+.fpage .top nav a[aria-current=page]{--bd:var(--sal);--bt:var(--gold)}
+.fpage h1{font-size:clamp(46px,8.2vw,138px);line-height:.98;letter-spacing:-.028em;max-width:9.4em;text-wrap:balance}
+html[lang=hi] .fpage h1{line-height:1.22;letter-spacing:0;font-size:clamp(40px,6.6vw,112px)}
+
+/* the year as two swags of the same garland the menu hangs on */
+.open{position:relative;padding:clamp(116px,12vw,190px) 0 clamp(40px,4.5vw,72px);overflow:clip}
+.open .lede{margin-top:clamp(16px,1.6vw,26px);max-width:31em}
+.drum{position:absolute;right:5vw;top:clamp(110px,10.4vw,170px);width:min(33vw,560px);height:auto;rotate:-9deg;transform-origin:50% 0;will-change:transform}
+.gar{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(22px,2.6vw,44px)}
+.swag{position:relative;--drop:clamp(30px,5vw,84px)}.swag ul{display:grid;grid-template-columns:repeat(3,1fr)}
+.swag>svg{position:absolute;left:0;top:0;width:100%;height:var(--drop);overflow:visible;fill:none;stroke:#D99400;stroke-width:4}
+.swag li{position:relative;padding-top:calc(var(--drop)*.56);transform-origin:50% 0}.swag li:nth-child(2){padding-top:var(--drop)}
+.swag a{display:grid;justify-items:center;text-align:center;text-decoration:none;position:relative;padding-top:clamp(16px,1.8vw,30px)}
+.swag a::before{content:"";position:absolute;top:0;left:50%;width:4px;margin-left:-2px;height:clamp(20px,2.2vw,36px);background:#D99400}
+.med{width:clamp(96px,11.6vw,186px);aspect-ratio:1;padding:0;border-radius:50%;transition:scale .4s var(--out)}.med.cut{border-radius:50%}
+.med img{width:auto;height:auto;max-width:62%;max-height:68%}.swag a:hover .med{scale:1.05}
+.swag b{margin-top:clamp(8px,.9vw,14px);font:400 clamp(20px,2vw,32px)/1.12 var(--head)}
+.swag small{font-size:clamp(14px,1.05vw,16px);line-height:1.35;color:var(--soft);padding-inline:4px}
+
+/* one festival: its name as large as the season, the words beside it, the scene round them */
+.fest{position:relative;overflow:clip;padding:clamp(84px,9vw,150px) var(--gut);min-height:min(100svh,1080px)}
+.tell{position:relative;z-index:3;width:min(560px,44vw)}
+.fest h2{font-size:clamp(68px,11.4vw,196px);line-height:.92;letter-spacing:-.035em;margin-left:-.045em}
+html[lang=hi] .fest h2{line-height:1.2;letter-spacing:0;font-size:clamp(60px,9vw,154px);margin-left:0}
+.hook{font:600 clamp(25px,2.5vw,40px)/1.18 var(--name);text-wrap:balance;font-variant-numeric:lining-nums;margin:clamp(14px,1.5vw,24px) 0 clamp(16px,1.4vw,22px)}
+html[lang=hi] .hook{line-height:1.42}
+.tell p+p{margin-top:.8em}
+.aka{font-size:15px;color:var(--soft)}
+.fest blockquote{margin:clamp(20px,2vw,30px) 0 0;font:600 clamp(19px,1.5vw,23px)/1.4 var(--name)}
+.fest cite{display:block;margin-top:6px;font:400 15px/1.4 var(--text);color:var(--soft)}
+.fest dl{display:flex;flex-wrap:wrap;gap:14px clamp(24px,3vw,48px);margin:clamp(22px,2.2vw,34px) 0 0}.fest dl div{flex:1 1 200px}
+.fest dt{font-size:15px;color:var(--soft)}.fest dd{margin:2px 0 0;font-weight:700;line-height:1.4}
+.tell .btn{margin-top:clamp(22px,2vw,32px)}
+.scene{position:absolute;inset:0;z-index:1;pointer-events:none}.scene img{position:absolute;height:auto;max-width:none}
+.wa{position:absolute;left:-720px;right:-720px;bottom:0;height:170px;will-change:transform}
+.wa.back{background:url(../img/fest/water-2.svg) 0 0 repeat-x;bottom:34px}.wa.front{background:url(../img/fest/water-1.svg) 0 0 repeat-x;bottom:-40px}
+
+.tusu{padding-bottom:clamp(230px,18vw,270px)}
+.tusu .cho{right:7vw;bottom:78px;height:min(76%,46vw,760px);width:auto;transform-origin:50% 92%;will-change:transform}
+
+.sarhul{padding-top:clamp(130px,15vw,250px)}
+.sarhul .tell{margin-left:auto;margin-right:clamp(0px,4vw,80px)}
+.sarhul .br{top:-3vw;width:min(56vw,960px);transform-origin:0 6%;will-change:transform}.sarhul .br.l{left:-5vw}.sarhul .br.r{right:-6vw;width:min(27vw,470px);scale:-1 1;transform-origin:50% 6%;top:-6vw}
+.sarhul .pots{left:7vw;bottom:clamp(40px,4vw,70px);width:min(35vw,560px)}
+.fall{position:absolute;inset:0 52% 0 0}.fall i{position:absolute;top:0;width:var(--s);height:var(--s);will-change:transform}.fall img{width:100%}
+
+.chhau .mask{right:3vw;top:0;bottom:0;margin-block:auto;width:min(43vw,780px);transform-origin:50% 90%;will-change:transform}
+
+.shravani{padding-bottom:clamp(330px,33vw,560px)}
+.shravani .tell{width:auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(30px,5vw,90px);align-items:start}
+.shravani .hook{margin-top:0}
+.shravani .scene{--bank:clamp(84px,17vw,300px)}
+.road{position:absolute;left:var(--bank);right:0;bottom:0;border-left:6px solid #1C1410;height:clamp(54px,5vw,84px);background:radial-gradient(circle,#FFF9EC 0 3.4px,#0000 4px) 0 14px/30px 30px,#B94A2A;border-top:6px solid #1C1410}
+.bank{position:absolute;z-index:2;left:0;bottom:0;width:var(--bank);height:clamp(54px,5vw,84px);overflow:hidden}
+.bank .wa{bottom:auto;top:-2px}
+.shravani .tem{right:2vw;bottom:clamp(50px,4.7vw,80px);width:clamp(170px,23vw,390px)}
+.go{position:absolute;bottom:clamp(54px,5vw,84px);left:clamp(90px,18vw,320px);display:flex;will-change:transform}
+.go img{position:static;width:clamp(92px,11vw,180px);margin-right:clamp(-6px,-.3vw,0px)}
+.go p{position:absolute;left:0;bottom:100%;margin:0 0 6px;white-space:nowrap;font:400 clamp(18px,1.7vw,26px)/1 var(--head)}.go b{font-weight:400;font-size:clamp(44px,5.6vw,92px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+.karam{padding-bottom:clamp(300px,25vw,420px)}
+.karam .tell{margin-left:auto;margin-right:clamp(0px,4vw,80px)}
+.karam .tree{left:6vw;bottom:clamp(60px,6vw,100px);width:min(39vw,640px);transform-origin:52% 100%;will-change:transform}
+.line-up{position:absolute;left:-480px;right:-480px;bottom:clamp(36px,3.6vw,60px);height:clamp(168px,16vw,264px);background:url(../img/fest/dancers.svg) 50% 0/auto 100% repeat-x;will-change:transform}
+.jawa{float:right;width:clamp(112px,11.5vw,168px);margin:-6px 0 10px 24px}.jawa img{position:relative;width:100%;height:auto}.jawa span{display:block;overflow:hidden;width:84%;margin:0 auto -13%}.jawa span img{will-change:transform}
+
+.sohrai{display:grid;grid-template-columns:min(560px,44vw) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:center;padding-bottom:clamp(330px,33vw,560px)}
+.sohrai figure{position:relative;z-index:3;justify-self:end;width:min(100%,620px)}
+.sohrai .kf{aspect-ratio:787/716}
+.earth{position:absolute;left:0;right:0;bottom:0;height:clamp(78px,7.4vw,118px);background:radial-gradient(circle,#FFF9EC 0 3.4px,#0000 4px) 0 10px/30px 30px,#B94A2A;border-top:6px solid #1C1410}
+.herd{position:absolute;left:4vw;bottom:clamp(72px,6.9vw,111px);display:flex;gap:clamp(8px,1.4vw,26px);will-change:transform}
+.herd img{position:static;width:clamp(210px,23vw,390px)}.herd img:nth-child(3n+2){width:clamp(180px,20vw,340px);align-self:end}
+.lamps{position:absolute;left:0;right:0;bottom:clamp(14px,1.6vw,28px);display:flex;justify-content:space-around}
+.lamps span{position:relative;width:clamp(46px,5vw,82px);aspect-ratio:150/70}.lamps img{width:100%;left:0;bottom:0}.lamps .fl{width:34%;left:33%;bottom:58%;transform-origin:50% 96%;will-change:transform}
+
+.asks,.guest{padding-block:var(--sect) 0}.guest{padding-bottom:var(--sect)}
+.asks ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,60px);margin-top:clamp(24px,2.6vw,40px)}
+.asks h3{margin-bottom:8px}.asks p+p{margin-top:6px}.asks a{display:inline-flex;align-items:center;min-height:44px}
+.guest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:start}
+.guest .lede{margin:18px 0 26px}
+.guest li{font:600 clamp(20px,1.7vw,27px)/1.36 var(--name);padding-block:clamp(16px,1.5vw,24px);border-top:1px solid #143a1b33}.guest li:last-child{border-bottom:1px solid #143a1b33}
+html[lang=hi] .guest li{line-height:1.5}
+
+@media(max-width:1000px){
+  .gar{grid-template-columns:minmax(0,1fr);gap:26px}.swag{--drop:34px}.med{width:clamp(92px,26vw,170px)}.drum{display:none}.swag b{font-size:clamp(18px,4.8vw,30px)}
+  .fest{min-height:0;padding:clamp(64px,12vw,110px) var(--gut) 0}
+  .fest .tell{width:auto;max-width:640px;margin-inline:0}
+  .scene{position:relative;inset:auto;margin-inline:calc(var(--gut)*-1);margin-top:26px}
+  .tusu .scene{height:clamp(420px,116vw,760px)}.tusu .cho{right:50%;margin-right:max(-37vw,-270px);height:auto;width:min(74vw,540px);bottom:84px}
+  .sarhul{padding-top:clamp(190px,52vw,420px)}.sarhul .scene{position:absolute;inset:0;margin:0}
+  .sarhul .br.l{width:84vw;left:-16vw;top:-4vw}.sarhul .br.r{width:52vw;right:-14vw;top:0}
+  .fall{inset:auto 0 0;height:calc(min(72vw,480px)*.65 + 90px)}.sarhul .pots{left:50%;translate:-50% 0;width:min(72vw,480px);bottom:34px}.sarhul{padding-bottom:calc(min(72vw,480px)*.65 + 70px)}
+  .chhau .scene{height:min(104vw,800px)}.chhau .mask{left:0;right:0;top:auto;bottom:-3vw;margin:0 auto;width:min(88vw,680px)}
+  .shravani .tell{grid-template-columns:minmax(0,1fr)}.shravani .scene{height:clamp(330px,84vw,560px)}
+  .shravani .tem{right:-9vw}.go img:last-child{display:none}
+  .karam .scene{height:0;position:absolute;inset:auto 0 0;margin:0}.karam{padding-bottom:calc(min(82vw,600px)*1.1 + 150px)}
+  .karam .tree{left:0;right:0;margin-inline:auto;width:min(82vw,600px);bottom:150px}
+  .sohrai{grid-template-columns:minmax(0,1fr);gap:34px}.sohrai figure{justify-self:start}.sohrai .scene{height:clamp(300px,78vw,560px);margin-top:0}
+  .asks ul,.guest{grid-template-columns:minmax(0,1fr)}
+}

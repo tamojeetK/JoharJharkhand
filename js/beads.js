@@ -16,7 +16,7 @@ function outline(w, h, { wave, deep, square }, phase) {
 export function thread(beads, gsap, still) {
   const see = new ResizeObserver(e => e.forEach(x => x.target.redraw?.()));
   beads.forEach(el => {
-    const big = el.classList.contains('logo'), look = big ? { wave: 19, deep: 3.6, square: 2.5 } : { wave: 15, deep: 2.6, square: 3 }, at = { phase: 0 };
+    const big = el.classList.contains('logo'), look = big ? { wave: 19, deep: 3.6, square: 2.5 } : el.classList.contains('med') ? { wave: 24, deep: 5, square: 2 } : { wave: 15, deep: 2.6, square: 3 }, at = { phase: 0 };
     const svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path'); svg.setAttribute('aria-hidden', 'true'); svg.append(path);
     el.redraw = () => { const w = el.offsetWidth, h = el.offsetHeight; if (!w) return; if (!svg.isConnected) el.prepend(svg); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); path.setAttribute('d', outline(w, h, look, at.phase)); };
     el.classList.add('cut'); el.redraw(); see.observe(el);
