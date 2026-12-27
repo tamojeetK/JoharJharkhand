@@ -1,0 +1,48 @@
+/* The food page. One leaf plate stays on the screen while the stories go by, and every dish drops onto it as its story arrives.
+   All drawings (img/food/, from tools/food-art.py) only slide, turn or grow. Everything the page shares with festivals.html is in festivals.css. */
+.meal{position:relative;display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:clamp(20px,3vw,60px);padding-inline:var(--gut);overflow-x:clip}
+.first{position:relative;z-index:2;min-height:min(100svh,1000px);display:flex;flex-direction:column;justify-content:center;padding-block:110px 60px}
+.food h1{font-size:clamp(54px,8.6vw,150px);max-width:6em}html[lang=hi] .food h1{font-size:clamp(46px,7vw,120px)}
+.first .lede{margin-top:clamp(18px,1.8vw,30px);max-width:26em}
+.dishes{grid-area:2/1;position:relative;z-index:2}
+.dish{min-height:100svh;max-width:600px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:clamp(60px,9vh,120px)}
+.dish h2{font-size:clamp(54px,7.4vw,132px);line-height:.94;letter-spacing:-.03em;margin-left:-.04em}
+html[lang=hi] .dish h2{font-size:clamp(50px,6.4vw,112px);line-height:1.22;letter-spacing:0;margin-left:0}
+.dish p:not(.hook)+p{margin-top:.8em}.dish .btn{margin-top:clamp(20px,2vw,30px)}
+.dish dl{display:flex;flex-wrap:wrap;gap:14px clamp(24px,3vw,48px);margin:clamp(20px,2vw,32px) 0 0;width:100%}.dish dl div{flex:1 1 200px}
+.dish dt{font-size:15px;color:var(--soft)}.dish dd{margin:2px 0 0;font-weight:700;line-height:1.4}
+
+.stage{grid-area:1/2/3/3;position:sticky;top:0;align-self:start;height:100svh;display:grid;place-items:center;z-index:1;pointer-events:none}
+.plate{--p:min(48vw,86svh,900px);position:relative;width:var(--p);height:var(--p);will-change:transform}
+.plate img{position:absolute;height:auto;max-width:none}
+.leaves{position:absolute;inset:0}.leaves i{position:absolute;left:50%;top:50%;width:0;height:0;rotate:calc(40deg*var(--i) + 9deg)}
+.leaves img{left:0;width:calc(var(--p)*.5);top:calc(var(--p)*-.1786);transform-origin:0 50%}
+.plate .round{width:84%;left:8%;top:8%}
+/* a dish sits with its middle on --x, --y */
+.give{position:absolute;inset:0}.bite{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
+.bite .it{width:calc(var(--p)*var(--s));left:calc(var(--p)*var(--s)/-2);top:calc(var(--p)*var(--m));will-change:transform}
+.plate .drop{width:2.6%;left:86.7%;top:94%;opacity:0}
+.march{position:absolute;inset:0;opacity:0}.march i{position:absolute;inset:0;rotate:var(--a)}
+.march img{width:6.4%;left:47%;top:5.4%}
+.wet{position:absolute;inset:0}.rain{position:absolute;inset:-30% -8% -10%;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='240'%3E%3Cpath d='M20 10l-7 34M95 60l-7 34M150 20l-7 34M55 130l-7 34M125 160l-7 34M12 190l-7 34M170 110l-7 34' stroke='%232F8FB3' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/180px 240px;will-change:transform}
+.stage .cow{position:absolute;right:-1vw;bottom:7svh;width:min(32vw,56svh);height:auto;visibility:hidden}
+.mat{display:none}
+
+.stalls ul{gap:clamp(34px,3.6vw,64px) clamp(24px,3.4vw,60px)}
+.stalls li img{width:min(100%,230px);height:auto;margin-bottom:14px}
+
+@media(max-width:760px){
+  /* on a phone the plate stands above the words, on its own mat, and the words pass under the mat */
+  .food main,.meal{background-color:inherit}
+  .meal{display:block}
+  .first{min-height:0;padding-block:clamp(110px,32vw,150px) 26px}
+  .stage{height:calc(min(88vw,43svh) + 42px);margin-inline:calc(var(--gut)*-1);z-index:4;background-color:inherit;place-items:start center;padding-top:10px;clip-path:inset(0 0 -40px)}
+  .plate{--p:min(88vw,43svh)}
+  .mat{--h:26px;display:block;background-color:var(--yarn);position:absolute;left:0;right:0;bottom:-6px}
+  .dish{min-height:calc(100svh - min(88vw,43svh) - 42px);max-width:none;justify-content:flex-start;padding-block:44px 60px}.dish:last-child{min-height:calc(100svh - min(88vw,43svh) - 90px)}
+  .stage .cow{right:0;bottom:14px;width:min(46vw,26svh)}
+  .wet{inset:0 0 8px;overflow:clip}.rain{inset:-60% -8% -10%}
+  .stalls ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){.stalls ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:500px) and (min-width:761px){.plate{--p:min(48vw,80svh);top:-3svh}}
