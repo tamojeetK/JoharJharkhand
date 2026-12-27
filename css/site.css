@@ -507,7 +507,9 @@ html[lang=hi] .walls.scrolly .wallpic h2{font-size:clamp(36px,6vw,100px);line-he
 .home .two{align-items:center}
 /* the note: every line of writing sits on a line of the paper, at any width */
 @media(min-width:1001px){.home .two{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(24px,4vw,72px)}}
-.letter{--p:6.2cqw;--ink2:#1A2A80;position:relative;container-type:inline-size;width:100%;max-width:700px;justify-self:end;aspect-ratio:824/665;rotate:1.4deg;background:url(../img/note.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 16px #143a1b2e) drop-shadow(0 1px 1px #143a1b38);color:var(--ink2)}
+.letter{--p:6.2cqw;--ink2:#1A2A80;position:relative;container-type:inline-size;width:100%;max-width:700px;justify-self:end;aspect-ratio:824/665;rotate:1.4deg;color:var(--ink2)}
+/* the shadow belongs to the paper alone: Chrome can lose whole lines of writing that sit inside both a filter and a tilt */
+.letter::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/note.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 16px #143a1b2e) drop-shadow(0 1px 1px #143a1b38)}
 .letter>*{position:absolute;left:14cqw;right:4.5cqw;font-family:var(--hand);font-weight:400;word-spacing:.16em}
 .letter h3{white-space:nowrap;top:calc(6.83cqw - .5cqw);font-size:4.9cqw;line-height:var(--p);letter-spacing:0;color:var(--ink2);width:fit-content}
 .letter h3::after{content:"";position:absolute;left:-1%;right:-3%;top:88%;height:1.5cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6C60 2 180 1 298 5' fill='none' stroke='%231A2A80' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%}
@@ -516,7 +518,7 @@ html[lang=hi] .walls.scrolly .wallpic h2{font-size:clamp(36px,6vw,100px);line-he
 html[lang=hi] .letter h3{font-size:5.2cqw}html[lang=hi] .letter p:not(.sign){font-size:3.95cqw}
 @media(max-width:1000px){.letter{justify-self:center}}
 @media(max-width:720px){
-  .letter{--p:8.66cqw;aspect-ratio:590/665;width:calc(100% + 16px);margin-inline:-8px;background-image:url(../img/note-tall.webp)}
+  .letter{--p:8.66cqw;aspect-ratio:590/665;width:calc(100% + 16px);margin-inline:-8px}.letter::before{background-image:url(../img/note-tall.webp)}
   .letter>*{left:18.5cqw;right:4cqw}.letter h3{top:9.1cqw;font-size:5.7cqw}.letter h3::after{top:116%;height:2cqw}
   .letter p{top:calc(9.54cqw + var(--p)*2.04);font-size:4.35cqw;word-spacing:.25em}.letter .sign{right:8cqw;bottom:calc(var(--p)*.95);font-size:9cqw}
   html[lang=hi] .letter h3{font-size:6.8cqw}html[lang=hi] .letter p:not(.sign){font-size:5.1cqw}
