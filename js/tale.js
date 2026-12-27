@@ -4,7 +4,7 @@
 import { PHOTOS, PLACES, MONTHS } from './data.js';
 import { brush } from './brush.js';
 
-export function createTale({ gsap, box, still, tx, hi, pic, credit, address, picked, onPick, shown, onOpen, onClose, onShut }) {
+export function createTale({ gsap, box, still, tx, hi, pic, spot, credit, address, picked, onPick, shown, onOpen, onClose, onShut }) {
   const $ = s => box.querySelector(s), lens = $('.lens'), read = $('.read'), more = $('.more'), cr = $('.cr'), leaf = $('.leaf'), frame = brush(box);
   let i = 0, view = 0, line = null, over = false;
   const at = id => PLACES.findIndex(p => p.id === id), id = k => `#place-${PLACES[k].id}`, say = k => (hi() ? { ...PLACES[k], ...PLACES[k].hi } : PLACES[k]);
@@ -28,6 +28,7 @@ export function createTale({ gsap, box, still, tx, hi, pic, credit, address, pic
 ${p.tip ? `<section class="tip"><h3>${tx('hTip', 'Slow-life tip')}</h3><p>${p.tip}</p></section>` : ''}
 ${raw.when ? `<section><h3>${tx('hWhen', 'When to go')}</h3><p>${raw.when[hi() ? 3 : 2]}</p><div class="moons" aria-hidden="true">${M.map((m, k) => `<span${inRun(raw.when[0], raw.when[1], k + 1) ? ' class="good"' : ''}>${first(m)}</span>`).join('')}${bars.map(([a, b]) => `<i class="bar s" style="grid-column:${a}/${b + 1}"></i>`).join('')}</div></section>` : ''}
 ${raw.far ? `<section><h3>${tx('hHow', 'How far')}</h3><ul class="roads">${raw.far.map(([n, k, h]) => `<li><span>${tx('from', 'From {n}', { n: hi() ? h : n })}</span><span class="way" style="--w:${(14 + k / 240 * 86).toFixed(0)}%"><i></i></span><b>${k} ${tx('km', 'km')}</b></li>`).join('')}</ul></section>` : ''}
+${raw.by ? `<section class="side"><h3>${tx('hBy', 'While you are there')}</h3><ul>${raw.by.map(r => spot(r, raw.n)).join('')}</ul></section>` : ''}
 ${raw.pair ? `<section><h3>${tx('hPair', 'Pair it with')}</h3><p class="mates">${raw.pair.map(at).map(k => `<button type="button" data-go="${k}">${pic(PLACES[k].img, '150px', true)}<span>${say(k).n}</span></button>`).join('')}</p></section>` : ''}
 <p class="acts"><button class="btn" type="button" data-pick></button><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(raw.n + ', Jharkhand')}" target="_blank" rel="noopener">${tx('gmaps', 'Open in Google Maps')}</a></p>
 ${n === i ? '' : `<p class="turn"><button type="button" data-go="${n}">${tx('nextP', 'Next place: {n}', { n: say(n).n })}</button></p>`}`;

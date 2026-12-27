@@ -1,4 +1,4 @@
-import { PHOTOS, PLACES, WINDOWS, TRAILS, MORE, DAK, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
+import { PHOTOS, PLACES, WINDOWS, TRAILS, MORE, TOWN, DAK, YEAR, FAR, KINDS, MONTHS, LICENCES } from './data.js';
 import { stamp, postmark, postcard } from './post.js';
 import { createFilm } from './film.js';
 import { thread } from './beads.js';
@@ -55,6 +55,8 @@ let open = 0, kind = '';
 const kindOf = k => { const x = KINDS.find(y => y[0] === k); return hi() ? x[2] : x[1]; };
 const P = i => (hi() ? { ...PLACES[i], ...PLACES[i].hi } : PLACES[i]);
 
+/* one small spot without a photograph: its name, a line about it and a link to the map */
+const spot = ([n, d, hn, hd], near = '', h = 'h4') => `<li><${h}>${hi() ? hn : n}</${h}><p>${hi() ? hd : d} <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent([n, near, 'Jharkhand'].filter(Boolean).join(', '))}" target="_blank" rel="noopener" aria-label="${tx('mapA', '{n} on Google Maps', { n: hi() ? hn : n })}">${tx('map', 'Map')}</a></p></li>`;
 function drawPlaces() {
   kinds.innerHTML = [['', 'All places', HI?.all], ...KINDS].map(([k, en, h]) => `<button type="button" data-k="${k}" aria-pressed="${k === kind}">${hi() ? h : en}</button>`).join('');
   spots.innerHTML = PLACES.map((raw, i) => {
@@ -62,7 +64,8 @@ function drawPlaces() {
     return `<article class="spot" id="place-${raw.id}"><div class="shot">${pic(raw.img, '(max-width:720px) 82vw, (max-width:1000px) 60vw, 56vw')}<span class="tag${raw.k[0] === 'must' ? ' must' : ''}">${kindOf(raw.k[0])}</span></div><p class="cr">${credit(raw.img)}</p>
 <h3>${p.n}</h3><p>${p.d}</p><p class="gm"><a href="#place-${raw.id}" aria-label="${tx('visitA', 'Plan a visit to {n}', { n: p.n })}">${tx('visit', 'Plan a visit')}</a></p></article>`;
   }).join('');
-  extra.innerHTML = MORE.map(([n, , d, hn, hd]) => `<li><h4>${hi() ? hn : n}</h4><p>${hi() ? hd : d} <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(n + ', Jharkhand')}" target="_blank" rel="noopener" aria-label="${tx('mapA', '{n} on Google Maps', { n: hi() ? hn : n })}">${tx('map', 'Map')}</a></p></li>`).join('');
+  extra.innerHTML = MORE.map(([n, , ...r]) => spot([n, ...r])).join('');
+  $$('[data-town]').forEach(u => { const c = u.dataset.town; u.innerHTML = TOWN[c].map(r => spot(r, c, 'h5')).join(''); });
   $('#crw').innerHTML = `${tx('photos', 'Photos')}: ` + WINDOWS.map(([n, who, lic, file, h]) => `${hi() ? h : n}, ${by(who, lic, file)}`).join('; ');
   showPlaces();
 }
@@ -118,7 +121,7 @@ $('#find').addEventListener('submit', e => { e.preventDefault(); month = +when.v
 const seen = () => $$('.spot', spots).flatMap((s, i) => (s.hidden ? [] : [i]));
 let door = null;   // a link elsewhere on the page that opened a place: { a, i }
 const tale = createTale({
-  gsap, box: $('#tale'), still: () => calm.matches, tx, hi, pic, credit, address, shown: seen, picked: id => picks.includes(id), onPick: pickPlace,
+  gsap, box: $('#tale'), still: () => calm.matches, tx, hi, pic, spot, credit, address, shown: seen, picked: id => picks.includes(id), onPick: pickPlace,
   onOpen: () => lenis?.stop(),
   onClose: i => {   // the gallery is left standing at the place you were reading about
     wakeScroll(); top.classList.remove('away'); if (door?.i === i) return location.pathname + location.search; door = null; const s = $$('.spot', spots)[i]; if (i !== open) { open = i; worn = PLACES[i].id; showPlaces(); }
