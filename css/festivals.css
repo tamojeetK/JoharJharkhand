@@ -43,9 +43,9 @@ html[lang=hi] .hook{line-height:1.42}
 
 .sarhul{padding-top:clamp(130px,15vw,250px)}
 .sarhul .tell{margin-left:auto;margin-right:clamp(0px,4vw,80px)}
-.sarhul .br{top:-3vw;width:min(56vw,960px);transform-origin:0 6%;will-change:transform}.sarhul .br.l{left:-5vw}.sarhul .br.r{right:-6vw;width:min(27vw,470px);scale:-1 1;transform-origin:50% 6%;top:-6vw}
+.sarhul .br{top:-3vw;width:min(50vw,960px);transform-origin:0 6%;will-change:transform}.sarhul .br.l{left:-5vw}.sarhul .br.r{right:-6vw;width:min(27vw,470px);scale:-1 1;transform-origin:50% 6%;top:-6vw}
 .sarhul .pots{left:7vw;bottom:clamp(40px,4vw,70px);width:min(35vw,560px)}
-.fall{position:absolute;inset:0 52% 0 0}.fall i{position:absolute;top:0;width:var(--s);height:var(--s);will-change:transform}.fall img{width:100%}
+.fall{position:absolute;inset:0 60% 0 0}.fall i{position:absolute;top:0;width:var(--s);height:var(--s);will-change:transform}.fall img{width:100%}
 
 .chhau .mask{right:3vw;top:0;bottom:0;margin-block:auto;width:min(43vw,780px);transform-origin:50% 90%;will-change:transform}
 
