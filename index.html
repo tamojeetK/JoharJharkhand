@@ -16,6 +16,7 @@
 <link rel="preload" as="image" href="film/patratu-tall.webp" media="not all and (min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/frames.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -29,17 +30,17 @@
   <button class="bead menu" type="button" id="menuBtn" aria-haspopup="dialog" data-t="menu">Menu</button>
 </header>
 
-<dialog class="sheet" id="sheet" aria-label="Menu" data-ta="menu">
+<dialog class="sheet" id="sheet" data-lenis-prevent aria-label="Menu" data-ta="menu">
   <form method="dialog"><button class="bead x" data-t="close">Close</button></form>
   <div class="hang"><nav><a class="bead" href="#places" data-t="n1">Places</a><a class="bead" href="#passes" data-t="n2">Travel passes</a><a class="bead" href="#walls" data-t="n3">Painted walls</a><a class="bead" href="#cloth" data-t="n6">Living crafts</a><a class="bead" href="#year" data-t="n4">When to go</a><a class="bead" href="#far" data-t="n5">Distances</a></nav><button class="bead lang" type="button" data-lang><span lang="hi" class="ds">हिन्दी</span></button></div>
 </dialog>
 
-<dialog class="kept" id="kept" aria-labelledby="h-kept"><div>
+<dialog class="kept" id="kept" data-lenis-prevent aria-labelledby="h-kept"><div>
   <h2 id="h-kept" data-t="hKept">My Johar trail</h2><ul id="keptList"></ul>
   <form method="dialog"><button class="btn" data-t="close">Close</button></form>
 </div></dialog>
 
-<dialog class="tale kf vine" id="tale" aria-labelledby="h-tale">
+<dialog class="tale kf vine" id="tale" data-lenis-prevent aria-labelledby="h-tale">
   <form method="dialog"><button class="bead x" data-t="close">Close</button></form>
   <div class="leaf"><div class="view"><div class="lens"></div><div class="more"></div><p class="cr"></p></div><div class="read"></div></div>
 </dialog>

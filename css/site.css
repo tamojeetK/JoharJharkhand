@@ -62,15 +62,20 @@ p{text-wrap:pretty}
 .wrap.cr{max-width:calc(58ch + 2*var(--gut))}
 
 /* the painted frame: a Sohrai border on mud, round the four sides of a picture. --f is its width.
-   Three designs, each in two layers: the colours, and the black line that goes over them. */
-.kf{--f:clamp(18px,2.4vw,38px);--fc:url(../img/sohrai-moons-colour.svg);--fl:url(../img/sohrai-moons-line.svg);position:relative;border:var(--f) solid #0000;background:var(--mud)}
-.kf.vine{--fc:url(../img/sohrai-vine-colour.svg);--fl:url(../img/sohrai-vine-line.svg)}
-.kf.flank{--fc:url(../img/sohrai-flank-colour.svg);--fl:url(../img/sohrai-flank-line.svg)}
-.kf::before,.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid #0000;border-image:var(--fl) 60/var(--f) round;pointer-events:none}
-.kf::before{border-image-source:var(--fc)}
-/* half painted: --la and --lb are how far the line has run along the first side it meets and the next, --ca and --cb the colour behind it (js/brush.js) */
-.kf.wet::before{--go:var(--ca);--on:var(--cb)}.kf.wet::after{--go:var(--la);--on:var(--lb)}
-.kf.wet::before,.kf.wet::after{--t:#000 calc(100% - 26px),#0000;-webkit-mask:linear-gradient(90deg,var(--t)) 0 0/var(--go) var(--f) no-repeat,linear-gradient(var(--t)) 100% 0/var(--f) var(--on) no-repeat,linear-gradient(270deg,var(--t)) 100% 100%/var(--go) var(--f) no-repeat,linear-gradient(0deg,var(--t)) 0 100%/var(--f) var(--on) no-repeat;mask:linear-gradient(90deg,var(--t)) 0 0/var(--go) var(--f) no-repeat,linear-gradient(var(--t)) 100% 0/var(--f) var(--on) no-repeat,linear-gradient(270deg,var(--t)) 100% 100%/var(--go) var(--f) no-repeat,linear-gradient(0deg,var(--t)) 0 100%/var(--f) var(--on) no-repeat}
+   Three designs, each in two layers: the colours, and the black line that goes over them. They are drawn in frames.css. */
+.kf{--f:clamp(18px,2.4vw,38px);position:relative;border:var(--f) solid #0000;background:var(--mud)}
+/* the border colour is never seen, but it must not be transparent: Safari then takes the layer for empty and paints no frame round an opened place */
+.kf::before,.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid var(--mud);border-image-slice:60;border-image-width:var(--f);border-image-repeat:round;pointer-events:none}
+/* while it is being painted the frame is eight strips, four of colour and four of line (js/brush.js). Each strip is drawn once, on a layer of its own,
+   and only slides: the window (i) one way and the strip in it (b) the other. Nothing is drawn again while the page scrolls; drawing it again is what made Safari flicker. */
+.coat{position:absolute;inset:calc(var(--f)*-1);overflow:hidden;pointer-events:none}
+.kf.coated::before,.kf.coated::after,:not(.kf)>.coat{display:none}
+.coat i{position:absolute;overflow:hidden;will-change:transform}.coat b{position:absolute;inset:0;will-change:transform}
+.coat b::before{content:"";position:absolute;inset:0;border:0 solid var(--mud);border-image-slice:60;border-image-repeat:round}
+.coat .t,.coat .b{width:calc(100% + 26px);height:var(--f)}.coat .t{left:0;top:0;--to:90deg}.coat .b{right:0;bottom:0;--to:270deg}
+.coat .r,.coat .l{width:var(--f);height:calc(100% - 2*var(--f) + 26px)}.coat .r{right:0;top:var(--f);--to:180deg}.coat .l{left:0;bottom:var(--f);--to:0deg}
+.coat .t b::before{right:26px;border-width:var(--f) var(--f) 0}.coat .b b::before{left:26px;border-width:0 var(--f) var(--f)}.coat .r b::before{bottom:26px;border-right-width:var(--f)}.coat .l b::before{top:26px;border-left-width:var(--f)}
+.kf.wet .coat i{-webkit-mask:linear-gradient(var(--to),#000 calc(100% - 26px),#0000);mask:linear-gradient(var(--to),#000 calc(100% - 26px),#0000)}
 .kf img{width:100%;height:100%;object-fit:cover}
 /* a Kukhna border laid straight across the page, between the film and the first words */
 .selv{background:var(--yarn);padding-block:clamp(9px,1vw,14px);overflow:hidden}
@@ -454,8 +459,10 @@ html[lang=hi] .walls.scrolly .wallpic h2{font-size:clamp(36px,6vw,100px);line-he
 .b-l{--b:url(../img/lines.svg);--h:25px}
 .b-b{--b:url(../img/band-b.svg);--h:clamp(48px,5.6vw,81px)}
 .b-full{--b:url(../img/band-full.svg);--h:clamp(170px,23vw,340px)}
-.band.woven{position:relative;background:none}
-.band.woven>i{position:absolute;left:0;right:0;top:calc(var(--h)*var(--i)/var(--n));height:calc(var(--h)/var(--n) + .5px);background:var(--b) 0 calc(var(--h)*var(--i)/var(--n)*-1)/auto var(--h) repeat-x}
+/* each pick is drawn once and slides across, for the same reason as the frames above */
+.band.woven{position:relative;background:none;overflow:hidden}
+.band.woven>i{position:absolute;left:0;right:0;top:calc(var(--h)*var(--i)/var(--n));height:calc(var(--h)/var(--n) + .5px);overflow:hidden;will-change:transform}
+.band.woven b{position:absolute;inset:0;will-change:transform;background:var(--b) 0 calc(var(--h)*var(--i)/var(--n)*-1)/auto var(--h) repeat-x}
 .fringe{height:150px;margin:0 -40px;background:url(../img/tassels.svg) 50% 0/1200px 150px repeat-x;filter:drop-shadow(-6px 9px 5px #5b534a4d);transform-origin:50% 0}
 .shawl{overflow-x:clip}
 .shawl+.cr{margin-bottom:clamp(44px,5vw,80px)}
@@ -610,7 +617,7 @@ html[lang=hi] .foot .by{font-size:clamp(23px,2.8vw,44px);line-height:1.4;-webkit
   .scenes{gap:0;justify-content:space-between}
   .scenes button{min-width:44px;font-size:12px;letter-spacing:.12em}
   .scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:-3px calc(var(--gut)*-1);padding:3px var(--gut);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
   .find{display:grid;grid-template-columns:1.16fr 1fr;width:100%;border-radius:20px}.find .btn{grid-column:1/-1;border-radius:16px;margin-top:4px}.find label{padding-inline:16px 10px}
   .head .chips{flex-basis:calc(100% + var(--gut)*2)}
   .pair{grid-template-columns:minmax(0,1fr);gap:48px}.city+.city{margin-top:0}.city .kf{height:clamp(300px,92vw,520px)}
@@ -625,7 +632,7 @@ html[lang=hi] .foot .by{font-size:clamp(23px,2.8vw,44px);line-height:1.4;-webkit
   .side ul{grid-template-columns:minmax(0,1fr)}
   .steps{gap:22px 18px}
   .pass{flex-wrap:wrap;padding:4px 20px 16px 0;gap:0}.fold{flex-basis:100%;gap:4px 16px;padding:12px 0 10px 20px}.save{margin-left:62px}
-  .dak figure{width:52%}.dak figure+figure{margin-left:-2%;margin-top:60px;margin-bottom:-60px}.dak{padding-bottom:60px}
+  .dak figure{width:52%}.dak figure+figure{margin-left:-2%;margin-top:60px;margin-bottom:-60px}.dak figure:first-child figcaption{padding-right:24px}.dak{padding-bottom:60px}
   .walls.scrolly .steps{padding-top:56px}.walls.scrolly .steps p{font-size:16px}
   .made{grid-template-columns:minmax(0,1fr);gap:36px}.made .pic{aspect-ratio:5/4}.made .pic:has([src*=-steps]){aspect-ratio:4/5}
   .cal{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:4px}.cal .m{font-size:15px}.cal .n{grid-column:1/-1;padding:14px 0 2px}.cal .bar{height:30px}.cal .rule{display:none}

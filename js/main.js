@@ -252,17 +252,18 @@ const small = matchMedia('(max-width:720px)').matches;
 
 let wall = null, wallAt = 0, STAGES = [];
 
-/* a woven band: cut it into picks and pass each one across in turn */
+/* a woven band: cut it into picks and pass each one across in turn. The pick stays where it is and its window slides over it, so nothing is drawn twice */
 function weave(el) {
   const n = +el.dataset.weave; el.classList.add('woven'); el.style.setProperty('--n', n);
-  el.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--i:${i}"></i>`).join('');
-  const l = gsap.timeline(); $$('i', el).forEach((p, i) => l.fromTo(p, { clipPath: i % 2 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power1.inOut' }, i * 0.45));
+  el.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--i:${i}"><b></b></i>`).join('');
+  const l = gsap.timeline(); $$('i', el).forEach((p, i) => [[p, i % 2 ? 100 : -100], [p.firstChild, i % 2 ? -100 : 100]].forEach(([e, x]) => l.fromTo(e, { xPercent: x }, { xPercent: 0, duration: 1, ease: 'power1.inOut' }, i * 0.45)));
   if (el.getBoundingClientRect().top < innerHeight && scrollY < 10) { l.duration(1.8).delay(0.5); return () => unweave(el); }   // already on screen: weave it now
   ScrollTrigger.create({ animation: l, trigger: el, start: 'top 98%', end: 'bottom 62%', scrub: 0.4 });
   return () => unweave(el);
 }
 const unweave = el => { el.classList.remove('woven'); el.innerHTML = ''; };
 
+/* The three dialogs carry data-lenis-prevent in index.html. Without it a stopped Lenis cancels every swipe and wheel inside them too. */
 function startLenis() {
   lenis = new Lenis({ lerp: 0.12, autoRaf: false });
   lenis.on('scroll', ScrollTrigger.update);
