@@ -66,7 +66,8 @@ p{text-wrap:pretty}
 .kf{--f:clamp(18px,2.4vw,38px);--fc:url(../img/sohrai-moons-colour.svg);--fl:url(../img/sohrai-moons-line.svg);position:relative;border:var(--f) solid #0000;background:var(--mud)}
 .kf.vine{--fc:url(../img/sohrai-vine-colour.svg);--fl:url(../img/sohrai-vine-line.svg)}
 .kf.flank{--fc:url(../img/sohrai-flank-colour.svg);--fl:url(../img/sohrai-flank-line.svg)}
-.kf::before,.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid #0000;border-image:var(--fl) 60/var(--f) round;pointer-events:none}
+/* the border colour is never seen, but it must not be transparent: Safari then takes the layer for empty and paints no frame round an opened place */
+.kf::before,.kf::after{content:"";position:absolute;inset:calc(var(--f)*-1);border:var(--f) solid var(--mud);border-image:var(--fl) 60/var(--f) round;pointer-events:none}
 .kf::before{border-image-source:var(--fc)}
 /* half painted: --la and --lb are how far the line has run along the first side it meets and the next, --ca and --cb the colour behind it (js/brush.js) */
 .kf.wet::before{--go:var(--ca);--on:var(--cb)}.kf.wet::after{--go:var(--la);--on:var(--lb)}
@@ -610,7 +611,7 @@ html[lang=hi] .foot .by{font-size:clamp(23px,2.8vw,44px);line-height:1.4;-webkit
   .scenes{gap:0;justify-content:space-between}
   .scenes button{min-width:44px;font-size:12px;letter-spacing:.12em}
   .scenes button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:-3px calc(var(--gut)*-1);padding:3px var(--gut);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
   .find{display:grid;grid-template-columns:1.16fr 1fr;width:100%;border-radius:20px}.find .btn{grid-column:1/-1;border-radius:16px;margin-top:4px}.find label{padding-inline:16px 10px}
   .head .chips{flex-basis:calc(100% + var(--gut)*2)}
   .pair{grid-template-columns:minmax(0,1fr);gap:48px}.city+.city{margin-top:0}.city .kf{height:clamp(300px,92vw,520px)}

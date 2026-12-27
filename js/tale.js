@@ -85,6 +85,8 @@ ${n === i ? '' : `<p class="turn"><button type="button" data-go="${n}">${tx('nex
     else if ('view' in b.dataset) { const n = +b.dataset.view; if (n !== view) { drawView(n, true); more.children[n].focus({ preventScroll: true }); } }
     else if ('pick' in b.dataset) { onPick(PLACES[i].id); drawPick(); }
   });
+  /* on a wide screen only the page scrolls, so a wheel turned over the photograph turns the page too */
+  $('.view').addEventListener('wheel', e => { if (!e.ctrlKey && getComputedStyle(leaf).overflowY !== 'auto') read.scrollBy(0, e.deltaY * (e.deltaMode ? 32 : 1)); }, { passive: true });
   addEventListener('popstate', () => { const k = at(location.hash.replace('#place-', '')); if (k >= 0 && location.hash.startsWith('#place-')) box.open ? go(k) : open(k, false); else shut(false); });
   return { open, shut };
 }

@@ -263,6 +263,7 @@ function weave(el) {
 }
 const unweave = el => { el.classList.remove('woven'); el.innerHTML = ''; };
 
+/* The three dialogs carry data-lenis-prevent in index.html. Without it a stopped Lenis cancels every swipe and wheel inside them too. */
 function startLenis() {
   lenis = new Lenis({ lerp: 0.12, autoRaf: false });
   lenis.on('scroll', ScrollTrigger.update);
