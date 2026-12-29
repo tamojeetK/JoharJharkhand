@@ -343,6 +343,8 @@ mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 56
   gsap.fromTo('.ring', { x: -240 }, { x: 240, ease: 'none', scrollTrigger: { trigger: '.deep', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
 
   gsap.fromTo('.thali', { rotation: -50 }, { rotation: 40, ease: 'none', scrollTrigger: { trigger: '.taste', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });   // and the plate rolls by on the way to the food page
+  $$('.strata i').forEach((e, i) => gsap.fromTo(e, { xPercent: i % 2 ? -4 : 4 }, { xPercent: i % 2 ? 4 : -4, ease: 'none', scrollTrigger: { trigger: '.under', start: 'top bottom', end: 'bottom top', scrub: 0.6 } }));   // the layers slide past each other, and what lies in them turns over
+  gsap.fromTo('.strata :is(.f2,.f3)', { rotation: -40 }, { rotation: 25, ease: 'none', scrollTrigger: { trigger: '.earthcut', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
 
   /* tassels swing when you scroll and settle on their own */
   $$('.fringe').forEach(fr => {

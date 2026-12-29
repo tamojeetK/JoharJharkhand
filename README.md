@@ -37,6 +37,8 @@ To publish with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ 
 | `festivals.html`, `js/festivals.js`, `css/festivals.css`, `js/hi-festivals.js` | The festivals page: its English text, its scenes that move as you scroll, its styles and its Hindi |
 | `food.html`, `js/food.js`, `css/food.css`, `js/hi-food.js` | The food page: a leaf plate that fills as you scroll. It also uses `css/festivals.css` |
 | `tools/food-art.py`, `img/food/` | Draws the food, seen from above. `thali.svg` is the full plate for `index.html`; it reads the places of the dishes from `food.html` |
+| `history.html`, `js/history.js`, `css/history.css`, `js/hi-history.js` | The history page: a dig through twelve layers of soil along the root of one sal tree. It also uses `css/festivals.css` |
+| `tools/history-art.py`, `img/hist/` | Draws the soil, the root and the finds. The colours of the soil are in the tool and again at the top of `css/history.css` |
 | `js/shell.js` | What the pages beside the first one share: the menu, the two languages, the smooth scroll, the changing ground, the bands and tassels |
 | `tools/festival-art.py`, `img/fest/` | Draws the festival pictures. Change the script, then run `python3 tools/festival-art.py` |
 | `js/data.js` | Photos and their credits, places, trails, festivals, distances and the order of the film, in both languages. **Edit content here.** |
