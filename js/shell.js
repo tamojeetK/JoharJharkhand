@@ -1,28 +1,23 @@
 /* What every page beside the first one shares: the garland menu, the two languages, the smooth scroll, the ground that changes colour,
    the woven bands and the swinging tassels. The first page has its own copy of these in main.js, tied in with its film and stories. */
 import { thread } from './beads.js';
+import { learn, turn } from './words.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger); learn();
 
 /* words: loads the page's own Hindi. drawn: called after every change of language */
 export async function startShell({ words, drawn = () => {} }) {
   let lang = 'en', HI = null, lenis = null;
-  const EN = new Map(), title = document.title;
-  const keep = (el, key, now) => { const k = el.dataset[key]; if (!EN.has(el)) EN.set(el, {}); const o = EN.get(el); if (!(key in o)) o[key] = now; return (lang === 'hi' && HI[k]) || o[key]; };
   const tx = (key, en) => (lang === 'hi' && HI[key]) || en;
 
   async function setLang(next, save) {
     if (next === 'hi' && !HI) { const [a, b] = await Promise.all([import('./hi.js'), words()]); HI = { ...a.default, ...b.default }; }
-    lang = next; document.documentElement.lang = next; document.title = lang === 'hi' ? HI.title : title;
-    $$('[data-t]').forEach(e => { e.innerHTML = keep(e, 't', e.innerHTML); });
-    $$('[data-ta]').forEach(e => e.setAttribute('aria-label', keep(e, 'ta', e.getAttribute('aria-label'))));
-    $$('[data-talt]').forEach(e => { e.alt = keep(e, 'talt', e.alt); });
-    $$('[data-lang]').forEach(b => { b.innerHTML = lang === 'hi' ? '<span lang="en">English</span>' : '<span lang="hi" class="ds">हिन्दी</span>'; });
+    lang = next; turn(lang === 'hi' ? HI : null);
     $$('.bead').forEach(b => b.redraw?.());
     drawn(lang, tx);
     if (save) { store.set('lang', next); const u = new URL(location); next === 'hi' ? u.searchParams.set('lang', 'hi') : u.searchParams.delete('lang'); try { history.replaceState(null, '', u); } catch { /* some embedded frames refuse */ } }
@@ -48,7 +43,7 @@ export async function startShell({ words, drawn = () => {} }) {
   });
 
   const asked = new URLSearchParams(location.search).get('lang'), want = asked || store.get('lang') || 'en'; if (asked) store.set('lang', asked);   // a shared Hindi link stays Hindi on the next page
-  await setLang(want === 'hi' ? 'hi' : 'en', false);
+  await setLang(want === 'hi' ? 'hi' : 'en', false).catch(() => setLang('en', false));   // if the Hindi does not arrive, stay in English
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const undo = [];

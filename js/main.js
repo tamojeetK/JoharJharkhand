@@ -4,6 +4,7 @@ import { createFilm } from './film.js';
 import { thread } from './beads.js';
 import { brush } from './brush.js';
 import { createTale } from './tale.js';
+import { learn, turn } from './words.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11,29 +12,24 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const address = (how, u) => { try { history[how](null, '', u); } catch { /* some embedded frames refuse */ } };
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger); learn();
 
 /* ------------------------------------------------------------ language */
 let lang = 'en', HI = null;
 const hi = () => lang === 'hi';
 const tx = (key, en, fill = {}) => ((hi() && HI[key]) || en).replace(/\{(\w)\}/g, (_, k) => fill[k] ?? '');
-const EN = new Map(), title = document.title;
-const keep = (el, key, now) => { const k = el.dataset[key]; if (!EN.has(el)) EN.set(el, {}); const o = EN.get(el); if (!(key in o)) o[key] = now; return (hi() && HI[k]) || o[key]; };
 
 async function setLang(next, save) {
   if (next === 'hi' && !HI) HI = (await import('./hi.js')).default;
-  lang = next; document.documentElement.lang = next;
-  document.title = hi() ? HI.title : title;
-  $$('[data-t]').forEach(e => { e.innerHTML = keep(e, 't', e.innerHTML); });
-  $$('[data-ta]').forEach(e => e.setAttribute('aria-label', keep(e, 'ta', e.getAttribute('aria-label'))));
-  $$('[data-talt]').forEach(e => { e.alt = keep(e, 'talt', e.alt); });
+  lang = next; turn(hi() ? HI : null);
   $$('.bead').forEach(b => b.redraw?.());
-  $$('[data-lang]').forEach(b => { b.innerHTML = hi() ? '<span lang="en">English</span>' : '<span lang="hi" class="ds">हिन्दी</span>'; });
   drawShots(); drawPlaces(); drawDak(); drawTrails(); drawYear(); drawFar(); drawFinder(); film?.draw();
   if (save) { store.set('lang', next); const u = new URL(location); next === 'hi' ? u.searchParams.set('lang', 'hi') : u.searchParams.delete('lang'); address('replaceState', u); }
   ScrollTrigger.refresh();
 }
 /* ------------------------------------------------------------ the film */
+const asked = new URLSearchParams(location.search).get('lang'), want = asked || store.get('lang') || 'en'; if (asked) store.set('lang', asked);   // a shared Hindi link stays Hindi on the next page
+if (want === 'hi') try { HI = (await import('./hi.js')).default; lang = 'hi'; } catch { /* the Hindi did not arrive: stay in English */ }
 let film = null;
 const quiet = calm.matches || !!navigator.connection?.saveData;
 film = createFilm({
@@ -272,8 +268,7 @@ function startLenis() {
 }
 
 /* words first, so the motion below has something to move */
-const asked = new URLSearchParams(location.search).get('lang'), want = asked || store.get('lang') || 'en'; if (asked) store.set('lang', asked);   // a shared Hindi link stays Hindi on the next page
-await setLang(want === 'hi' ? 'hi' : 'en', false);
+await setLang(lang, false);
 
 const mm = gsap.matchMedia();
 mm.add({ move: '(prefers-reduced-motion: no-preference)', tall: '(min-height: 560px)' }, ({ conditions: { move, tall } }) => {
