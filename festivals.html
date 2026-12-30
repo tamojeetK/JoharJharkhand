@@ -15,7 +15,14 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/frames.css">
 <link rel="stylesheet" href="css/festivals.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+/* a Hindi reader gets the Hindi first, before the scripts at the foot of the page (js/words.js) */
+(d => {
+  d.classList.add('js'); let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('lang'); } catch { /* private mode */ }
+  if (l !== 'hi') return; const show = () => d.classList.remove('wait'); d.lang = 'hi'; d.classList.add('wait'); setTimeout(show, 8000);
+  Promise.all([import('./js/words.js'), import('./js/hi.js'), import('./js/hi-festivals.js'), import('./js/title-hi.js')]).then(([w, ...f]) => { f.pop(); return w.early(...f); }).catch(() => { d.lang = 'en'; show(); });
+})(document.documentElement)
+</script>
 </head>
 <body class="fpage">
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
